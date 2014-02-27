@@ -1,4 +1,3 @@
-
 [Serialization Quickstart](https://github.com/RuedigerMoeller/fast-serialization/wiki/QuickStart)
 
 
