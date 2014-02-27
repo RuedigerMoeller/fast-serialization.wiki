@@ -118,7 +118,7 @@ Reader and writer configuration should be identical. Even the order of class reg
 You cannot read write from different Threads into the same FSTInput/OutputStream. However you can create/use an arbitrary number of FSTInput/OutputStreams sharing one FSTConfiguration. Just see above "Recommended Usage"
 
 
-### Huge Objects / chunked,streaming I/O: 
+### Huge Objects / chunked, streaming I/O: 
 
 The encoded Objects are written to the underlying stream once you close/flush the FSTOutputStream. Vice versa, the FSTInput reads the full stream until it starts decoding. 
 
@@ -193,25 +193,28 @@ public class FSTDateSerializer extends FSTBasicObjectSerializer {
 ```
 
 a serializer is registered at the {{{FSTConfiguration}}} Object:
-{{{
+```java
+   static {
    ...
    conf = FSTConfiguration.createDefaultConfiguration();     
    conf.registerSerializer(Date.class, new FSTDateSerializer(), false);
    ...
-}}}
+   }
+```
 
-(ofc you have to use exactly this configuration later on in the {{{FSTObjectIn/OutputStream}}}).
+(ofc you have to use exactly this configuration later on in the FSTObjectIn/OutputStream).
 
 > **Note**  
-The point of having 3 methods (read, write, intantiate) allows to read from the sream *before* creating the object (e.g. to decide which class to create). Common case is to just override and implement read/write, however there are cases where read is empty and the full object is created and read in the instantiate method.
+The reason having 3 methods (read, write, instantiate) allows to read from the sream *before* creating the object (e.g. to decide which class to create). Common case is to just override and implement read/write, however there are cases where read is empty and the full object is created and read in the instantiate method.
 
-==== Unsafe / Byte Order Issues ====
+### Unsafe / Byte Order Issues
 
-Since version 1.23 FST makes use of unsafe operations to read/write Object fields. It has been proven to be reliable across machines, JDK version and operating systems (WinX,Linux) in production systems. 
+Setting System property fst.unsafe=true (e.g. -Dfst.unsafe=true on commandline) lets FST make use of unsafe operations to speed up. It has been proven to be reliable across machines, JDK version and operating systems (WinX,Linux) in production systems. It is recommended to use set fst.unsafe to "true" only if you have a very stable application without any class version mismatch issues. Else you might run into trouble/crashes.
+Consider this as a special option usable for inhouse / intra server communication. Never use in clients as they might be outdated. Version mismatch can cause unpredictable behaviour when unsafe use is turned on.
 
 If {{{FSTConfiguration.preferSpeed}}} is true, also native arrays will be serialized using unsafe operations, which means no value compression is applied and may result in significant higher size of a serialized object. However often speed matters more than size e.g. when serializing to Off-Heap, Shared Memory queues or fast networks such as IB or 10GBit ethernet (even 1GBit ethernet is not that easy saturated if one uses some of the various slowish enterprise frameworks).
 
-Usage of Unsafe can be disabled by calling {{{"System.setProperty("fst.unsafe","false")"}}} *prior to referencing any FST class*. A better approach is to switch Unsafe usage at command line like {{{java -Dfst.unsafe=true ...}}} when starting your program.
+Usage of Unsafe can be enabled by calling {{{"System.setProperty("fst.unsafe","true")"}}} **prior to referencing any FST class**. A better approach is to switch Unsafe usage at command line like `java -Dfst.unsafe=true ...` when starting your program.
 
 
 If you use FST in client server applications or heterogenous networks you might run into byte order issues, as the byteorder of an x86 and (RIP) Solaris SPARC machine are different.
