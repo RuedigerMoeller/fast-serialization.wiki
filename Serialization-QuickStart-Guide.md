@@ -2,7 +2,7 @@
 
 Simple [Source Example](https://github.com/RuedigerMoeller/fast-serialization/blob/master/src/test/java/de/ruedigermoeller/serialization/testclasses/docusample/FSTTestApp.java)
 
-Basically you just replace the ObjectOutputStream, ObjectInputStream with FSTObjectOutput,FSTObjectInput.
+Basically you just replace  `ObjectOutputStream, ObjectInputStream` with `FSTObjectOutput,FSTObjectInput`.
 
 ```java
 public MyClass myreadMethod( InputStream stream ) throws IOException, ClassNotFoundException 
