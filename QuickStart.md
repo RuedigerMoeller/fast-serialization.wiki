@@ -205,7 +205,7 @@ a serializer is registered at the {{{FSTConfiguration}}} Object:
 (ofc you have to use exactly this configuration later on in the FSTObjectIn/OutputStream).
 
 > **Note**  
-The reason having 3 methods (read, write, instantiate) allows to read from the sream *before* creating the object (e.g. to decide which class to create). Common case is to just override and implement read/write, however there are cases where read is empty and the full object is created and read in the instantiate method.
+The reason having 3 methods (read, write, instantiate) allows to read from the stream *before* creating the object (e.g. to decide which class to create). Common case is to just override and implement read/write, however there are cases where read is empty and the full object is created and read in the instantiate method.
 
 ### Unsafe / Byte Order Issues
 
