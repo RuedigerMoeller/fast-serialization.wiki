@@ -1,6 +1,5 @@
-# Quick Introduction
 
-## Plain ObjectOutputStream Replacement
+### Plain ObjectOutputStream Replacement
 
 Simple [Source Example](https://github.com/RuedigerMoeller/fast-serialization/blob/master/src/test/java/de/ruedigermoeller/serialization/testclasses/docusample/FSTTestApp.java)
 
@@ -40,17 +39,20 @@ public void mywriteMethod( OutputStream stream, MyClass toWrite ) throws IOExcep
     out.close();
 }
 ```
-*!* Note that if you write with a type, you also have to read with the same type.
-
-*!* Note that if you create an instance with each serialization you *should close* the FSTStream, because behind the scenes some datastructures are cached and reused. If this fails, you might observe a a performance hit (too much object creation going on), especially if you encode lots of smallish objects.
-
+> **Note**   
+if you write with a type, you also have to read with the same type.  
 
 
-==== Recommended threadsafe Use ====
+> **Note**   
+if you create an instance with each serialization you *should close* the FSTStream, because behind the scenes some datastructures are cached and reused. If this fails, you might observe a performance hit (too much object creation going on), especially if you encode lots of smallish objects.
+
+
+
+### Recommended threadsafe Use
 
 In order to optimize object reuse and thread safety, FSTConfiguration provides 2 simple factory methods to obtain input/outputstream instances:
 
-{{{
+```java
 ...
 // ! reuse this Object, it caches metadata. Performance degrades massively
 // if you create a new Configuration Object with each serialization !
@@ -73,56 +75,65 @@ public void mywriteMethod( OutputStream stream, MyClass toWrite ) throws IOExcep
     out.flush();
     stream.close();
 }
-}}}
+```
 
-This will create and reuse a single {{{FSTIn/OutputStream}}} instance per thread, which implies you should not save references to streams returned from that method.
+This will create and reuse a single FSTIn/OutputStream instance per thread, which implies you should not save references to streams returned from that method. YOu can also use a global FSTConfiguration throughout your app using FSTConfiguration.getDefaultConfiguration() (that's what configuration free constructors do)
 
-* Zero Privacy :) *
+### Accessing underlying byte data
 
-{{{FSTObjectOutput}}} temporary serializes into a byte array. You can set the underlying byte array, access it etc. . This makes it easy i.e. to serialize an Object, then take the resulting byte array and do whatever you want with that. Both streams have a "resetForReuse()" which allows to reuse a given instance (e.g. write an object, take the bytearray and send it somewhere or multiple times without re-encoding, reset and write another object). This way one can avoid massive object creation overhead often induced by closed Stream Interfaces. Ofc you have to be careful regarding accidental shared byte[] arrays when doing so.
+FSTObjectOutput temporary serializes into a byte array. You can set the underlying byte array, access it etc. . This makes it easy i.e. to serialize an Object, then take the resulting byte array and do whatever you want with that. Both streams have a "resetForReuse()" which allows to reuse a given instance (e.g. write an object, take the bytearray and send it somewhere or multiple times without re-encoding, reset and write another object). This way one can avoid massive object creation overhead often induced by closed Stream Interfaces. Ofc you have to be careful regarding accidental shared byte[] arrays when doing so.
 
-==== What is that {{{FSTConfiguration}}} ? ====
+### What is that FSTConfiguration ? 
 
 This class defines the encoders/decoders used during serialization. Usually you just create one global singleton (instantiation of this class is very expensive). Usage of several distinct Configurations is for special use cases which require some in-depth knowledge of FST code. You probably never will need more than this one default instance.
 
 e.g.
 
-{{{
+```
 public class MyApplication {
     static FSTConfiguration singletonConf = FSTConfiguration.createDefaultConfiguration();
     public static FSTConfiguration getInstance() {
         return singletonConf;
     }
 }
-}}}
+```
 
-You can customize the FSTConfiguration returned by {{{createDefaultConfiguration()}}}. E.g. register new or different serializers, some hooks, set additional flags on defined serializers etc. . Just have a look on the source.
+You can customize the FSTConfiguration returned by createDefaultConfiguration(). E.g. register new or different serializers, some hooks, set additional flags on defined serializers etc. . Just have a look on the source.
+
+**Ressolvement Order**
+
+ * If a serializer is registered, this will be used
+ * Check for externalizable interface
+ * Check for JDK special methods (e.g. writeObject/readObject/readReplace/writeReplace). If found, use compatibility mode for that class (=>slow, avoid)
+ * Use default FST serialization implementation
 
 One easy and important Optimization is to register classes which are serialized for sure in your application at the FSTCOnfiguration object. This way FST can avoid writing classnames.
 
-*!* Reader and writer configuration should be identical. Even the order of class registration matters.
+> **Note**  
+Reader and writer configuration should be identical. Even the order of class registration matters.
 
 
 
-==== Multi threaded read/write ====
+### Multi threaded read/write 
 
 You cannot read write from different Threads into the same {{{FSTInput/OutputStream}}}. However you can create/use an arbitrary number of {{{FSTInput/OutputStreams}}} sharing one FSTConfiguration. Just see above "Recommended Usage"
 
 
-==== Huge Objects / chunked,streaming I/O: ====
+### Huge Objects / chunked,streaming I/O: 
 
 The encoded Objects are written to the underlying stream once you close/flush the FSTOutputStream. Vice versa, the FSTInput reads the full stream until it starts decoding. 
 
 This may be a problem in case you read/write huge Objects or want to stream an object graph in small chunks.
 
-A work around in the current version would be to write your Objects chunked (e.g. if you have a List of Objects to serialize, create a new FSTObjectOutput for each Object of the list). Usually allocating some 100 kByte (or even MB) of byte arrays should not be a problem, I just mention this limitation in case you plan reading/writing huge Object Trees or you are trying to stream an object graph in small chunks.
+A work around in the current version would be to write your Objects chunked (e.g. if you have a List of Objects to serialize, create a new FSTObjectOutput for each Object of the list). Usually allocating some 100 kByte (or even MB) of byte arrays should not be a problem, I just mention this limitation in case you plan reading/writing huge object graphs or you are trying to stream an object graph in small chunks.
 
+I know of users still preferring FST for very large object graphs. Maximum size is then determined by int index, so an object graph has a max size of ~1.5 GB. 
 
-==== Conditional Decoding ====
+### Conditional Decoding
 
 There are scenarios (e.g. when using multicast), where a receiver conditionally wants to skip decoding parts of a received Object in order to save CPU time. With FST one can achieve that using the @Conditional annotation.
 
-{{{
+```java
 class ConditionalExample {
    int messagetype;
 
@@ -131,7 +142,7 @@ class ConditionalExample {
 
 ...
 }
-}}}
+```
 
 if you read the Object, do the following:
 {{{
