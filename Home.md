@@ -1,3 +1,6 @@
-this project is currently hosted in googlecode, I'll move it here soon ..
+
+
+this project has just moved from googlecode, not all documentation has been ported ...
 
 https://code.google.com/p/fast-serialization/
+
