@@ -1,30 +1,12 @@
-==Short Guide==
+# Quick Introduction
 
-(Maven see project page.)
+## Plain ObjectOutputStream Replacement
 
+Simple [Source Example](https://github.com/RuedigerMoeller/fast-serialization/blob/master/src/test/java/de/ruedigermoeller/serialization/testclasses/docusample/FSTTestApp.java)
 
+Basically you just replace the ObjectOutputStream, ObjectInputStream with FSTObjectOutput,FSTObjectInput.
 
-Content:
-
-[#Plain_ObjectOutputStream_Replacement Simple ObjectOutputStream Replacement]
-
-[#Recommended_threadsafe_Use Recommended Use of FST Streams]
-
-[#What_is_that_FSTConfiguration_? FSTConfiguration]
-
-[#Conditional_Decoding Conditional Decoding]
-
-[#Custom_Serializers Custom Serializers]
-
-[#Unsafe_/_Byte_Order_Issues About Unsafe and ByteOrder Issues]
-
-
-[http://code.google.com/p/fast-serialization/source/browse/trunk/src/test/java/de/ruedigermoeller/serialization/testclasses/docusample/FSTTestApp.java Complete Source Example]
-
-==== Plain {{{ObjectOutputStream}}} Replacement ====
-
-Basically you just replace the {{{ObjectOutputStream, ObjectInputStream}}} with {{{FSTObjectOutput,FSTObjectInput}}}.
-{{{
+```java
 public MyClass myreadMethod( InputStream stream ) throws IOException, ClassNotFoundException 
 {
     FSTObjectInput in = new FSTObjectInput(stream);
@@ -39,10 +21,10 @@ public void mywriteMethod( OutputStream stream, MyClass toWrite ) throws IOExcep
     out.writeObject( toWrite );
     out.close(); // required !
 }
-}}}
+```
 
 if you know the type of the Object (saves some bytes for the class name of the initial Object) you can do:
-{{{
+```java
 public MyClass myreadMethod(InputStream stream) throws IOException, ClassNotFoundException
 {
     FSTObjectInput in = new FSTObjectInput(stream);
@@ -57,7 +39,7 @@ public void mywriteMethod( OutputStream stream, MyClass toWrite ) throws IOExcep
     out.writeObject( toWrite, MyClass.class );
     out.close();
 }
-}}}
+```
 *!* Note that if you write with a type, you also have to read with the same type.
 
 *!* Note that if you create an instance with each serialization you *should close* the FSTStream, because behind the scenes some datastructures are cached and reused. If this fails, you might observe a a performance hit (too much object creation going on), especially if you encode lots of smallish objects.
