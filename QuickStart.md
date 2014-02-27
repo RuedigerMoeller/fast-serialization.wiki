@@ -158,7 +158,7 @@ if you read the Object, do the following:
         Object res = in.readObject(cl);
 ```
 
-The {{{FSTObjectInput}}} will deserialize all fields of {{{ConditionalExample}}} then call 'shouldSkip' giving in the partially-deserialized Object. If the shouldSkip method returns false, the @Conditional reference will be decoded and set, else it will be skipped.
+The `FSTObjectInput` will deserialize all fields of `ConditionalExample` then call 'shouldSkip' giving in the partially-deserialized Object. If the shouldSkip method returns false, the @Conditional reference will be decoded and set, else it will be skipped.
 
 ### Custom Serializers
 
@@ -166,7 +166,7 @@ By default FST falls back to the methods defined by the JDK. Especially if priva
 
 So if you have trouble with stock JDK serilaization speed/efficiency, you might want to register a piece of custom code defining how to read and write an object of a specific class.
 
-the basic interface to define the serialization of an Object is {{{FSTObjectSerializer}}}. However in most cases you'll use a subclass of {{{FSTBasicObjectSerializer}}}.
+the basic interface to define the serialization of an Object is `FSTObjectSerializer`. However in most cases you'll use a subclass of `FSTBasicObjectSerializer`.
 
 The FSTDateSerializer delivered with FST (note the registration in the instantiate method, you need to do it if you instantiate the object by yourself):
 ```
@@ -192,7 +192,7 @@ public class FSTDateSerializer extends FSTBasicObjectSerializer {
 }
 ```
 
-a serializer is registered at the {{{FSTConfiguration}}} Object:
+a serializer is registered at the `FSTConfiguration` Object:
 ```java
    static {
    ...
@@ -217,7 +217,7 @@ Consider this as a special option usable for inhouse / intra server communicatio
 
 If `FSTConfiguration.preferSpeed` is true, also native arrays will be serialized using unsafe operations, which means no value compression is applied and may result in significant higher size of a serialized object. However often speed matters more than size e.g. when serializing to Off-Heap, Shared Memory queues or fast networks such as IB or 10GBit ethernet (even 1GBit ethernet is not that easy saturated if one uses some of the various slowish enterprise frameworks).
 
-Usage of Unsafe can be enabled by calling {{{"System.setProperty("fst.unsafe","true")"}}} **prior to referencing any FST class**. A better approach is to switch Unsafe usage at command line like `java -Dfst.unsafe=true ...` when starting your program.
+Usage of Unsafe can be enabled by calling `"System.setProperty("fst.unsafe","true")"` **prior to referencing any FST class**. A better approach is to switch Unsafe usage at command line like `java -Dfst.unsafe=true ...` when starting your program.
 
 
 If you use FST in client server applications or heterogenous networks you might run into byte order issues, as the byteorder of an x86 and (RIP) Solaris SPARC machine are different.
