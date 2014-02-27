@@ -1,4 +1,3 @@
-
 ### Plain ObjectOutputStream Replacement
 
 Simple [Source Example](https://github.com/RuedigerMoeller/fast-serialization/blob/master/src/test/java/de/ruedigermoeller/serialization/testclasses/docusample/FSTTestApp.java)
@@ -116,7 +115,7 @@ Reader and writer configuration should be identical. Even the order of class reg
 
 ### Multi threaded read/write 
 
-You cannot read write from different Threads into the same {{{FSTInput/OutputStream}}}. However you can create/use an arbitrary number of {{{FSTInput/OutputStreams}}} sharing one FSTConfiguration. Just see above "Recommended Usage"
+You cannot read write from different Threads into the same FSTInput/OutputStream. However you can create/use an arbitrary number of FSTInput/OutputStreams sharing one FSTConfiguration. Just see above "Recommended Usage"
 
 
 ### Huge Objects / chunked,streaming I/O: 
@@ -145,7 +144,7 @@ class ConditionalExample {
 ```
 
 if you read the Object, do the following:
-{{{
+```java
         FSTObjectInput.ConditionalCallback conditionalCallback = new FSTObjectInput.ConditionalCallback() {
             @Override
             public boolean shouldSkip(Object halfDecoded, int streamPosition, Field field) {
@@ -157,21 +156,20 @@ if you read the Object, do the following:
         FSTObjectInput fstin = new FSTObjectInput(instream, conf);
         fstin .setConditionalCallback(conditionalCallback);
         Object res = in.readObject(cl);
-
-
-}}}
+```
 
 The {{{FSTObjectInput}}} will deserialize all fields of {{{ConditionalExample}}} then call 'shouldSkip' giving in the partially-deserialized Object. If the shouldSkip method returns false, the @Conditional reference will be decoded and set, else it will be skipped.
 
-==== Custom Serializers ====
+### Custom Serializers
 
-By default FST falls back to the methods defined by the JDK. Especially if private methods like 'writeObject' are involved, performance suffers, because reflection must be used. Additionally the efficiency of some stock JDK classes is _cruel_ regarding size and speed. The FST default configuration ({{{FSTConfiguration.createDefaultConfiguration()}}}) already registers some serializers for common classes (popular Collections and some other frequently used classes).
+By default FST falls back to the methods defined by the JDK. Especially if private methods like 'writeObject' are involved, performance suffers, because reflection must be used. Additionally the efficiency of some stock JDK classes is _cruel_ regarding size and speed. The FST default configuration already registers some serializers for common classes (popular Collections and some other frequently used classes).   
+
 So if you have trouble with stock JDK serilaization speed/efficiency, you might want to register a piece of custom code defining how to read and write an object of a specific class.
 
 the basic interface to define the serialization of an Object is {{{FSTObjectSerializer}}}. However in most cases you'll use a subclass of {{{FSTBasicObjectSerializer}}}.
 
 The FSTDateSerializer delivered with FST (note the registration in the instantiate method, you need to do it if you instantiate the object by yourself):
-{{{
+```
 public class FSTDateSerializer extends FSTBasicObjectSerializer {
     @Override
     public void writeObject(FSTObjectOutput out, Object toWrite, FSTClazzInfo clzInfo, FSTClazzInfo.FSTFieldInfo referencedBy) 
@@ -192,7 +190,7 @@ public class FSTDateSerializer extends FSTBasicObjectSerializer {
         return res;
     }
 }
-}}}
+```
 
 a serializer is registered at the {{{FSTConfiguration}}} Object:
 {{{
@@ -204,6 +202,7 @@ a serializer is registered at the {{{FSTConfiguration}}} Object:
 
 (ofc you have to use exactly this configuration later on in the {{{FSTObjectIn/OutputStream}}}).
 
+> **Note**  
 The point of having 3 methods (read, write, intantiate) allows to read from the sream *before* creating the object (e.g. to decide which class to create). Common case is to just override and implement read/write, however there are cases where read is empty and the full object is created and read in the instantiate method.
 
 ==== Unsafe / Byte Order Issues ====
