@@ -51,7 +51,7 @@ Memory layout:
 
 ### How does this work ?
 
-Structs are stored in byte arrays, additionally FST generates "pointer"-alike Wrapper Classes at runtime providing access to the flattened objects inside the byte array. One could put an arbitrary number of struct instances into a single byte array.
+Structs are stored in byte arrays or native allocated offheap memory, additionally FST generates "pointer"-alike Wrapper Classes at runtime providing access to the flattened objects inside the byte array. One could put an arbitrary number of struct instances into a single byte array.
 
 To define the actual layout of a struct, a program provides an OnHeap template instance. This template instance then can be used to create new struct instances with help of an Allocator instance. The values of the template instance also determine initial values of a struct instance. Constructors of a struct class are not executed (except one creates the struct class on-heap using regular "new").
 
