@@ -98,8 +98,8 @@ https://fast-serialization.googlecode.com/files/structiter.html
 ### Rules for structable classes
 
   * a structable class has to inherit FSTStruct
+  * a struct class can only contain fields that reference subclasses of FSTStruct or primitive types. It is not possible to have references from within a struct to a heap object.
   * no direct public field access possible. You need to use getter/setter methods. This does not apply for member methods.
-  * a structable class can only contain fields that reference FSTStruct and subclasses or primitives. It is not possible to have references from within a struct to a heap object.
   * all fields and methods must be non-final public or protected. (required to enable instrumentation)
   * Valid structs cannot be inner classes of other FSTStruct classes.
   * no direct references to embedded arrays are allowed. You have to create array accessor methods following a defined naming pattern.
@@ -110,6 +110,9 @@ https://fast-serialization.googlecode.com/files/structiter.html
   * you cannot synchronize on embedded objects
   * the template object defining the layout and initial values of struct(s) must not contain cyclic references 
   * System.identityHashcode delivers the identity of the access wrapper, not the embedded object.
+
+>Although the list above seems pretty long, if you keep things simple and avoid methods besides getters/setters its not that hard to create valid struct classes. See structs as pure data record storage rather than full fledged objects to keep things simple.
+
 
 ### Simple fields 
 
