@@ -12,15 +12,29 @@ Doing low-level, unsafe Java coding is less errorprone and more portable than mi
 
 **You are encouraged to at least read every heading of this document, trial-and-error will not work that good for this library**
 
+
+### What are FST Structs
+
+FST Structs enable to store structured data in a continuous block of memory. The memory can be allocated on the heap using a byte[] array or can be allocated off the java heap in native memory.
+
+### Why FST Structs
+
+ * Memory has become cheap, but we cannot make use of large heaps (>32GB) in java, because GC pauses increase with Java-Heap Size. (see also [this](http://java-is-the-new-c.blogspot.de/2013/07/what-drives-full-gc-duration-its.html) blogpost and related).
+ * Structured Data in Java has high overhead because embedded Datatypes (e.g. String) are full blown objects. A String member of a class with value "A" requires 60 to 80 byzes on the heap (depends on VM version and 32/64 bit), which means >90% memory overhead. Frequently your 60 GB on-heap data structures boil down to some 5GB is stored in packed structs.
+ * Using FST Structs as a message encoding (e.g. direct inter process messaging in a cluster) one can skip en/decoding completely as it is possible to directly access a struct's data using a wrapper class.  
+ * When doing high performance mass processing, structs provide better cache locality which can result in significant better throughput.
+ 
+### Use cases
+
+ * store/cache huge amounts of data records without impact on GC duration
+ * highperformance data transfer in a cluster or inbetween processes
+
 ### Introduction
 
 >_In C++, one needs to sacrifice performance in order to get convenience, in Java one needs to sacrifice convenience in order to get performance_
 
-
-While serialization can flatten any Object Graph into a byte array, one needs to deserialize the Object in order to access the data contained. Frequently (offheap objects, locality) one would like to access the data without the costly "deserialization"-part.
-
 FSTStructs provide a way to store and access data in a deterministic structured layout in a continuous chunk of memory.
-I therefore use runtime byte code generation and (may change in future) the Unsafe class in order to redirect member access inside methods to an underlying {{{byte[]}}}} array.
+I therefore use runtime byte code generation and (may change in future) the Unsafe class in order to redirect member access inside methods to an underlying byte[] array or offheap memory (see `Bytez` class).
 
 While there are a lot compromises to be made (a clean, orthogonal implementation would require VM extensions) when defining FSTStructs, there are a lot of benefits when "flattening" data structures in a still accessible way:
 
