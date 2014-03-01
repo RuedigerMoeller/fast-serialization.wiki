@@ -12,6 +12,7 @@ Doing low-level, unsafe Java coding is less errorprone and more portable than mi
 
 **You are encouraged to at least read every heading of this document, trial-and-error will not work that good for this library**
 
+> since version 1.34 structs can optionally be backed by native allocated memory. Since this document was written earlier, it still uses the term "backing byte[]" in some places.
 
 ### What are FST Structs ?
 
