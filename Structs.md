@@ -92,7 +92,6 @@ In order to pass a structure embedded object to outer code, a 'pointer' (accesso
 
 Embedded Objects can be rewritten, however one gets an exception if the new object requires more bytes than the previous. 
 
-[some benchmarks](https://raw.github.com/RuedigerMoeller/fast-serialization/master/img/structiter.html)
 
 ### Rules for structable classes
 
@@ -416,9 +415,7 @@ In short: whenever you want to keep a reference on an embedded struct, call deta
 
 By using C-ish pointer moving, performance is often superior to usual on-heap structures. If one uses the convenience layer, performance of data access degrades with the nesting depth of substructures. Primitive fields on first level e.g. {{{mystruct.getInt()}}} are as fast as normal object field access after the JIT kicked in. {{{mystruct.getSubstructure().getInt()}}} is 2 to 3 times slower.
 
-Benchmark iterating arrays of structs vs. arrays of on heap objects.
-
-http://fast-serialization.googlecode.com/files/structiter.html
+[Benchmark iterating arrays of structs vs. arrays of on heap objects](https://github.com/RuedigerMoeller/fast-serialization/wiki/StructBench)
 
 Details Pending ..
 
