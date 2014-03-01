@@ -13,11 +13,11 @@ Doing low-level, unsafe Java coding is less errorprone and more portable than mi
 **You are encouraged to at least read every heading of this document, trial-and-error will not work that good for this library**
 
 
-### What are FST Structs
+### What are FST Structs ?
 
 FST Structs enable to store structured data in a continuous block of memory. The memory can be allocated on the heap using a byte[] array or can be allocated off the java heap in native memory.
 
-### Why FST Structs
+### Why FST Structs ?
 
  * Memory has become cheap, but we cannot make use of large heaps (>32GB) in java, because GC pauses increase with Java-Heap Size. (see also [this](http://java-is-the-new-c.blogspot.de/2013/07/what-drives-full-gc-duration-its.html) blogpost and related).
  * Structured Data in Java has high overhead because embedded Datatypes (e.g. String) are full blown objects. A String member of a class with value "A" requires 60 to 80 byzes on the heap (depends on VM version and 32/64 bit), which means >90% memory overhead. Frequently your 60 GB on-heap data structures boil down to some 5GB is stored in packed structs.
