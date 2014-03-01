@@ -111,7 +111,7 @@ https://fast-serialization.googlecode.com/files/structiter.html
   * the template object defining the layout and initial values of struct(s) must not contain cyclic references 
   * System.identityHashcode delivers the identity of the access wrapper, not the embedded object.
 
->Although the list above seems pretty long, if you keep things simple and avoid methods besides getters/setters its not that hard to create valid struct classes. See structs as pure data record storage rather than full fledged objects to keep things simple.
+>Although the list above seems pretty long, if you keep things simple and avoid methods besides getters/setters its not that hard to create valid struct classes. Use structs as pure data record storage rather than full fledged objects to keep things simple.
 
 
 ### Simple fields 
