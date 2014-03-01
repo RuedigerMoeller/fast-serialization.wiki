@@ -20,7 +20,7 @@ FST Structs enable storage of structured data in a continuous block of memory. T
 ### Why FST Structs ?
 
  * Memory has become cheap, but we cannot make use of large heaps (>32GB) in java, because GC pauses increase with Java-Heap Size. (see also [this](http://java-is-the-new-c.blogspot.de/2013/07/what-drives-full-gc-duration-its.html) blogpost and related).
- * Structured Data in Java has high overhead because embedded Datatypes (e.g. String) are full blown objects. A String member of a class with value "A" requires 60 to 80 bytes on the heap (depends on VM version and 32/64 bit), which means >90% memory overhead. Frequently your 60 GB on-heap data structures boil down to some 5GB is stored in packed structs.
+ * Structured Data in Java has high overhead because embedded Datatypes (e.g. String) are full blown objects. A String member of a class with value "A" requires 60 to 80 bytes on the heap (depends on VM version and 32/64 bit), which means >90% memory overhead. Frequently your 60 GB on-heap data structures boil down to some 5GB stored in packed structs.
  * Using FST Structs as a message encoding (e.g. direct inter process messaging in a cluster) one can skip en/decoding completely as it is possible to directly access a struct's data using a wrapper class.  
  * When doing high performance mass processing, structs provide better cache locality which can result in significant better throughput.
  
