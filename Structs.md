@@ -317,13 +317,13 @@ present to be able to use integer keys in {{{StructMap}}}
 == FSTStructAllocator and allocation patterns ==
 
 Let's look on a object on the heap
+![](https://raw.github.com/RuedigerMoeller/fast-serialization/master/img/comlexheapobject.PNG)
 
-https://fast-serialization.googlecode.com/files/comlexheapobject.PNG
 
 Usually an object contains several subobjects. E.g. a String which in turn contains a character array etc. .
 This can be transformed to a FSTStruct backed by a single byte array and an accesswrapper which 'acts' like the objects (with slightly different semantics, see section 'volatile access wrapper').
 
-https://fast-serialization.googlecode.com/files/singlebyte.PNG
+![](https://raw.github.com/RuedigerMoeller/fast-serialization/master/img/singlebyte.PNG)
 
 One can choose to create an access wrapper ('pointer) for each struct allocated, this will save instances in case the flattened Object has at least 2 subobjects (e. one String+its char[]). With this use case one can treat the "complex Object" like any other object, synchronize on it, put it to on-heap collections etc. . The underlying byte array then will be freed when the wrapper is GC'ed.
 
