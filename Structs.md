@@ -15,7 +15,7 @@ Doing low-level, unsafe Java coding is less errorprone and more portable than mi
 
 ### What are FST Structs ?
 
-FST Structs enable to store structured data in a continuous block of memory. The memory can be allocated on the heap using a byte[] array or can be allocated off the java heap in native memory.
+FST Structs enable storage of structured data in a continuous block of memory. The memory can be allocated on the heap using a byte[] array or can be allocated off the java heap in native memory.
 
 ### Why FST Structs ?
 
