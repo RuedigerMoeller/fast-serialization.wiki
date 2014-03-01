@@ -45,13 +45,6 @@ While there are a lot compromises to be made (a clean, orthogonal implementation
   * data structures can be de/encoded easy from external languages
   * nearby allocation free code for extreme requirements (e.g. latency).
 
-see my blog for some research regarding effects of instance saving and locality on GC:
-
-http://java-is-the-new-c.blogspot.de/2013/07/what-drives-full-gc-duration-its.html
-
-http://java-is-the-new-c.blogspot.de/2013/07/impact-of-large-primitive-arrays-blobs.html
-
-
 Memory layout:
 ![.](https://raw.github.com/RuedigerMoeller/fast-serialization/master/img/structlayout.PNG)
 
