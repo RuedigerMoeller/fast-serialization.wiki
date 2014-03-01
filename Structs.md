@@ -330,7 +330,8 @@ One can choose to create an access wrapper ('pointer) for each struct allocated,
 
 Another option is to allocate larger chunks of byte[] and store several structs inside this. FSTStructAllocator allows to set the chunksize measured in number of Objects or absolute bytes (may create unused bytes at the end of each chunk).
 
-https://fast-serialization.googlecode.com/files/chunked.PNG
+![](https://raw.github.com/RuedigerMoeller/fast-serialization/master/img/chunked.PNG)
+
 
 the byte array will be freed if all access wrapper objects pointing to it are freed.
 
@@ -354,7 +355,7 @@ the byte array will be freed if all access wrapper objects pointing to it are fr
 
 most common case is probably create arrays with only one access object:
 
-https://fast-serialization.googlecode.com/files/array.PNG
+![](https://raw.github.com/RuedigerMoeller/fast-serialization/master/img/array.PNG)
 
 == Warning regarding persistence, IPC, messaging of FSTStructs ==
 
