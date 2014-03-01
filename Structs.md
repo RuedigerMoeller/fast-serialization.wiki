@@ -92,8 +92,7 @@ In order to pass a structure embedded object to outer code, a 'pointer' (accesso
 
 Embedded Objects can be rewritten, however one gets an exception if the new object requires more bytes than the previous. 
 
-some benchmarks:
-![](https://raw.github.com/RuedigerMoeller/fast-serialization/master/img/structiter.html)
+[some benchmarks](https://raw.github.com/RuedigerMoeller/fast-serialization/master/img/structiter.html)
 
 ### Rules for structable classes
 
