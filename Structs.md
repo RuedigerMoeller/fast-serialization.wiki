@@ -45,19 +45,20 @@ While there are a lot compromises to be made (a clean, orthogonal implementation
   * data structures can be de/encoded easy from external languages
   * nearby allocation free code for extreme requirements (e.g. latency).
 
-Memory layout:
+Memory layout:  
+
 ![.](https://raw.github.com/RuedigerMoeller/fast-serialization/master/img/structlayout.PNG)
 
-==How does this work ?==
+### How does this work ?
 
 Structs are stored in byte arrays, additionally FST generates "pointer"-alike Wrapper Classes at runtime providing access to the flattened objects inside the byte array. One could put an arbitrary number of struct instances into a single byte array.
 
 To define the actual layout of a struct, a program provides an OnHeap template instance. This template instance then can be used to create new struct instances with help of an Allocator instance. The values of the template instance also determine initial values of a struct instance. Constructors of a struct class are not executed (except one creates the struct class on-heap using regular "new").
 
-Technically FST separates object header and instance fields. So the data of an object is stored inside a flat byte[]. In order to access the data, an accessor instance pointing to the embedded data has to be created. By moving the address-pointer of such an accessor class (generated at runtime) one can use a single instance to read different datasets stored in the flat byte array. FST has a per-thread cache of those wrappers (i call them pointer) in order to enable transparent access to structures and embedded substructures.
+Technically, FST separates object header and instance fields. So the data of an object is stored inside a flat `Bytez` implementation. In order to access the data, an accessor instance pointing to the embedded data has to be created. By moving the address-pointer of such an accessor class (generated at runtime) one can use a single instance to read different datasets stored in the flat byte source. FST has a per-thread cache of those wrappers (i call them pointer) in order to enable transparent access to structures and embedded substructures.
 
 Code Examples:
-{{{
+```java
         
         // build template
         TestInstrument template = new TestInstrument();
@@ -68,32 +69,32 @@ Code Examples:
 
         StructArray<TestInstrument> instruments = allocator.newArray(100000);
 
-}}} 
+```
 
 results in a flat array of in-place copies of the given "template" instance. One can access this like usual object structures like
 
-{{{
+```java
         sum = 0;
         for ( int i = 0; i < instruments.size(); i++ ) {
             sum+=instruments.get(i).getAccumulatedQty();
         }
-}}}
+```
 
 In order to pass a structure embedded object to outer code, a 'pointer' (accessor class instance) must be created. FST Byte code instrumentation automatically creates and caches those 'accessor classes'. However if you want to 'keep' (assign) such a struct object, a call to 'detach()' is required. Else subsequent calls will point your accessor to another instance (accessors are reused).
 
 
-{{{
+```java
         TestInstrumentLeg toDetach = instruments.get(i).legs(1);
         toDetach.detach();
         otherCode(toDetach);
-}}}
+```
 
 Embedded Objects can be rewritten, however one gets an exception if the new object requires more bytes than the previous. 
 
 some benchmarks:
 https://fast-serialization.googlecode.com/files/structiter.html
 
-== Rules for structable classes ==
+### Rules for structable classes
 
   * a structable class has to inherit FSTStruct
   * no direct public field access possible. You need to use getter/setter methods. This does not apply for member methods.
@@ -109,11 +110,11 @@ https://fast-serialization.googlecode.com/files/structiter.html
   * the template object defining the layout and initial values of struct(s) must not contain cyclic references 
   * System.identityHashcode delivers the identity of the access wrapper, not the embedded object.
 
-== Simple fields ==
+### Simple fields 
 
 primitive fields can be declared straight forward and can be accessed directly from method code.
 
-{{{
+```java
 public class SubStruct extends FSTStruct {
     StructString name = new StructString(30);
     int age = 42;
@@ -145,13 +146,13 @@ public class Example extends FSTStruct {
         return "Example if:"+intField+" d:"+d;
     }
 }
-}}}
+```
 
 Note, that this class is fully operable when allocated as usual on the heap.
 
 if we create a struct array from that
 
-{{{
+```java
     STStructAllocator<Example> allocator = 
              new FSTStructAllocator<Example>(new Example());
 
@@ -162,7 +163,7 @@ if we create a struct array from that
     exampleArray.get(10).getSub().getName().setString("Me"); // rewrite StructString content
     exampleArray.get(10).getSub().setName( new StructString("You") ); // rewrite StructString object
 
-}}}
+```
 
 we get an array of 1 million Example struct instances, initialzed as a copy of the template given by "new Example()". The difference is, that a "normal" implementation would have created 3.000.001 Objects (array and 1 million Example, 1 million substruct, 1 million structstring instances), which (if not temporary) will cost the garbage collector ~800 to 1250 ms to traverse.
 The struct example actually allocates one large byte array, which will have practical no impact on GC duration. The data is 'hidden' from the Garbage Collector. 
@@ -172,16 +173,16 @@ The struct example actually allocates one large byte array, which will have prac
 if you examine in a debugger the (volatile) structpointer obtained by {{{exampleArray.get(10).getSub()}}} you will note, that the instance variables are null or 0. This is because FST instrumentation patches all accesses of the methods of 'Example' and redirects the read/write to the underlying byte array. This is not the case if you allocate it regular on the heap with {{{new}}}. 
 
 *Important:* If you need a permanent reference, call 'detach()' on the volatile access wrapper:
-{{{
+```java
     SubStruct sub = exampleArray.get(10).getSub();
     sub.detach();
-}}}
+```
 
-== Arrays of Primitives ==
+### Arrays of Primitives
 
 while it is possible to patch field access in a methods byte code in order to redirect the code from fields to the {{{byte[]}}} backing the struct, this does not work for arrays. Therefore there are harder rules to follow when using arrays of primitives inside a struct's code.
 
-{{{
+```java
 class .. extends FSTStruct {
     protected int array[] = new int[50];
     public int array(int index) { return anArray[index]; }
@@ -192,7 +193,7 @@ class .. extends FSTStruct {
         for ( int i = 0; i < arrayLen(); i++ )
             array(i,array(i)+toAdd);
     }
-}}}
+```
 
 All array accesses must use the 3 accessor methods. Once this class is struct-allocated, instrumentation will redirect those accessormethods to another place (array will be null then).
 
@@ -200,11 +201,11 @@ Again you can test your code using usual 'new' allocation as its hard to debug t
 
 The naming pattern has to be 
 
-{{{
+```java
 protected|public int [arrayfieldName]Len()
 protected|public int [arrayfieldName](int index)
 protected|public void [arrayfieldName](int index, int value)
-}}}
+```
 
 if these naming pattern is not used, instrumentation will not patch the method resulting in malfunction of your class once it is struct allocated.
 
@@ -214,11 +215,11 @@ When this class is struct allocated, the array elements will directly sit behind
 
 It is possible to obtain the base adress (explained below in hacking section) of the embedded array data and read this direct without the {{{[]}}} operator. This can actually be faster than usual array[index] on heap performance. However this is required in rare cases and the resulting code is very C-ish and strange.
 
-== Arrays of Objects ==
+### Arrays of Objects
 
 arrays of substructures should be kept of equal types, else things might get complicated. The same rules as for primitive arrays apply, however there is the exception that you somehow try to set a larger Object than initially given by the template, this will result in an exception.
 
-{{{
+```java
 class .. extends FSTStruct {
 
     protected StructString array[] = { new StructString("x"), new StructString("xx"), new StructString("xxx",10)};
@@ -227,13 +228,13 @@ class .. extends FSTStruct {
     public void array(int index, StructString value) { anArray[index] = value; }
     public int arrayLen() { return anArray.length; }
 
-}}}
+```
 
 Note that the array content has to be initialized in the template instance given to the allocator class. FST will search for the largest element in your template array, this will then determine the size of *each* element  in the struct array. In the example above, all StructStrings of the array will get a max len of 10, because the last element has this size.
 
 One can also use the @Templated annotation to define the initial values of a Struct array.
 
-{{{
+```java
 class .. extends FSTStruct {
 
     @Templated
@@ -243,13 +244,13 @@ class .. extends FSTStruct {
     public void array(int index, StructString value) { anArray[index] = value; }
     public int arrayLen() { return anArray.length; }
 
-}}}
+```
 
 in this case all elements in the array will be initialized with a copy of the first element. 
 
 To define larger array size consider a template setup method like:
 
-{{{
+```java
 class MyStruct extends FSTStruct {
 
     public static MyStruct createTemplate() {
@@ -266,13 +267,13 @@ class MyStruct extends FSTStruct {
     public void array(int index, StructString value) { anArray[index] = value; }
     public int arrayLen() { return anArray.length; }
 
-}}}
+```
 
 *untyped Object arrays*
 
 it is possible to store losely typed substructures e.g.:
 
-{{{
+```java
 class UnTyped extends FSTStruct {
 
     protected FSTStruct array[] = { new StructString("x"), new StructInt(13), new SubStruct()};
@@ -281,34 +282,34 @@ class UnTyped extends FSTStruct {
     public void array(int index, FSTStruct value) { anArray[index] = value; }
     public int arrayLen() { return anArray.length; }
 
-}}}
+```
 
 however things get tricky, you have to call cast() then when accessing those elements
 
-{{{ 
+```java 
 for (..) {
    FSTStruct tmp = unTyped.array(i).cast();
    if ( tmp instanceof .. ) {
    }
 }
-}}}
+```
 
 a note on performance: if you set an object (field or array element), the content of the given object is copied in place of the previous object. Its faster, if you create an offheap instance of the object to set ((memCopy). Additionally you need fewer object allocations.
-{{{
+```java
    StructString tmp = allocator.newStruct(new StructString(20));
    for ( int i = 0; .. ) {
       tmp.setString( "count "+i );
       mystruct.array(i,tmp); // copy !
    }
-}}}
+```
 is faster than
-{{{
+```java
    for ( int i = 0; .. ) {
       mystruct.array(i,new StructString("count "+i));
    }
-}}}
+```
 
-== Built in Struct Types ==
+### Built in Struct Types
 
 *{{{StructString}}}* is a mutable String which can be used inside FSTStructs. One could add a lot more methods to this for convenience, however i was too lazy to do this, contributions are welcome.
 
@@ -321,7 +322,7 @@ It is slightly slower than {{{HashMap}}} when doing micro benchmarks, however in
 *{{{StructInt}}}*
 present to be able to use integer keys in {{{StructMap}}}
 
-== FSTStructAllocator and allocation patterns ==
+### FSTStructAllocator and allocation patterns 
 
 Let's look on a object on the heap
 ![](https://raw.github.com/RuedigerMoeller/fast-serialization/master/img/comlexheapobject.PNG)
@@ -343,7 +344,7 @@ Another option is to allocate larger chunks of byte[] and store several structs 
 the byte array will be freed if all access wrapper objects pointing to it are freed.
 
 *Note:* while the top-level access wrapper object feels like a normal object, references to its substructures are volatile.
-{{{
+```java
 
    ComplexObject myobject = allocator.newStruct();
    normalHashMap.put( myobject, "this is ok");
@@ -358,41 +359,43 @@ the byte array will be freed if all access wrapper objects pointing to it are fr
    //better (create new string):
    javautilHashMap.put( myobject.getString().toString(), "no reference to byte[] stored");
 
-}}}
+```
 
 most common case is probably create arrays with only one access object:
 
 ![](https://raw.github.com/RuedigerMoeller/fast-serialization/master/img/array.PNG)
 
-== Warning regarding persistence, IPC, messaging of FSTStructs ==
+### Warning regarding persistence, IPC, messaging of FSTStructs
 
 For each struct class an Id is assigned at runtime in the order structs are accessed. If you want to send a Struct to a remote VM or store them to disk, you need to manually define the id mapping, else process A might think {{{1 = MyStruct.class}}} while process 2 thinks {{{1 = MyVeryOtherStruct.class}}}.
 
 You can define the id mapping by adding something like
 
-{{{FSTStructFactory.getInstance().registerClz(MyStruct.class, MyOtherStruct.class, MySubStruct.class,... )}}}
+```java
+FSTStructFactory.getInstance().registerClz(MyStruct.class, MyOtherStruct.class, MySubStruct.class,... )
+```
 
 *before* doing any struct stuff.
 
 ALL structs must be registered for all processes in the exact same order, else you might be hit by access violations which is probably a new experience when programming java ;-) .
 
-== "Volatile" accessors ==
+### "Volatile" accessors
 
 As explained above, a struct consists of a "pointer" to the top level struct objects. Once subelements like arrays or embedded substrucures are accessed, additional access object need to be created for those substructures. As new creation would bog down access performance a lot, FST caches an access wrapper object for each struct class *per thread*.
 
-{{{
+```java
    ComplexObject myobject = allocator.newStruct();
 
    StructString tmp1 = myobject.getString();
    StructString tmp2 = myobject.getOtherString();
 
    // tmp1 == tmp2 !!!!!!!
-}}}
+```
 
 in the example above, actually the same object is returned, but the hidden {{{___offset}}} variable points to another position in the underlying byte array.
 {{{tmp1.detach()}}} actually the pointer instance from the thread local cache, so one can obtain a permanent reference to a struct or part of it. Note each 'detach' call has a cost of a obejct creation.
 
-{{{
+```java
    ComplexObject myobject = allocator.newStruct();
 
    StructString tmp1 = myobject.getString();
@@ -400,13 +403,13 @@ in the example above, actually the same object is returned, but the hidden {{{__
    StructString tmp2 = myobject.getOtherString();
 
    // tmp1 != tmp2
-}}}
+```
 
 
 In short: whenever you want to keep a reference on an embedded struct, call detach on it.
 
 
-== Performance ==
+### Performance
 
 By using C-ish pointer moving, performance is often superior to usual on-heap structures. If one uses the convenience layer, performance of data access degrades with the nesting depth of substructures. Primitive fields on first level e.g. {{{mystruct.getInt()}}} are as fast as normal object field access after the JIT kicked in. {{{mystruct.getSubstructure().getInt()}}} is 2 to 3 times slower.
 
@@ -416,11 +419,11 @@ http://fast-serialization.googlecode.com/files/structiter.html
 
 Details Pending ..
 
-== Hacking, Special methods ==
+### Hacking, Special methods 
 
 Depending on naming pattern, instrumentation can provide low level information such as the start of an emebedded int array inside the underlying byte array etc ..
 
-{{{
+```java
   ..
   int[] array;
 
@@ -462,80 +465,9 @@ Depending on naming pattern, instrumentation can provide low level information s
       // will be generated by instrumentation
   }
 
-}}}
+```
 
 
-== Code examples ==
+### Code examples
 
-Struct class example:
-
-Example of fast packet processing without any deserialization and copying required
-
-({{{DataPacket}}} is a FST-Struct http://code.google.com/p/fast-cast/source/browse/trunk/src/de/ruedigermoeller/fastcast/packeting/DataPacket.java
-
-{{{
-private void receiveDatagram(DatagramPacket p) throws IOException {
-        if ( trans.receive(p) ) {
-            receivedPacket.baseOn(p.getData(), receivedPacket.bufoff + p.getOffset(), receivedPacket.___fac);
-
-            boolean sameCluster = receivedPacket.getCluster().equals(clusterName);
-            boolean selfSent = receivedPacket.getSender().equals(nodeId);
-
-            if ( sameCluster && ! selfSent) {
-
-                int topic = receivedPacket.getTopic();
-                if ( topic > MAX_SCOPE || topic < 0 ) {
-                    FCLog.get().warn("foreign traffic");
-                    return;
-                }
-                if ( receiver[topic] == null && sender[topic] == null) {
-                    return;
-                }
-
-                Class type = receivedPacket.getPointedClass();
-                StructString receivedPacketReceiver = receivedPacket.getReceiver();
-                if ( type == DataPacket.class ) {
-                    if ( receiver[topic] == null )
-                        return;
-                    if (
-                        ( receivedPacketReceiver == null || receivedPacketReceiver.getLen() == 0 ) ||
-                        ( receivedPacketReceiver.equals(nodeId) )
-                       )
-                    {
-                        dispatchDataPacket(receivedPacket, topic);
-                    }
-                } else if ( type == RetransPacket.class ) {
-                    if ( sender[topic] == null )
-                        return;
-                    if ( receivedPacketReceiver.equals(nodeId) ) {
-                        dispatchRetransmissionRequest(receivedPacket, topic);
-                    }
-                } else if (type == ControlPacket.class ) {
-                    ControlPacket control = (ControlPacket) receivedPacket.cast();
-                    if ( control.getType() == ControlPacket.DROPPED ) {
-                        receiver[topic].getTopicEntry().getService().droppedFromReceiving();
-                        receiver[topic] = null;
-                    }
-                }
-            }
-        }
-    }
-}}}
-
-http://code.google.com/p/fast-serialization/source/browse/trunk/src/test/java/de/ruedigermoeller/heapofftest/structs/TestData.java
-
-Struct test:
-
-http://code.google.com/p/fast-serialization/source/browse/trunk/src/test/java/de/ruedigermoeller/heapofftest/structs/StructTest.java
-
-more complex struct structure classes examples:
-
-http://code.google.com/p/fast-serialization/source/browse/#svn%2Ftrunk%2Fsrc%2Ftest%2Fjava%2Fde%2Fruedigermoeller%2Fheapofftest%2Fstructs%253Fstate%253Dclosed
-
-benchmark accessing structs:
-
-http://code.google.com/p/fast-serialization/source/browse/trunk/src/test/java/de/ruedigermoeller/heapofftest/structs/BenchStructIter.java
-
-another freestyle bench (uses internal classes, no cut and paste stuff)
-
-http://code.google.com/p/fast-serialization/source/browse/trunk/src/test/java/de/ruedigermoeller/heapofftest/BenchStructs.java
+tbd
