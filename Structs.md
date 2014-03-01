@@ -39,8 +39,7 @@ http://java-is-the-new-c.blogspot.de/2013/07/impact-of-large-primitive-arrays-bl
 
 
 Memory layout:
-
-https://fast-serialization.googlecode.com/files/structlayout.PNG
+![.](https://raw.github.com/RuedigerMoeller/fast-serialization/master/img/structlayout.PNG)
 
 ==How does this work ?==
 
