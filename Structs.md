@@ -5,7 +5,7 @@
 This library uses unsafe and direct memory access. There are some sanity checks, however you can easily construct (wrong) code which will let your VM coredump.
 I migtht provide a ByteBuffer backed version later on, but currently the difference in performance inbetween a "safe" and an "unsafe" implementation is too big.  
 This is not for beginners and some C background might help. Ensure you understand the basic concepts before throwing this at your code.  
-Pls don't hesitate to file an Issue in case you detect problems, errors or missing sanity checks. This will help me getting this bugfree.  
+Pls don't hesitate to file an Issue in case you detect problems, errors or missing sanity checks. This will help me improving this.  
   
 Doing low-level, unsafe Java coding is less errorprone and more portable than mixing in C/C++ via JNI. Additionally; JITs have become very sophisticated, so low-level Java performs better than a C/JNI mix in frequently.  
   
