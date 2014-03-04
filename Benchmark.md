@@ -1,6 +1,6 @@
 <html>
 <i>intel i7 3770K 3,4 ghz, 4 core, 8 threads</i><br>
-<i>1.7.0_51-b13,Java HotSpot(TM) 64-Bit Server VM,Windows 8, fst 1.38-SNAPSHOT</i><br>
+<i>1.7.0_51-b13,Java HotSpot(TM) 64-Bit Server VM,Windows 8, fst 1.38</i><br>
 <br><h4>Test Class: FrequentPrimitives[]</h4>
 A class with a typical distribution of primitve fields: 2 short Strings, 3 boolean, 6 ints, 2 long, one double.<br>
 <br>
