@@ -76,7 +76,10 @@ public void mywriteMethod( OutputStream stream, MyClass toWrite ) throws IOExcep
 }
 ```
 
-This will create and reuse a single FSTIn/OutputStream instance per thread, which implies you should not save references to streams returned from that method. YOu can also use a global FSTConfiguration throughout your app using FSTConfiguration.getDefaultConfiguration() (that's what configuration free constructors do)
+This will create and reuse a single FSTIn/OutputStream instance per thread, which implies you should not save references to streams returned from that method. You can also use a global FSTConfiguration throughout your app using FSTConfiguration.getDefaultConfiguration() (that's what configuration free constructors do)
+
+> **Note**   
+`FSTObjectIn/Output` are not threadsafe, only one thread can read/write at a time. FSTConfiguration (holding class metadata) is threadsafe, can be shared applicationwide. It uses a lockfree synchronization to minimize contention. 
 
 ### Accessing underlying byte data
 
@@ -111,6 +114,14 @@ One easy and important Optimization is to register classes which are serialized 
 > **Note**  
 Reader and writer configuration should be identical. Even the order of class registration matters.
 
+### Unshared mode
+
+In case you just want to serialize plain cycle-free message objects as fast as possible, you can make use of the `FSTObjectIn/OutputNoShared` subclasses. Omitting cycle detection and detection of identical objects allows to cut corners in many places. You might also want to preregister all message classes. Performance difference can be up to 40%.
+
+> **Note**  
+Set FSTConfiguration.setShareReferences() to false. When mixing shared/unshared mode in a single application, create two instances of FSTConfiguration.
+
+The unshared versions do not support JDK serialization methods such as readReplace/writeObject/readObject. If you need these to be reflected, use regular `FSTObjectInput/Output` streams having a configuration with setSharedReferences(false). This will still yield a reasonable performance improvement.
 
 
 ### Multi threaded read/write 
