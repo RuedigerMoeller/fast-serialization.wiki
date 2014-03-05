@@ -109,7 +109,15 @@ You can customize the FSTConfiguration returned by createDefaultConfiguration().
  * Check for JDK special methods (e.g. writeObject/readObject/readReplace/writeReplace). If found, use compatibility mode for that class (=>slow, avoid)
  * Use default FST serialization implementation
 
-One easy and important Optimization is to register classes which are serialized for sure in your application at the FSTCOnfiguration object. This way FST can avoid writing classnames.
+####Pregistering Classes
+
+One easy and important optimization is to register classes which are serialized for sure in your application at the FSTCOnfiguration object. This way FST can avoid writing classnames.
+
+```java
+        final FSTConfiguration conf = FSTConfiguration.createDefaultConfiguration();
+        conf.registerClass(Image.class,Media.class,MediaContent.class,Image.Size.class,Media.Player.class);
+```
+Frequently it is no problem figuring out most frequently serialized classes and register them at application startup time. Especially for short messages/small objects the need to write full qualified classnames hampers performance. Anyway fst writes a class name only once per stream.
 
 > **Note**  
 Reader and writer configuration should be identical. Even the order of class registration matters.
