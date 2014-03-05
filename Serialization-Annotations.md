@@ -44,9 +44,21 @@ For integer arrays a detection is done wether one of the following algorithms su
 
 see [Serialization](Serialization) page
 
+####`@OneOf`
 
+applicable to String references. Often Strings contain de-facto enumerations, but are not declared so. To prevent the transmission of constant Strings, one can define up to 254 constants at a field reference. If at serialization time the field contains one of the constants, only one byte is written instead of the full string. If the field contains a different string, this one is transmitted. So the list can be incomplete (e.g. just denote frequent values or default values).
 
-*{{{@EqualnessIsBinary}}}*
+```java
+...
+@OneOf({"EUR", "DOLLAR", "YEN"})
+String currency;
+...
+@OneOf({"BB-", "CC-"})
+Object rating;
+...
+```
+
+####`@EqualnessIsBinary`
 
 This option may greatly reduce the size of the serialized Objects. In todays enterprise application one frequently has value type objects such as {{{Person { name, prename, age, id } }}} or {{{ValuePair { int key, String value } }}}. Frequently these objects result from some generated data source  abstraction layer such as Hibernate or some homegrown generated stuff.
 Unfortunately often you get several instances for the same business object. Example you have 2 Person objects which are equal in all their field values.
@@ -56,7 +68,7 @@ FST can detect those double instances during serialization and manages to write 
 Since this consumes some CPU-time, detection is performed only for classes tagged with {{{EqualnessIsBinary}}}. Note that you have to implement equals and hashCode correctly to make this work. Also note if the equals method does not cover all fields of a class, you may get wrong results upon deserializing. last but not least, there must be a significant amount of 'double' objects in your object graph, else you just waste CPU.
 
 Example:
-{{{
+```java
 @EqualnessIsBinary
 public class ObjectOrientedDataType implements Serializable {
 
@@ -92,49 +104,36 @@ public class ObjectOrientedDataType implements Serializable {
         return aString;
     }
 }
-}}}
+```
 
 
-*{{{@EqualnessIsIdentity}}}*
+####`@EqualnessIsIdentity`
 
 same as {{{@EqualnessIsBinary}}}, but does not copy the Object at deserialization time, but simple reuses the same instance. This does make sense only if the receiver/reader cannot or will not modify this object, else you might get weird effects ...
 
 FST applies this optimization automatically for Strings. Note that a reference still costs 3 to 6 bytes, so if an object only has one field such as Date, it does not pay off (applies also to {{{@EqualnessIsBinary}}}).
 
 
-*{{{@Flat}}}*
+####`@Flat`
 
 This is a pure CPU-saving annotation. If a field referencing some Object is marked as @Flat, FST will not do any effort to reuse this Object. E.g. if a second reference to this Object exists, it will not be restored but contain a copy after deserialization. However if you know in advance there are no identical objects in the object graph, you can save some CPU time. The effects are pretty little, but in case you want to save any nanosecond possible consider this ;). If a class is marked as {{{@Flat}}}, no instance of this class will be checked for equalness or identity. Using this annotation can be important when you serialize small objects as typical in remoting or heap offloading.
 
 
-*{{{@Plain}}}*
+####`@Plain`
 
 by default int arrays are saved in a compact form. Actually most integers do not use full 32bit. However worst case (lots of large int numbers), this will increase the size of an int array by 20%. In case you know this in advance you may switch to plain 4-byte per integer encoding using this annotation on an int array. Useful for image or sound data.
 
-*{{{@Predict}}}*
+####`@Predict`
 
 Can be used at class or field level. At class level, the classes contained in the Predict array, are added to the list of known classes, so no full classnames for those classes are written to the serialization stream.
-If used at field level, it can save some bytes in case of losse typing. E.g. you have a reference typed 'Entity' and you know it is most likely a 'Employee' or 'Employer', you might add {{{@Predict({Employ.class,Employer.class})}}} to that field. This way only one byte is used to denote the class of the Object. This also works for fields containing losely typed Collections.
+If used at field level, it can save some bytes in case of lose typing. E.g. you have a reference typed 'Entity' and you know it is most likely a 'Employee' or 'Employer', you might add {{{@Predict({Employ.class,Employer.class})}}} to that field. This way only one byte is used to denote the class of the Object. This also works for fields containing losely typed Collections.
 
 Since FST does a pretty decent job minimizing the size of class names, this optimization makes sense only if you write very short objects, where the transmission of a classname might require more space than the object itself.
 
 Note it is possible to directly register Classes in advance at the FSTConfiguration object. This way the class name is never transmitted. Ofc this must be done at writing and reading side.
 
 
-*{{{@Thin}}}*
+####`@Thin`
 
 applicable to int and object arrays, enforces 'Thin' compression as described above in {{{@Compress}}} section.
 
-*{{{@OneOf}}}*
-
-applicable to String references. Often Strings contain de-facto enumerations, but are not declared so. To prevent the transmission of constant Strings, one can define up to 254 constants at a field reference. If at serialization time the field contains one of the constants, only one byte is written instead of the full string. If the field contains a different string, this one is transmitted. So the list can be incomplete (e.g. just denote frequent values or default values).
-
-{{{
-...
-@OneOf({"EUR", "DOLLAR", "YEN"})
-String currency;
-...
-@OneOf({"BB-", "CC-"})
-Object euRating;
-...
-}}}
