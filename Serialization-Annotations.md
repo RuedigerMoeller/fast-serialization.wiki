@@ -1,15 +1,11 @@
-<p lign=right>_FST - Fast Serialization_</p>
-----
-==Optimization==
-
-see also my blog post:
+see also my blog post regarding optimization (missing is unshared mode):
 http://java-is-the-new-c.blogspot.de/2013/10/still-using-externalizable-to-get.html
 
 FST defines a set of annotations which influence the en/decoding of objects at runtime. Note that default FST (no annotations) is optimized the most. So prepare for a tradeoff speed <=> serialization size. However frequently it is more important to minimize the size of an object because of bandwith considerations, further processing (remoting in a cluster) etc.
 
 FST has some utility methods which let you measure the effects of your optimization:
 
-{{{
+```java
 FSTConfiguration conf = FSTConfiguration.createDefaultConfiguration();
 // .. register some serializers etc.
 YourObjectToSerialize ex = new YourObjectToSerialize(); // <= annotate this or not
@@ -17,16 +13,16 @@ YourObjectToSerialize ex = new YourObjectToSerialize(); // <= annotate this or n
 System.out.println("Size:"+conf.calcObjectSizeBytesNotAUtility(ex));   
 System.out.println("Write:"+conf.calcObjectWriteTimeNotAUtility(1000000, ex));
 System.out.println("Read:"+conf.calcObjectReadTimeNotAUtility(1000000, ex));
-}}}
+```
 
-Note that these methods are not intended for usage at runtime ever ! The times are given in microseconds else it would be hard to measure the duration of small objects. In case you test smallish Objects (e.g. 5..10 variables, no collections) consider creating a temporary array of 50 or so instances of your object, else the measuring will be skewed by the time required to initialize the objectstreams itself. However if you play around with {{{@EqualnessIsBinary}}} this might skew the Object size :).
+Note that these methods are not intended for usage at runtime ever ! The times are given in microseconds else it would be hard to measure the duration of small objects. In case you test smallish Objects (e.g. 5..10 variables, no collections) consider creating a temporary array of 50 or so instances of your object, else the measuring will be skewed by the time required to initialize the objectstreams itself. 
 
-*FSTConfiguration*
+####FSTConfiguration.setShareReferences
 
-for tiny object graphs a big performance gain can be achieved by turning off tracking of identical objects inside the object graph ({{{FSTConfiguration.setShareReferences}}}). However this requires all serialized objects to be cycle free (most useful when serializing arguments e.g. marhalling RPC's).
-A better approach is, to define this per-class using the @Flat annotation.
+for tiny object graphs a big performance gain can be achieved by turning off tracking of identical objects inside the object graph. However this requires all serialized objects to be cycle free (most useful when serializing arguments e.g. marhalling RPC's).
+Am alternative approach is to define this per-class using the @Flat annotation. See also the chapter in [Serialization](Serialization) page.
 
-*{{{@Compress}}}*
+####`@Compress`
 
 The compress annotation lets FST do moderate compression on the annotated field.
 It is currently aknowledged only for Strings and integer arrays.
