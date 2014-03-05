@@ -1,7 +1,7 @@
 see also my blog post regarding optimization (missing is unshared mode):  
 http://java-is-the-new-c.blogspot.de/2013/10/still-using-externalizable-to-get.html
 
-FST defines a set of annotations which influence the en/decoding of objects at runtime. Note that default FST (no annotations) is optimized the most. So prepare for a tradeoff speed <=> serialization size. However frequently it is more important to minimize the size of an object because of bandwith considerations, further processing (remoting in a cluster) etc.
+FST defines a set of annotations influencing en/decoding of objects at runtime. Note that default FST (no annotations) is optimized the most. So prepare for a tradeoff speed <=> serialization size. However sometimes it is more important to minimize the size of an object because of bandwith considerations, further processing (remoting in a cluster) etc.
 
 FST has some utility methods which let you measure the effects of your optimization:
 
@@ -20,15 +20,14 @@ Note that these methods are not intended for usage at runtime ever ! The times a
 ####FSTConfiguration.setShareReferences
 
 for tiny object graphs a big performance gain can be achieved by turning off tracking of identical objects inside the object graph. However this requires all serialized objects to be cycle free (most useful when serializing arguments e.g. marhalling RPC's).
-Am alternative approach is to define this per-class using the @Flat annotation. See also the chapter in [Serialization](Serialization) page.
+Am alternative approach is to define this per-class using the @Flat annotation. See also the related chapter at [Serialization](Serialization) page.
 
 ####`@Compress`
 
-The compress annotation lets FST do moderate compression on the annotated field.
+The compress annotation lets FST perform moderate compression on the annotated field.
 It is currently aknowledged only for Strings and integer arrays.
 
-
-For Strings an attempt is made to squeeze 2 chars into a byte .. this works good for plain text containing small caps. Don't use it for large caps-only Strings. For normal english strings expect a saving of 10..30%. Note that the String should at least have >12 chars to make this effective. The performance hit for this compression is moderate (far lower than a real compression algorithm). It is guaranteed that the string will not grow in size due to compression, you only have a small performance hit in string writing then (<10%).
+For Strings an attempt is made to squeeze 2 chars into a byte .. this works good for plain text containing small caps. Don't use it for large caps-only Strings. For normal english strings expect a saving of 10..30%. Note that the String should at least have >12 chars to make this effective. The performance hit for this compression is moderate (far lower than a real compression algorithm). It is guaranteed that the string will not grow in size due to compression attempts.
 
 
 For integer arrays a detection is done wether one of the following algorithms succeeds in reducing the size:
@@ -60,10 +59,8 @@ Object rating;
 
 ####`@EqualnessIsBinary`
 
-This option may greatly reduce the size of the serialized Objects. In todays enterprise application one frequently has value type objects such as `Person { name, prename, age, id } ` or `ValuePair { int key, String value } `. Frequently these objects result from some generated data source  abstraction layer such as Hibernate or some homegrown generated stuff.
-Unfortunately often you get several instances for the same business object. Example you have 2 Person objects which are equal in all their field values.
-
-FST can detect those double instances during serialization and manages to write only one instance. At deserialization time, the `InputStream ` is "rewinded" and the single copy is read several times, so at read time you get an exact copy of the object graph you serialized.
+This option may greatly reduce the size of some object graphs. Value type objects such as `Person { name, prename, age, id } ` or `ValuePair { int key, String value } ` frequently denote the same value, but are not represented by the same instance, so default serialization will encode them twice. 
+FST can detect those distinct, but logically identical instances during serialization and manages to write only one instance. At deserialization time, the `InputStream ` is "rewinded" and the single copy is read several times, so at read time you get an exact copy of the object graph you serialized.
 
 Since this consumes some CPU-time, detection is performed only for classes tagged with `EqualnessIsBinary`. Note that you have to implement equals and hashCode correctly to make this work. Also note if the equals method does not cover all fields of a class, you may get wrong results upon deserializing. last but not least, there must be a significant amount of 'double' objects in your object graph, else you just waste CPU.
 
@@ -109,14 +106,14 @@ public class ObjectOrientedDataType implements Serializable {
 
 ####`@EqualnessIsIdentity`
 
-same as `@EqualnessIsBinary`, but does not copy the Object at deserialization time, but simple reuses the same instance. This does make sense only if the receiver/reader cannot or will not modify this object, else you might get weird effects ...
+same as `@EqualnessIsBinary`, but does not copy the Object at deserialization time, but directly reuses a single instance. This does make sense if the Object is immutable else you might get weird effects ...
 
 FST applies this optimization automatically for Strings. Note that a reference still costs 3 to 6 bytes, so if an object only has one field such as Date, it does not pay off (applies also to `@EqualnessIsBinary`).
 
 
 ####`@Flat`
 
-This is a pure CPU-saving annotation. If a field referencing some Object is marked as @Flat, FST will not do any effort to reuse this Object. E.g. if a second reference to this Object exists, it will not be restored but contain a copy after deserialization. However if you know in advance there are no identical objects in the object graph, you can save some CPU time. The effects are pretty little, but in case you want to save any nanosecond possible consider this ;). If a class is marked as `@Flat`, no instance of this class will be checked for equalness or identity. Using this annotation can be important when you serialize small objects as typical in remoting or heap offloading.
+This is a pure CPU-saving annotation. If a field referencing some Object is marked as @Flat, FST will not do any effort to reuse this Object. E.g. if a second reference to this Object exists, it will not be restored but contain a copy after deserialization. However if you know in advance there are no identical objects in the object graph, you can save some CPU time. The effects are pretty little, but in case you want to save any nanosecond possible consider this ;). If a class is marked as `@Flat`, no instance of this class will be checked for equalness or identity. Using this annotation can be important when you serialize small objects as typical in remoting or offheap memory.
 
 
 ####`@Plain`
