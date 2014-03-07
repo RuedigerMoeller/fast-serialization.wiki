@@ -20,7 +20,7 @@ Note that these methods are not intended for usage at runtime ever ! The times a
 ####FSTConfiguration.setShareReferences
 
 for tiny object graphs a big performance gain can be achieved by turning off tracking of identical objects inside the object graph. However this requires all serialized objects to be cycle free (most useful when serializing arguments e.g. marhalling RPC's).
-Am alternative approach is to define this per-class using the @Flat annotation. See also the related chapter at [Serialization](Serialization) page.
+Am alternative approach is to define this per-class using the @Flat annotation. See also the related chapter at "Serialization":wiki/Serialization page.
 
 ####`@Compress`
 
