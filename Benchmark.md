@@ -380,7 +380,7 @@ In depth test of collections incl. collections of collections.<br> (ArrayList, A
 &#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</font>&nbsp;<font size=2><b>Java built in (13172)</b></font></td></tr>
 </table><br>
 <br><h4>Test Class: Trader</h4>
-Measures serialization of a typical 'Enterprise-Object' using Value-Classes instead of primitive tpyes.<br>
+Measures serialization of a typical 'Enterprise-Object' using Value-Classes instead of primitive types.<br>
 <br>
 <b>Read Time (micros)</b>
 <table border=0 cellpadding=0 cellspacing=0>
