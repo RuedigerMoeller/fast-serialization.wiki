@@ -1,4 +1,5 @@
-Size (Compressed)
+<b>Size (Compressed)</b><br>
+pre.                              create     ser   deser   total   size  +dfl
 kryo-opt                               73     743    1029    1772    209   129
 kryo-manual                            76     616     720    1337    211   131
 kryo-flat-pre                          73     752    1007    1759    212   132
@@ -17,12 +18,11 @@ protostuff-runtime                     73     726     986    1712    241   151
 fst-flat-pre                           73     791     849    1639    251   165
 wobly                                  54    1039     600    1639    251   151
 java-manual                            74     967     740    1706    255   147
-scala/sbinary                         142    1814    1263    3077    255   147
-jboss-marshalling-river-ct-manual      74    1883    1398    3281    289   167
-<b>Size (Compressed)</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x540&chd=t:129,131,132,133,133,139,146,146,149,149,150,150,148,150,151,165,151,147,147,167|80,80,80,88,88,86,87,87,90,90,89,89,92,91,90,86,100,108,108,122&chco=5d99f9,4d89f9&chdlp=t&chbh=20&chds=0,289&chxr=1,0,289&chxt=y,x&chxl=0:|jboss-marshalling-river-ct-manual|scala%2Fsbinary|java-manual|wobly|fst-flat-pre|protostuff-runtime|protobuf%2Fprotostuff-runtime|thrift-compact|protostuff|protostuff-manual|protobuf|protobuf%2Fprotostuff|msgpack-manual|msgpack-databind|wobly-compact|avro-specific|avro-generic|kryo-flat-pre|kryo-manual|kryo-opt'/>
+<b>Size (Compressed)</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x486&chd=t:129,131,132,133,133,139,146,146,149,149,150,150,148,150,151,165,151,147|80,80,80,88,88,86,87,87,90,90,89,89,92,91,90,86,100,108&chco=5d99f9,4d89f9&chdlp=t&chbh=20&chds=0,255&chxr=1,0,255&chxt=y,x&chxl=0:|java-manual|wobly|fst-flat-pre|protostuff-runtime|protobuf%2Fprotostuff-runtime|thrift-compact|protostuff|protostuff-manual|protobuf|protobuf%2Fprotostuff|msgpack-manual|msgpack-databind|wobly-compact|avro-specific|avro-generic|kryo-flat-pre|kryo-manual|kryo-opt'/>
 feature is unexpectedly null for scala/sbinary
 feature is unexpectedly null for scala/java-built-in
 <b>ZeroEffort Serializers, total Time+Ser Time in ns</b><br>
+pre.                              create     ser   deser   total   size  +dfl
 protobuf/protostuff-runtime            73     857     984    1841    241   150
 kryo-serializer-flat                   74     968    1321    2289    293   188
 fst-flat                               74    1121    1312    2433    314   204
@@ -45,6 +45,7 @@ jboss-serialization                    74    7249    7232   14481    932   582
 feature is unexpectedly null for scala/sbinary
 feature is unexpectedly null for scala/java-built-in
 <b>Class known, total Time+Ser Time in ns</b><br>
+pre.                              create     ser   deser   total   size  +dfl
 protostuff                             96     560     825    1386    239   150
 protobuf/protostuff                    96     604     839    1443    239   149
 fst-flat-pre                           73     791     849    1639    251   165
