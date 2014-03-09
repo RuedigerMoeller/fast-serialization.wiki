@@ -23,6 +23,20 @@ java-manual                            74     967     740    1706    255   147
 <b>Size (Compressed)</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x486&chd=t:129,131,132,133,133,139,146,146,149,149,150,150,148,150,151,165,151,147|80,80,80,88,88,86,87,87,90,90,89,89,92,91,90,86,100,108&chco=5d99f9,4d89f9&chdlp=t&chbh=20&chds=0,255&chxr=1,0,255&chxt=y,x&chxl=0:|java-manual|wobly|fst-flat-pre|protostuff-runtime|protobuf%2Fprotostuff-runtime|thrift-compact|protostuff|protostuff-manual|protobuf|protobuf%2Fprotostuff|msgpack-manual|msgpack-databind|wobly-compact|avro-specific|avro-generic|kryo-flat-pre|kryo-manual|kryo-opt'/>
 feature is unexpectedly null for scala/sbinary
 feature is unexpectedly null for scala/java-built-in
+<b>ZeroEffort Full Serializers, total Time+Ser Time in ns</b><br>
+
+pre.                                    create     ser   deser   total   size  +dfl
+protobuf/protostuff-runtime            73     857     984    1841    241   150
+json/fastjson/databind                 73    1444    1315    2759    486   262
+scala/sbinary                         142    1814    1263    3077    255   147
+fst                                    73    1804    1775    3579    316   203
+kryo-serializer                        73    1946    1740    3687    311   198
+hessian                                74    4100    7046   11146    501   313
+jboss-serialization                    74    7249    7232   14481    932   582
+
+<b>ZeroEffort Full Serializers, total Time+Ser Time in ns</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x189&chd=t:857,1444,1814,1804,1946,4100,7249|984,1315,1263,1775,1741,7046,7232&chco=5d99f9,4d89f9&chdlp=t&chbh=20&chds=0,14481&chxr=1,0,14481&chxt=y,x&chxl=0:|jboss-serialization|hessian|kryo-serializer|fst|scala%2Fsbinary|json%2Ffastjson%2Fdatabind|protobuf%2Fprotostuff-runtime'/>
+feature is unexpectedly null for scala/sbinary
+feature is unexpectedly null for scala/java-built-in
 <b>ZeroEffort Serializers, total Time+Ser Time in ns</b><br>
 
 pre.                                    create     ser   deser   total   size  +dfl
