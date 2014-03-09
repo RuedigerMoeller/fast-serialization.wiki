@@ -26,7 +26,6 @@ feature is unexpectedly null for scala/java-built-in
 <b>ZeroEffort Full Serializers, total Time+Ser Time in ns</b><br>
 
 pre.                                    create     ser   deser   total   size  +dfl
-protobuf/protostuff-runtime            73     857     984    1841    241   150
 json/fastjson/databind                 73    1444    1315    2759    486   262
 scala/sbinary                         142    1814    1263    3077    255   147
 fst                                    73    1804    1775    3579    316   203
@@ -34,7 +33,7 @@ kryo-serializer                        73    1946    1740    3687    311   198
 hessian                                74    4100    7046   11146    501   313
 jboss-serialization                    74    7249    7232   14481    932   582
 
-<b>ZeroEffort Full Serializers, total Time+Ser Time in ns</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x189&chd=t:857,1444,1814,1804,1946,4100,7249|984,1315,1263,1775,1741,7046,7232&chco=5d99f9,4d89f9&chdlp=t&chbh=20&chds=0,14481&chxr=1,0,14481&chxt=y,x&chxl=0:|jboss-serialization|hessian|kryo-serializer|fst|scala%2Fsbinary|json%2Ffastjson%2Fdatabind|protobuf%2Fprotostuff-runtime'/>
+<b>ZeroEffort Full Serializers, total Time+Ser Time in ns</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x162&chd=t:1444,1814,1804,1946,4100,7249|1315,1263,1775,1741,7046,7232&chco=5d99f9,4d89f9&chdlp=t&chbh=20&chds=0,14481&chxr=1,0,14481&chxt=y,x&chxl=0:|jboss-serialization|hessian|kryo-serializer|fst|scala%2Fsbinary|json%2Ffastjson%2Fdatabind'/>
 feature is unexpectedly null for scala/sbinary
 feature is unexpectedly null for scala/java-built-in
 <b>ZeroEffort Serializers, total Time+Ser Time in ns</b><br>
@@ -79,3 +78,5 @@ jboss-marshalling-river-ct             73    3454    2579    6033    298   199
 bson/jackson/databind                  74    6182    7467   13650    506   286
 
 <b>Class known, total Time+Ser Time in ns</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x324&chd=t:560,604,791,726,752,1406,955,1698,2010,1814,3454,6182|826,839,848,986,1007,884,1607,1054,1039,1263,2579,7468&chco=5d99f9,4d89f9&chdlp=t&chbh=20&chds=0,13650&chxr=1,0,13650&chxt=y,x&chxl=0:|bson%2Fjackson%2Fdatabind|jboss-marshalling-river-ct|scala%2Fsbinary|thrift|thrift-compact|msgpack-databind|protobuf|kryo-flat-pre|protostuff-runtime|fst-flat-pre|protobuf%2Fprotostuff|protostuff'/>
+
+Process finished with exit code 0
