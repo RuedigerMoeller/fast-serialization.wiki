@@ -1,28 +1,3 @@
-<b>Size (Compressed)</b><br>
-
-pre.                                    create     ser   deser   total   size  +dfl
-kryo-opt                               73     743    1029    1772    209   129
-kryo-manual                            76     616     720    1337    211   131
-kryo-flat-pre                          73     752    1007    1759    212   132
-avro-generic                          430    2058    1346    3404    221   133
-avro-specific                         105    1822    1701    3523    221   133
-wobly-compact                          53    1066     653    1718    225   139
-msgpack-databind                       74     955    1607    2562    233   146
-msgpack-manual                         73    1004    1487    2491    233   146
-protobuf/protostuff                    96     604     839    1443    239   149
-protobuf                              150    1406     884    2290    239   149
-protostuff-manual                      75     523     818    1342    239   150
-protostuff                             96     560     825    1386    239   150
-thrift-compact                        145    1698    1055    2752    240   148
-protobuf/protostuff-runtime            73     857     984    1841    241   150
-protostuff-runtime                     73     726     986    1712    241   151
-fst-flat-pre                           73     791     849    1639    251   165
-wobly                                  54    1039     600    1639    251   151
-java-manual                            74     967     740    1706    255   147
-
-<b>Size (Compressed)</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x486&chd=t:129,131,132,133,133,139,146,146,149,149,150,150,148,150,151,165,151,147|80,80,80,88,88,86,87,87,90,90,89,89,92,91,90,86,100,108&chco=5d99f9,4d89f9&chdlp=t&chbh=20&chds=0,255&chxr=1,0,255&chxt=y,x&chxl=0:|java-manual|wobly|fst-flat-pre|protostuff-runtime|protobuf%2Fprotostuff-runtime|thrift-compact|protostuff|protostuff-manual|protobuf|protobuf%2Fprotostuff|msgpack-manual|msgpack-databind|wobly-compact|avro-specific|avro-generic|kryo-flat-pre|kryo-manual|kryo-opt'/>
-feature is unexpectedly null for scala/sbinary
-feature is unexpectedly null for scala/java-built-in
 <b>ZeroEffort Full Serializers, total Time+Ser Time in ns</b><br>
 
 pre.                                    create     ser   deser   total   size  +dfl
@@ -78,5 +53,3 @@ jboss-marshalling-river-ct             73    3454    2579    6033    298   199
 bson/jackson/databind                  74    6182    7467   13650    506   286
 
 <b>Class known, total Time+Ser Time in ns</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x324&chd=t:560,604,791,726,752,1406,955,1698,2010,1814,3454,6182|826,839,848,986,1007,884,1607,1054,1039,1263,2579,7468&chco=5d99f9,4d89f9&chdlp=t&chbh=20&chds=0,13650&chxr=1,0,13650&chxt=y,x&chxl=0:|bson%2Fjackson%2Fdatabind|jboss-marshalling-river-ct|scala%2Fsbinary|thrift|thrift-compact|msgpack-databind|protobuf|kryo-flat-pre|protostuff-runtime|fst-flat-pre|protobuf%2Fprotostuff|protostuff'/>
-
-Process finished with exit code 0
