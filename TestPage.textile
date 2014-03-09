@@ -19,6 +19,7 @@ protostuff-runtime                     73     726     986    1712    241   151
 fst-flat-pre                           73     791     849    1639    251   165
 wobly                                  54    1039     600    1639    251   151
 java-manual                            74     967     740    1706    255   147
+
 <b>Size (Compressed)</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x486&chd=t:129,131,132,133,133,139,146,146,149,149,150,150,148,150,151,165,151,147|80,80,80,88,88,86,87,87,90,90,89,89,92,91,90,86,100,108&chco=5d99f9,4d89f9&chdlp=t&chbh=20&chds=0,255&chxr=1,0,255&chxt=y,x&chxl=0:|java-manual|wobly|fst-flat-pre|protostuff-runtime|protobuf%2Fprotostuff-runtime|thrift-compact|protostuff|protostuff-manual|protobuf|protobuf%2Fprotostuff|msgpack-manual|msgpack-databind|wobly-compact|avro-specific|avro-generic|kryo-flat-pre|kryo-manual|kryo-opt'/>
 feature is unexpectedly null for scala/sbinary
 feature is unexpectedly null for scala/java-built-in
@@ -43,6 +44,7 @@ xml/jackson/databind-aalto             74    3347    6081    9428    683   286
 hessian                                74    4100    7046   11146    501   313
 json/google-gson/databind              74    6306    5504   11811    486   259
 jboss-serialization                    74    7249    7232   14481    932   582
+
 <b>ZeroEffort Serializers, total Time+Ser Time in ns</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x486&chd=t:857,968,1121,1444,1814,1586,1804,1946,1807,1665,1756,1897,2288,3448,3347,4100,6306,7249|984,1321,1312,1315,1263,1670,1775,1741,2118,2283,2484,2851,3466,5680,6081,7046,5505,7232&chco=5d99f9,4d89f9&chdlp=t&chbh=20&chds=0,14481&chxr=1,0,14481&chxt=y,x&chxl=0:|jboss-serialization|json%2Fgoogle-gson%2Fdatabind|hessian|xml%2Fjackson%2Fdatabind-aalto|xml%2Fwoodstox-manual|xml%2Faalto-manual|json%2Fjackson%2Fdatabind|json%2Fprotostuff-runtime|json%2Fjackson%2Fdb-afterburner|smile%2Fjackson%2Fdatabind|kryo-serializer|fst|smile%2Fjackson%2Fdb-afterburner|scala%2Fsbinary|json%2Ffastjson%2Fdatabind|fst-flat|kryo-serializer-flat|protobuf%2Fprotostuff-runtime'/>
 feature is unexpectedly null for scala/sbinary
 feature is unexpectedly null for scala/java-built-in
@@ -61,4 +63,5 @@ thrift                                145    2010    1038    3049    349   197
 scala/sbinary                         142    1814    1263    3077    255   147
 jboss-marshalling-river-ct             73    3454    2579    6033    298   199
 bson/jackson/databind                  74    6182    7467   13650    506   286
+
 <b>Class known, total Time+Ser Time in ns</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x324&chd=t:560,604,791,726,752,1406,955,1698,2010,1814,3454,6182|826,839,848,986,1007,884,1607,1054,1039,1263,2579,7468&chco=5d99f9,4d89f9&chdlp=t&chbh=20&chds=0,13650&chxr=1,0,13650&chxt=y,x&chxl=0:|bson%2Fjackson%2Fdatabind|jboss-marshalling-river-ct|scala%2Fsbinary|thrift|thrift-compact|msgpack-databind|protobuf|kryo-flat-pre|protostuff-runtime|fst-flat-pre|protobuf%2Fprotostuff|protostuff'/>
