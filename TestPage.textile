@@ -1,6 +1,6 @@
 <b>Size (Compressed)</b><br>
 
-pre.                               create     ser   deser   total   size  +dfl
+pre.                                    create     ser   deser   total   size  +dfl
 kryo-opt                               73     743    1029    1772    209   129
 kryo-manual                            76     616     720    1337    211   131
 kryo-flat-pre                          73     752    1007    1759    212   132
@@ -25,7 +25,7 @@ feature is unexpectedly null for scala/sbinary
 feature is unexpectedly null for scala/java-built-in
 <b>ZeroEffort Serializers, total Time+Ser Time in ns</b><br>
 
-pre.                               create     ser   deser   total   size  +dfl
+pre.                                    create     ser   deser   total   size  +dfl
 protobuf/protostuff-runtime            73     857     984    1841    241   150
 kryo-serializer-flat                   74     968    1321    2289    293   188
 fst-flat                               74    1121    1312    2433    314   204
@@ -50,7 +50,7 @@ feature is unexpectedly null for scala/sbinary
 feature is unexpectedly null for scala/java-built-in
 <b>Class known, total Time+Ser Time in ns</b><br>
 
-pre.                               create     ser   deser   total   size  +dfl
+pre.                                    create     ser   deser   total   size  +dfl
 protostuff                             96     560     825    1386    239   150
 protobuf/protostuff                    96     604     839    1443    239   149
 fst-flat-pre                           73     791     849    1639    251   165
