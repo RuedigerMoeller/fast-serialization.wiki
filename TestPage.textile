@@ -26,14 +26,12 @@ smile/jackson/databind                 74    1807    2118    3925    338   241
 json/jackson/db-afterburner            74    1665    2283    3948    485   261
 json/protostuff-runtime                73    1756    2484    4240    469   243
 json/jackson/databind                  73    1897    2851    4748    485   261
-xml/aalto-manual                       73    2288    3466    5754    653   304
-xml/woodstox-manual                    73    3448    5680    9128    653   304
 xml/jackson/databind-aalto             74    3347    6081    9428    683   286
 hessian                                74    4100    7046   11146    501   313
 json/google-gson/databind              74    6306    5504   11811    486   259
 jboss-serialization                    74    7249    7232   14481    932   582
 
-<b>ZeroEffort Serializers, total Time+Ser Time in ns</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x486&chd=t:857,968,1121,1444,1814,1586,1804,1946,1807,1665,1756,1897,2288,3448,3347,4100,6306,7249|984,1321,1312,1315,1263,1670,1775,1741,2118,2283,2484,2851,3466,5680,6081,7046,5505,7232&chco=5d99f9,4d89f9&chdlp=t&chbh=20&chds=0,14481&chxr=1,0,14481&chxt=y,x&chxl=0:|jboss-serialization|json%2Fgoogle-gson%2Fdatabind|hessian|xml%2Fjackson%2Fdatabind-aalto|xml%2Fwoodstox-manual|xml%2Faalto-manual|json%2Fjackson%2Fdatabind|json%2Fprotostuff-runtime|json%2Fjackson%2Fdb-afterburner|smile%2Fjackson%2Fdatabind|kryo-serializer|fst|smile%2Fjackson%2Fdb-afterburner|scala%2Fsbinary|json%2Ffastjson%2Fdatabind|fst-flat|kryo-serializer-flat|protobuf%2Fprotostuff-runtime'/>
+<b>ZeroEffort Serializers, total Time+Ser Time in ns</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x432&chd=t:857,968,1121,1444,1814,1586,1804,1946,1807,1665,1756,1897,3347,4100,6306,7249|984,1321,1312,1315,1263,1670,1775,1741,2118,2283,2484,2851,6081,7046,5505,7232&chco=5d99f9,4d89f9&chdlp=t&chbh=20&chds=0,14481&chxr=1,0,14481&chxt=y,x&chxl=0:|jboss-serialization|json%2Fgoogle-gson%2Fdatabind|hessian|xml%2Fjackson%2Fdatabind-aalto|json%2Fjackson%2Fdatabind|json%2Fprotostuff-runtime|json%2Fjackson%2Fdb-afterburner|smile%2Fjackson%2Fdatabind|kryo-serializer|fst|smile%2Fjackson%2Fdb-afterburner|scala%2Fsbinary|json%2Ffastjson%2Fdatabind|fst-flat|kryo-serializer-flat|protobuf%2Fprotostuff-runtime'/>
 feature is unexpectedly null for scala/sbinary
 feature is unexpectedly null for scala/java-built-in
 <b>Class known, total Time+Ser Time in ns</b><br>
