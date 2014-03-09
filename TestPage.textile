@@ -1,4 +1,4 @@
-<b>Size (Compressed)</b><br>
+Size (Compressed)
 kryo-opt                               73     743    1029    1772    209   129
 kryo-manual                            76     616     720    1337    211   131
 kryo-flat-pre                          73     752    1007    1759    212   132
