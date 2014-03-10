@@ -1,6 +1,6 @@
 <h3>Serializers (no shared refs)</h3>
 <b>Ser Time+Deser Timee (ns)</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x370&chd=t:560,791,752,1406,955,1698,1444,2010,1814,1586,1807,1665,1756,1897,3347,6306,6182,7077|826,848,1007,884,1607,1054,1315,1039,1263,1670,2118,2283,2484,2851,6081,5505,7468,15044&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,22121&chxr=1,0,22121&chxt=y,x&chxl=0:|xml%2Fxstream%2Bc|bson%2Fjackson%2Fdatabind|json%2Fgoogle-gson%2Fdatabind|xml%2Fjackson%2Fdatabind-aalto|json%2Fjackson%2Fdatabind|json%2Fprotostuff-runtime|json%2Fjackson%2Fdb-afterburner|smile%2Fjackson%2Fdatabind|smile%2Fjackson%2Fdb-afterburner|scala%2Fsbinary|thrift|json%2Ffastjson%2Fdatabind|thrift-compact|msgpack-databind|protobuf|kryo-flat-pre|fst-flat-pre|protostuff'/>
-<b>Size, compressedSize [light] in bytes</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x370&chd=t:132,146,150,149,148,165,147,327,241,197,252,243,261,261,263,263,262,259|80,87,89,90,92,86,108,10,97,152,100,226,224,224,222,222,224,227&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,486&chxr=1,0,486&chxt=y,x&chxl=0:|json%2Fgoogle-gson%2Fdatabind|json%2Ffastjson%2Fdatabind|json%2Fjson-lib-databind|json%2Fjavax-tree%2Fglassfish|json%2Fjackson%2Fdatabind|json%2Fjackson%2Fdb-afterburner|json%2Fprotostuff-runtime|smile%2Fjackson%2Fdb-afterburner|thrift|smile%2Fjackson%2Fdatabind|xml%2Fexi-manual|scala%2Fsbinary|fst-flat-pre|thrift-compact|protobuf|protostuff|msgpack-databind|kryo-flat-pre'/>
+<b>Size, Compressed [light] in bytes</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x370&chd=t:132,146,150,149,148,165,147,327,241,197,252,243,261,261,263,263,262,259|80,87,89,90,92,86,108,10,97,152,100,226,224,224,222,222,224,227&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,486&chxr=1,0,486&chxt=y,x&chxl=0:|json%2Fgoogle-gson%2Fdatabind|json%2Ffastjson%2Fdatabind|json%2Fjson-lib-databind|json%2Fjavax-tree%2Fglassfish|json%2Fjackson%2Fdatabind|json%2Fjackson%2Fdb-afterburner|json%2Fprotostuff-runtime|smile%2Fjackson%2Fdb-afterburner|thrift|smile%2Fjackson%2Fdatabind|xml%2Fexi-manual|scala%2Fsbinary|fst-flat-pre|thrift-compact|protobuf|protostuff|msgpack-databind|kryo-flat-pre'/>
 
 pre.                                    create     ser   deser   total   size  +dfl
 protostuff                             96     560     825    1386    239   150
@@ -27,3 +27,22 @@ java-built-in                          73    6292   34119   40411    889   514
 scala/java-built-in                   142    9833   53185   63017   1312   700
 json/protobuf                         151    9883   61416   71299    488   253
 json/json-lib-databind                 74   28873  134041  162914    485   263
+
+
+
+
+<h3>Full Object Graph Serializers</h3>
+<b>Ser Time+Deser Timee (ns)</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x210&chd=t:1804,1946,3454,4100,7249,5454,6262,13083,21772,22747|1775,1741,2579,7046,7232,29817,33366,37622,30245,35101&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,57848&chxr=1,0,57848&chxt=y,x&chxl=0:|yaml%2Fjackson|json%2Fflexjson%2Fdatabind|jboss-marshalling-serial|java-built-in-serializer|jboss-marshalling-river|jboss-serialization|hessian|jboss-marshalling-river-ct|kryo-serializer|fst'/>
+<b>Size, Compressed [light] in bytes</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x210&chd=t:199,198,203,313,273,260,400,498,514,582|99,113,113,188,230,245,294,358,375,350&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,932&chxr=1,0,932&chxt=y,x&chxl=0:|jboss-serialization|java-built-in-serializer|jboss-marshalling-serial|jboss-marshalling-river|yaml%2Fjackson|json%2Fflexjson%2Fdatabind|hessian|fst|kryo-serializer|jboss-marshalling-river-ct'/>
+
+pre.                                    create     ser   deser   total   size  +dfl
+fst                                    73    1804    1775    3579    316   203
+kryo-serializer                        73    1946    1740    3687    311   198
+jboss-marshalling-river-ct             73    3454    2579    6033    298   199
+hessian                                74    4100    7046   11146    501   313
+jboss-serialization                    74    7249    7232   14481    932   582
+jboss-marshalling-river                74    5454   29817   35271    694   400
+java-built-in-serializer               73    6262   33366   39628    889   514
+jboss-marshalling-serial               74   13083   37621   50705    856   498
+json/flexjson/databind                 74   21772   30244   52017    503   273
+yaml/jackson                           74   22747   35101   57848    505   260
