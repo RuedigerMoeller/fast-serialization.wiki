@@ -1,5 +1,5 @@
 <h3>Full Serializers, total Ser Time+Deser Timee (ns)</h3>
-<br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x187&chd=t:1804,1946,4100,7249,5454,6262,13083,21772,22747|1775,1741,7046,7232,29817,33366,37622,30245,35101&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,57848&chxr=1,0,57848&chxt=y,x&chxl=0:|yaml%2Fjackson|json%2Fflexjson%2Fdatabind|jboss-marshalling-serial|java-built-in-serializer|jboss-marshalling-river|jboss-serialization|hessian|kryo-serializer|fst'/>
+<br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x190&chd=t:1804,1946,4100,7249,5454,6262,13083,21772,22747|1775,1741,7046,7232,29817,33366,37622,30245,35101&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,57848&chxr=1,0,57848&chxt=y,x&chxl=0:|yaml%2Fjackson|json%2Fflexjson%2Fdatabind|jboss-marshalling-serial|java-built-in-serializer|jboss-marshalling-river|jboss-serialization|hessian|kryo-serializer|fst'/>
 
 pre.                                    create     ser   deser   total   size  +dfl
 fst                                    73    1804    1775    3579    316   203
@@ -16,7 +16,7 @@ yaml/jackson                           74   22747   35101   57848    505   260
 
 
 <h3>Flat Serializers, total Ser Time+Deser Timee (ns)</h3>
-<br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x367&chd=t:857,968,1121,1444,1586,1804,1946,1807,1665,1756,1897,3347,4100,6306,7249,7077,10395,18344|984,1321,1312,1315,1670,1775,1741,2118,2283,2484,2851,6081,7046,5505,7232,15044,14218,16618&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,34962&chxr=1,0,34962&chxt=y,x&chxl=0:|xml%2Fexi-manual|json%2Fjavax-tree%2Fglassfish|xml%2Fxstream%2Bc|jboss-serialization|json%2Fgoogle-gson%2Fdatabind|hessian|xml%2Fjackson%2Fdatabind-aalto|json%2Fjackson%2Fdatabind|json%2Fprotostuff-runtime|json%2Fjackson%2Fdb-afterburner|smile%2Fjackson%2Fdatabind|kryo-serializer|fst|smile%2Fjackson%2Fdb-afterburner|json%2Ffastjson%2Fdatabind|fst-flat|kryo-serializer-flat|protobuf%2Fprotostuff-runtime'/>
+<br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x370&chd=t:857,968,1121,1444,1586,1804,1946,1807,1665,1756,1897,3347,4100,6306,7249,7077,10395,18344|984,1321,1312,1315,1670,1775,1741,2118,2283,2484,2851,6081,7046,5505,7232,15044,14218,16618&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,34962&chxr=1,0,34962&chxt=y,x&chxl=0:|xml%2Fexi-manual|json%2Fjavax-tree%2Fglassfish|xml%2Fxstream%2Bc|jboss-serialization|json%2Fgoogle-gson%2Fdatabind|hessian|xml%2Fjackson%2Fdatabind-aalto|json%2Fjackson%2Fdatabind|json%2Fprotostuff-runtime|json%2Fjackson%2Fdb-afterburner|smile%2Fjackson%2Fdatabind|kryo-serializer|fst|smile%2Fjackson%2Fdb-afterburner|json%2Ffastjson%2Fdatabind|fst-flat|kryo-serializer-flat|protobuf%2Fprotostuff-runtime'/>
 
 pre.                                    create     ser   deser   total   size  +dfl
 protobuf/protostuff-runtime            73     857     984    1841    241   150
@@ -48,7 +48,7 @@ yaml/jackson                           74   22747   35101   57848    505   260
 
 
 <h3>Cross Language Binary Serializers, total Ser Time+Deser Timee (ns)</h3>
-<br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x207&chd=t:1406,1004,955,1698,2010,2058,1822,4100,3871,6182|884,1487,1607,1054,1039,1346,1701,7046,8573,7468&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,13650&chxr=1,0,13650&chxt=y,x&chxl=0:|bson%2Fjackson%2Fdatabind|bson%2Fmongodb|hessian|avro-specific|avro-generic|thrift|thrift-compact|msgpack-databind|msgpack-manual|protobuf'/>
+<br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x210&chd=t:1406,1004,955,1698,2010,2058,1822,4100,3871,6182|884,1487,1607,1054,1039,1346,1701,7046,8573,7468&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,13650&chxr=1,0,13650&chxt=y,x&chxl=0:|bson%2Fjackson%2Fdatabind|bson%2Fmongodb|hessian|avro-specific|avro-generic|thrift|thrift-compact|msgpack-databind|msgpack-manual|protobuf'/>
 
 pre.                                    create     ser   deser   total   size  +dfl
 protobuf                              150    1406     884    2290    239   149
@@ -66,7 +66,7 @@ bson/jackson/databind                  74    6182    7467   13650    506   286
 
 
 <h3>Class known, total Time+Ser Time in ns</h3>
-<br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x227&chd=t:560,604,791,726,752,1406,955,1698,2010,3454,6182|826,839,848,986,1007,884,1607,1054,1039,2579,7468&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,13650&chxr=1,0,13650&chxt=y,x&chxl=0:|bson%2Fjackson%2Fdatabind|jboss-marshalling-river-ct|thrift|thrift-compact|msgpack-databind|protobuf|kryo-flat-pre|protostuff-runtime|fst-flat-pre|protobuf%2Fprotostuff|protostuff'/>
+<br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x230&chd=t:560,604,791,726,752,1406,955,1698,2010,3454,6182|826,839,848,986,1007,884,1607,1054,1039,2579,7468&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,13650&chxr=1,0,13650&chxt=y,x&chxl=0:|bson%2Fjackson%2Fdatabind|jboss-marshalling-river-ct|thrift|thrift-compact|msgpack-databind|protobuf|kryo-flat-pre|protostuff-runtime|fst-flat-pre|protobuf%2Fprotostuff|protostuff'/>
 
 pre.                                    create     ser   deser   total   size  +dfl
 protostuff                             96     560     825    1386    239   150
@@ -84,8 +84,8 @@ bson/jackson/databind                  74    6182    7467   13650    506   286
 
 
 
-<h3>Size all serializers (bytes)</h3>
-<br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x367&chd=t:129,131,132,133,133,139,146,146,149,149,150,150,148,150,151,165,151,147|80,80,80,88,88,86,87,87,90,90,89,89,92,91,90,86,100,108&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,255&chxr=1,0,255&chxt=y,x&chxl=0:|java-manual|wobly|fst-flat-pre|protostuff-runtime|protobuf%2Fprotostuff-runtime|thrift-compact|protostuff|protostuff-manual|protobuf|protobuf%2Fprotostuff|msgpack-manual|msgpack-databind|wobly-compact|avro-specific|avro-generic|kryo-flat-pre|kryo-manual|kryo-opt'/>
+<h3>Size of serialized data/(light:compressed) (bytes)</h3>
+<br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x370&chd=t:129,131,132,133,133,139,146,146,149,149,150,150,148,150,151,165,151,147|80,80,80,88,88,86,87,87,90,90,89,89,92,91,90,86,100,108&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,255&chxr=1,0,255&chxt=y,x&chxl=0:|java-manual|wobly|fst-flat-pre|protostuff-runtime|protobuf%2Fprotostuff-runtime|thrift-compact|protostuff|protostuff-manual|protobuf|protobuf%2Fprotostuff|msgpack-manual|msgpack-databind|wobly-compact|avro-specific|avro-generic|kryo-flat-pre|kryo-manual|kryo-opt'/>
 
 pre.                                    create     ser   deser   total   size  +dfl
 kryo-opt                               73     743    1029    1772    209   129
