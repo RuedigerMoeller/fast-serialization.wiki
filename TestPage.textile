@@ -84,3 +84,30 @@ json/flexjson/databind                 74   21772   30244   52017    503   273
 yaml/jackson                           74   22747   35101   57848    505   260
 json/protobuf                         151    9883   61416   71299    488   253
 json/json-lib-databind                 74   28873  134041  162914    485   263
+
+
+
+
+<h3>Manually optimized Serializers</h3>
+<b>Ser Time+Deser Timee (ns)</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x370&chd=t:1015,1223,1458,2288,4090,3448,6210,5977,6023,4912,7184,7974,5772,9181,7415,6002,43751,71479|1260,1745,2296,3466,4343,5680,4843,6312,9868,11439,9718,9779,12192,9702,12369,13823,14776,16924&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,88403&chxr=1,0,88403&chxt=y,x&chxl=0:|json%2Fargo-manual%2Ftree|json%2Fjsonij-jpath|xml%2Fxstream%2Bc-woodstox|json%2Fjavax-stream%2Fglassfish|xml%2Fxstream%2Bc-fastinfo|json%2Fsvenson-databind|json%2Forg.json%2Fmanual%2Ftree|json%2Fjson.simple%2Fmanual|xml%2Fxstream%2Bc-aalto|xml%2Fjavolution|json%2Fgoogle-gson%2Fmanual%2Ftree|json%2Fjson-smart%2Fmanual%2Ftree|xml%2Fwoodstox-manual|json%2Fgoogle-gson%2Fmanual|xml%2Faalto-manual|json%2Fprotostuff-manual|json%2Fjackson%2Fmanual|smile%2Fjackson%2Fmanual'/>
+<b>Size, Compressed [light] in bytes</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x370&chd=t:244,264,233,253,253,253,257,259,259,263,269,269,265,263,273,273,304,304|97,81,216,215,215,215,221,226,226,222,226,226,230,241,252,252,349,349&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,653&chxr=1,0,653&chxt=y,x&chxl=0:|xml%2Fwoodstox-manual|xml%2Faalto-manual|xml%2Fxstream%2Bc-woodstox|xml%2Fxstream%2Bc-aalto|xml%2Fjavolution|json%2Fsvenson-databind|json%2Fjson.simple%2Fmanual|json%2Fjson-smart%2Fmanual%2Ftree|json%2Fargo-manual%2Ftree|json%2Forg.json%2Fmanual%2Ftree|json%2Fgoogle-gson%2Fmanual%2Ftree|json%2Fjsonij-jpath|json%2Fjavax-stream%2Fglassfish|json%2Fgoogle-gson%2Fmanual|json%2Fjackson%2Fmanual|json%2Fprotostuff-manual|xml%2Fxstream%2Bc-fastinfo|smile%2Fjackson%2Fmanual'/>
+
+pre.                                    create     ser   deser   total   size  +dfl
+smile/jackson/manual                   74    1015    1259    2275    341   244
+json/jackson/manual                    74    1223    1745    2968    468   253
+json/protostuff-manual                 74    1458    2295    3754    449   233
+xml/aalto-manual                       73    2288    3466    5754    653   304
+json/google-gson/manual                73    4090    4343    8433    468   253
+xml/woodstox-manual                    73    3448    5680    9128    653   304
+json/json-smart/manual/tree            75    6210    4843   11053    495   269
+json/google-gson/manual/tree           74    5977    6311   12289    485   259
+xml/javolution                         73    6023    9868   15891    504   263
+xml/xstream+c-aalto                    73    4912   11439   16351    525   273
+json/json.simple/manual                73    7184    9717   16902    495   269
+json/org.json/manual/tree              73    7974    9779   17753    485   259
+json/svenson-databind                  73    5772   12192   17964    495   265
+xml/xstream+c-fastinfo                 74    9181    9702   18883    345   264
+json/javax-stream/glassfish            74    7415   12370   19784    468   253
+xml/xstream+c-woodstox                 74    6002   13823   19825    525   273
+json/jsonij-jpath                      73   43751   14776   58527    478   257
+json/argo-manual/tree                  72   71479   16924   88403    485   263
