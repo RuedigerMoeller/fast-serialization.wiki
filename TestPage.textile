@@ -1,5 +1,6 @@
 <b>Full Serializers, total Ser Time+Deser Timee (ns)</b><br>
 <br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x198&chd=t:1804,1946,4100,7249,5454,6262,13083,21772,22747|1775,1741,7046,7232,29817,33366,37622,30245,35101&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,57848&chxr=1,0,57848&chxt=y,x&chxl=0:|yaml%2Fjackson|json%2Fflexjson%2Fdatabind|jboss-marshalling-serial|java-built-in-serializer|jboss-marshalling-river|jboss-serialization|hessian|kryo-serializer|fst'/>
+
 pre.                                    create     ser   deser   total   size  +dfl
 fst                                    73    1804    1775    3579    316   203
 kryo-serializer                        73    1946    1740    3687    311   198
