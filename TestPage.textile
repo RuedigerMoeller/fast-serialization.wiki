@@ -128,10 +128,11 @@ json/argo-manual/tree                  72   71479   16924   88403    485   263
 
 
 <h3>Cost of features</h3>
-<b>Ser Time+Deser Timee (ns)</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x174&chd=t:560,791,726,752,968,1121,1804,1946|826,848,986,1007,1321,1312,1775,1741&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,3687&chxr=1,0,3687&chxt=y,x&chxl=0:|kryo-serializer|fst|fst-flat|kryo-flat|kryo-flat-pre|protostuff-runtime|fst-flat-pre|protostuff'/>
-<b>Size, Compressed [light] in bytes</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x174&chd=t:132,150,151,165,188,198,204,203|80,89,90,86,105,113,110,113&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,316&chxr=1,0,316&chxt=y,x&chxl=0:|fst|fst-flat|kryo-serializer|kryo-flat|fst-flat-pre|protostuff-runtime|protostuff|kryo-flat-pre'/>
+<b>Ser Time+Deser Timee (ns)</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x194&chd=t:616,560,791,726,752,968,1121,1804,1946|721,826,848,986,1007,1321,1312,1775,1741&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,3687&chxr=1,0,3687&chxt=y,x&chxl=0:|kryo-serializer|fst|fst-flat|kryo-flat|kryo-flat-pre|protostuff-runtime|fst-flat-pre|protostuff|kryo-manual'/>
+<b>Size, Compressed [light] in bytes</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x194&chd=t:131,132,150,151,165,188,198,204,203|80,80,89,90,86,105,113,110,113&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,316&chxr=1,0,316&chxt=y,x&chxl=0:|fst|fst-flat|kryo-serializer|kryo-flat|fst-flat-pre|protostuff-runtime|protostuff|kryo-flat-pre|kryo-manual'/>
 
 pre.                                    create     ser   deser   total   size  +dfl
+kryo-manual                            76     616     720    1337    211   131
 protostuff                             96     560     825    1386    239   150
 fst-flat-pre                           73     791     849    1639    251   165
 protostuff-runtime                     73     726     986    1712    241   151
