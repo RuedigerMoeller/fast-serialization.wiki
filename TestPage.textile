@@ -128,8 +128,8 @@ json/argo-manual/tree                  72   71479   16924   88403    485   263
 
 
 <h3>Cost of features</h3>
-<b>Ser Time+Deser Timee (ns)</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x214&chd=t:616,560,791,726,752,968,1121,1004,1804,1946|721,826,848,986,1007,1321,1312,1487,1775,1741&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,3687&chxr=1,0,3687&chxt=y,x&chxl=0:|kryo-serializer|fst|msgpack-manual|fst-flat|kryo-flat|kryo-flat-pre|protostuff-runtime|fst-flat-pre|protostuff|kryo-manual'/>
-<b>Size, Compressed [light] in bytes</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x214&chd=t:131,132,146,150,151,165,188,198,204,203|80,80,87,89,90,86,105,113,110,113&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,316&chxr=1,0,316&chxt=y,x&chxl=0:|fst|fst-flat|kryo-serializer|kryo-flat|fst-flat-pre|protostuff-runtime|protostuff|msgpack-manual|kryo-flat-pre|kryo-manual'/>
+<b>Ser Time+Deser Timee (ns)</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x234&chd=t:616,560,791,726,752,968,1121,1004,955,1804,1946|721,826,848,986,1007,1321,1312,1487,1607,1775,1741&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,3687&chxr=1,0,3687&chxt=y,x&chxl=0:|kryo-serializer|fst|msgpack-databind|msgpack-manual|fst-flat|kryo-flat|kryo-flat-pre|protostuff-runtime|fst-flat-pre|protostuff|kryo-manual'/>
+<b>Size, Compressed [light] in bytes</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x234&chd=t:131,132,146,146,150,151,165,188,198,204,203|80,80,87,87,89,90,86,105,113,110,113&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,316&chxr=1,0,316&chxt=y,x&chxl=0:|fst|fst-flat|kryo-serializer|kryo-flat|fst-flat-pre|protostuff-runtime|protostuff|msgpack-databind|msgpack-manual|kryo-flat-pre|kryo-manual'/>
 
 pre.                                    create     ser   deser   total   size  +dfl
 kryo-manual                            76     616     720    1337    211   131
@@ -140,5 +140,6 @@ kryo-flat-pre                          73     752    1007    1759    212   132
 kryo-flat                              74     968    1321    2289    293   188
 fst-flat                               74    1121    1312    2433    314   204
 msgpack-manual                         73    1004    1487    2491    233   146
+msgpack-databind                       74     955    1607    2562    233   146
 fst                                    73    1804    1775    3579    316   203
 kryo-serializer                        73    1946    1740    3687    311   198
