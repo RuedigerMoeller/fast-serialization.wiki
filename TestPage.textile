@@ -262,75 +262,75 @@ json/json-lib-databind                 74   28873  134041  162914    485   263
 
 
 pre.                                    Effort               Format          Structure    Misc
-kryo-manual                        MANUAL_OPTIMIZATIONS BINARY          FLAT_TREE    []                   manually optimized                      
-protostuff-manual                  MANUAL_OPTIMIZATIONS BINARY          FLAT_TREE    []                                                           
-protostuff                         CLASSES_KNOWN        BINARY          FLAT_TREE    []                   generated code                          
-protobuf/protostuff                CLASSES_KNOWN        BIN_CROSSLANG   FLAT_TREE    []                   protobuf serialization + generated code 
-fst-flat-pre                       CLASSES_KNOWN        BINARY          FLAT_TREE    []                   fst in unshared mode with preregistered classes
-wobly                              MANUAL_OPTIMIZATIONS BINARY          FLAT_TREE    []                                                           
-java-manual                        MANUAL_OPTIMIZATIONS BINARY          FLAT_TREE    []                                                           
-protostuff-runtime                 CLASSES_KNOWN        BINARY          FLAT_TREE    []                                                           
-wobly-compact                      MANUAL_OPTIMIZATIONS BINARY          FLAT_TREE    []                                                           
-kryo-flat-pre                      CLASSES_KNOWN        BINARY          FLAT_TREE    []                   no shared refs, preregistered classes   
-kryo-opt                           MANUAL_OPTIMIZATIONS BINARY          FLAT_TREE    []                   manually optimized                      
-protobuf/protostuff-runtime        ZERO_KNOWLEDGE       BINARY          FLAT_TREE    []                                                           
-smile/jackson/manual               MANUAL_OPTIMIZATIONS JSON            FLAT_TREE    []                                                           
-kryo-flat                          ZERO_KNOWLEDGE       BINARY          FLAT_TREE    []                   default, no shared refs                 
-protobuf                           CLASSES_KNOWN        BIN_CROSSLANG   FLAT_TREE    []                                                           
-fst-flat                           ZERO_KNOWLEDGE       BINARY          FLAT_TREE    []                   fst default, but unshared mode          
-msgpack-manual                     MANUAL_OPTIMIZATIONS BIN_CROSSLANG   FLAT_TREE    []                                                           
-msgpack-databind                   CLASSES_KNOWN        BIN_CROSSLANG   FLAT_TREE    []                                                           
-thrift-compact                     CLASSES_KNOWN        BIN_CROSSLANG   FLAT_TREE    []                                                           
-json/fastjson/databind             ZERO_KNOWLEDGE       JSON            FLAT_TREE    []                                                           
-json/jackson/manual                MANUAL_OPTIMIZATIONS JSON            FLAT_TREE    []                                                           
-thrift                             CLASSES_KNOWN        BIN_CROSSLANG   FLAT_TREE    []                                                           
-scala/sbinary                      MISC                 MISC            UNKNOWN      []                   null                                    
-smile/jackson/db-afterburner       ZERO_KNOWLEDGE       JSON            FLAT_TREE    []                                                           
-jboss-marshalling-river-ct-manual  MANUAL_OPTIMIZATIONS BINARY          FULL_GRAPH   []                   full graph preregistered classes, manual optimization
-avro-generic                       MANUAL_OPTIMIZATIONS BIN_CROSSLANG   FLAT_TREE    []                                                           
-avro-specific                      MANUAL_OPTIMIZATIONS BIN_CROSSLANG   UNKNOWN      []                                                           
-fst                                ZERO_KNOWLEDGE       BINARY          FULL_GRAPH   []                   default: JDK serialization drop-in-replacement mode
-kryo-serializer                    ZERO_KNOWLEDGE       BINARY          FULL_GRAPH   []                   default                                 
-json/protostuff-manual             MANUAL_OPTIMIZATIONS JSON            FLAT_TREE    []                                                           
-smile/jackson/databind             ZERO_KNOWLEDGE       BINARY          FLAT_TREE    []                                                           
-json/jackson/db-afterburner        ZERO_KNOWLEDGE       JSON            FLAT_TREE    []                   uses bytecode generation to reduce overhead
-json/protostuff-runtime            ZERO_KNOWLEDGE       JSON            FLAT_TREE    []                                                           
-json/jackson/databind              ZERO_KNOWLEDGE       JSON            FLAT_TREE    []                                                           
-xml/aalto-manual                   MANUAL_OPTIMIZATIONS XML             UNKNOWN      []                                                           
-jboss-marshalling-river-ct         CLASSES_KNOWN        BINARY          FULL_GRAPH   []                   full graph with preregistered classes   
-jboss-marshalling-river-manual     MANUAL_OPTIMIZATIONS BINARY          FULL_GRAPH   []                   full graph with manual optimizations    
-json/google-gson/manual            MANUAL_OPTIMIZATIONS JSON            FLAT_TREE    []                                                           
-xml/woodstox-manual                MANUAL_OPTIMIZATIONS XML             UNKNOWN      []                                                           
-xml/jackson/databind-aalto         ZERO_KNOWLEDGE       XML             FLAT_TREE    []                                                           
-json/json-smart/manual/tree        MANUAL_OPTIMIZATIONS JSON            FLAT_TREE    []                                                           
-hessian                            ZERO_KNOWLEDGE       BIN_CROSSLANG   FULL_GRAPH   []                                                           
-json/google-gson/databind          ZERO_KNOWLEDGE       JSON            FLAT_TREE    []                                                           
-json/google-gson/manual/tree       MANUAL_OPTIMIZATIONS JSON            FLAT_TREE    []                                                           
-bson/mongodb                       MANUAL_OPTIMIZATIONS BIN_CROSSLANG   FLAT_TREE    []                                                           
-bson/jackson/databind              CLASSES_KNOWN        BIN_CROSSLANG   FLAT_TREE    []                                                           
-jboss-serialization                ZERO_KNOWLEDGE       BINARY          FULL_GRAPH   []                                                           
-xml/javolution                     MANUAL_OPTIMIZATIONS XML             FLAT_TREE    []                                                           
-xml/xstream+c-aalto                MANUAL_OPTIMIZATIONS XML             FLAT_TREE    []                                                           
-json/json.simple/manual            MANUAL_OPTIMIZATIONS JSON            FLAT_TREE    []                                                           
-json/org.json/manual/tree          MANUAL_OPTIMIZATIONS JSON            FLAT_TREE    []                                                           
-json/svenson-databind              MANUAL_OPTIMIZATIONS JSON            FLAT_TREE    []                                                           
-xml/xstream+c-fastinfo             MANUAL_OPTIMIZATIONS XML             FLAT_TREE    []                                                           
-json/javax-stream/glassfish        MANUAL_OPTIMIZATIONS JSON            FLAT_TREE    []                                                           
-xml/xstream+c-woodstox             MANUAL_OPTIMIZATIONS XML             FLAT_TREE    []                                                           
-xml/xstream+c                      ZERO_KNOWLEDGE       XML             FLAT_TREE    []                                                           
-json/javax-tree/glassfish          ZERO_KNOWLEDGE       JSON            FLAT_TREE    []                                                           
-xml/exi-manual                     ZERO_KNOWLEDGE       XML             UNKNOWN      []                                                           
-jboss-marshalling-river            ZERO_KNOWLEDGE       BINARY          FULL_GRAPH   []                   full graph zero knowledge               
-java-built-in-serializer           ZERO_KNOWLEDGE       BINARY          FULL_GRAPH   []                                                           
-java-built-in                      ZERO_KNOWLEDGE       BINARY          FLAT_TREE    []                                                           
-jboss-marshalling-serial           ZERO_KNOWLEDGE       BINARY          FULL_GRAPH   []                                                           
-json/flexjson/databind             ZERO_KNOWLEDGE       JSON            FULL_GRAPH   []                                                           
-yaml/jackson                       ZERO_KNOWLEDGE       JSON            FULL_GRAPH   []                                                           
-json/jsonij-jpath                  MANUAL_OPTIMIZATIONS JSON            FLAT_TREE    []                                                           
-scala/java-built-in                MISC                 MISC            UNKNOWN      []                   null                                    
-json/protobuf                      CLASSES_KNOWN        JSON            FLAT_TREE    []                                                           
-json/argo-manual/tree              MANUAL_OPTIMIZATIONS JSON            FLAT_TREE    []                                                           
-json/json-lib-databind             ZERO_KNOWLEDGE       JSON            FLAT_TREE    []                                                           
+kryo-manual                        MANUAL_OPT      BINARY         FLAT_TREE   []                   manually optimized                      
+protostuff-manual                  MANUAL_OPT      BINARY         FLAT_TREE   []                                                           
+protostuff                         CLASSES_KNOWN   BINARY         FLAT_TREE   []                   generated code                          
+protobuf/protostuff                CLASSES_KNOWN   BIN_CROSSLANG  FLAT_TREE   []                   protobuf serialization + generated code 
+fst-flat-pre                       CLASSES_KNOWN   BINARY         FLAT_TREE   []                   fst in unshared mode with preregistered classes
+wobly                              MANUAL_OPT      BINARY         FLAT_TREE   []                                                           
+java-manual                        MANUAL_OPT      BINARY         FLAT_TREE   []                                                           
+protostuff-runtime                 CLASSES_KNOWN   BINARY         FLAT_TREE   []                                                           
+wobly-compact                      MANUAL_OPT      BINARY         FLAT_TREE   []                                                           
+kryo-flat-pre                      CLASSES_KNOWN   BINARY         FLAT_TREE   []                   no shared refs, preregistered classes   
+kryo-opt                           MANUAL_OPT      BINARY         FLAT_TREE   []                   manually optimized                      
+protobuf/protostuff-runtime        ZERO_KNOWLEDGE  BINARY         FLAT_TREE   []                                                           
+smile/jackson/manual               MANUAL_OPT      JSON           FLAT_TREE   []                                                           
+kryo-flat                          ZERO_KNOWLEDGE  BINARY         FLAT_TREE   []                   default, no shared refs                 
+protobuf                           CLASSES_KNOWN   BIN_CROSSLANG  FLAT_TREE   []                                                           
+fst-flat                           ZERO_KNOWLEDGE  BINARY         FLAT_TREE   []                   fst default, but unshared mode          
+msgpack-manual                     MANUAL_OPT      BIN_CROSSLANG  FLAT_TREE   []                                                           
+msgpack-databind                   CLASSES_KNOWN   BIN_CROSSLANG  FLAT_TREE   []                                                           
+thrift-compact                     CLASSES_KNOWN   BIN_CROSSLANG  FLAT_TREE   []                                                           
+json/fastjson/databind             ZERO_KNOWLEDGE  JSON           FLAT_TREE   []                                                           
+json/jackson/manual                MANUAL_OPT      JSON           FLAT_TREE   []                                                           
+thrift                             CLASSES_KNOWN   BIN_CROSSLANG  FLAT_TREE   []                                                           
+scala/sbinary                      MISC            MISC           UNKNOWN     []                   null                                    
+smile/jackson/db-afterburner       ZERO_KNOWLEDGE  JSON           FLAT_TREE   []                                                           
+jboss-marshalling-river-ct-manual  MANUAL_OPT      BINARY         FULL_GRAPH  []                   full graph preregistered classes, manual optimization
+avro-generic                       MANUAL_OPT      BIN_CROSSLANG  FLAT_TREE   []                                                           
+avro-specific                      MANUAL_OPT      BIN_CROSSLANG  UNKNOWN     []                                                           
+fst                                ZERO_KNOWLEDGE  BINARY         FULL_GRAPH  []                   default: JDK serialization drop-in-replacement mode
+kryo-serializer                    ZERO_KNOWLEDGE  BINARY         FULL_GRAPH  []                   default                                 
+json/protostuff-manual             MANUAL_OPT      JSON           FLAT_TREE   []                                                           
+smile/jackson/databind             ZERO_KNOWLEDGE  BINARY         FLAT_TREE   []                                                           
+json/jackson/db-afterburner        ZERO_KNOWLEDGE  JSON           FLAT_TREE   []                   uses bytecode generation to reduce overhead
+json/protostuff-runtime            ZERO_KNOWLEDGE  JSON           FLAT_TREE   []                                                           
+json/jackson/databind              ZERO_KNOWLEDGE  JSON           FLAT_TREE   []                                                           
+xml/aalto-manual                   MANUAL_OPT      XML            UNKNOWN     []                                                           
+jboss-marshalling-river-ct         CLASSES_KNOWN   BINARY         FULL_GRAPH  []                   full graph with preregistered classes   
+jboss-marshalling-river-manual     MANUAL_OPT      BINARY         FULL_GRAPH  []                   full graph with manual optimizations    
+json/google-gson/manual            MANUAL_OPT      JSON           FLAT_TREE   []                                                           
+xml/woodstox-manual                MANUAL_OPT      XML            UNKNOWN     []                                                           
+xml/jackson/databind-aalto         ZERO_KNOWLEDGE  XML            FLAT_TREE   []                                                           
+json/json-smart/manual/tree        MANUAL_OPT      JSON           FLAT_TREE   []                                                           
+hessian                            ZERO_KNOWLEDGE  BIN_CROSSLANG  FULL_GRAPH  []                                                           
+json/google-gson/databind          ZERO_KNOWLEDGE  JSON           FLAT_TREE   []                                                           
+json/google-gson/manual/tree       MANUAL_OPT      JSON           FLAT_TREE   []                                                           
+bson/mongodb                       MANUAL_OPT      BIN_CROSSLANG  FLAT_TREE   []                                                           
+bson/jackson/databind              CLASSES_KNOWN   BIN_CROSSLANG  FLAT_TREE   []                                                           
+jboss-serialization                ZERO_KNOWLEDGE  BINARY         FULL_GRAPH  []                                                           
+xml/javolution                     MANUAL_OPT      XML            FLAT_TREE   []                                                           
+xml/xstream+c-aalto                MANUAL_OPT      XML            FLAT_TREE   []                                                           
+json/json.simple/manual            MANUAL_OPT      JSON           FLAT_TREE   []                                                           
+json/org.json/manual/tree          MANUAL_OPT      JSON           FLAT_TREE   []                                                           
+json/svenson-databind              MANUAL_OPT      JSON           FLAT_TREE   []                                                           
+xml/xstream+c-fastinfo             MANUAL_OPT      XML            FLAT_TREE   []                                                           
+json/javax-stream/glassfish        MANUAL_OPT      JSON           FLAT_TREE   []                                                           
+xml/xstream+c-woodstox             MANUAL_OPT      XML            FLAT_TREE   []                                                           
+xml/xstream+c                      ZERO_KNOWLEDGE  XML            FLAT_TREE   []                                                           
+json/javax-tree/glassfish          ZERO_KNOWLEDGE  JSON           FLAT_TREE   []                                                           
+xml/exi-manual                     ZERO_KNOWLEDGE  XML            UNKNOWN     []                                                           
+jboss-marshalling-river            ZERO_KNOWLEDGE  BINARY         FULL_GRAPH  []                   full graph zero knowledge               
+java-built-in-serializer           ZERO_KNOWLEDGE  BINARY         FULL_GRAPH  []                                                           
+java-built-in                      ZERO_KNOWLEDGE  BINARY         FLAT_TREE   []                                                           
+jboss-marshalling-serial           ZERO_KNOWLEDGE  BINARY         FULL_GRAPH  []                                                           
+json/flexjson/databind             ZERO_KNOWLEDGE  JSON           FULL_GRAPH  []                                                           
+yaml/jackson                       ZERO_KNOWLEDGE  JSON           FULL_GRAPH  []                                                           
+json/jsonij-jpath                  MANUAL_OPT      JSON           FLAT_TREE   []                                                           
+scala/java-built-in                MISC            MISC           UNKNOWN     []                   null                                    
+json/protobuf                      CLASSES_KNOWN   JSON           FLAT_TREE   []                                                           
+json/argo-manual/tree              MANUAL_OPT      JSON           FLAT_TREE   []                                                           
+json/json-lib-databind             ZERO_KNOWLEDGE  JSON           FLAT_TREE   []                                                           
 
 
 
