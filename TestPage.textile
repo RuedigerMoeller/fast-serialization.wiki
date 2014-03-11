@@ -1,3 +1,9 @@
+<b>Test Platform</b>
+OS:Windows 8
+JVM:Oracle Corporation 1.7.0_51
+CPU:Intel64 Family 6 Model 58 Stepping 9, GenuineIntel os-arch:AMD64
+Cores (incl HT):8
+
 <b>Disclamer</b>
 
 This test focusses on en/decoding of a cyclefree data structure, but the featureset of the libraries compared differs a lot:
@@ -331,7 +337,3 @@ scala/java-built-in                MISC            MISC           UNKNOWN    [] 
 json/protobuf                      CLASSES_KNOWN   JSON           FLAT_TREE  []                                                          
 json/argo-manual/tree              MANUAL_OPT      JSON           FLAT_TREE  []                                                          
 json/json-lib-databind             ZERO_KNOWLEDGE  JSON           FLAT_TREE  []                                                          
-
-
-
-Process finished with exit code 0
