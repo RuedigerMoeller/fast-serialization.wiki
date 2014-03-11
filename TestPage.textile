@@ -261,7 +261,7 @@ json/json-lib-databind                 74   28873  134041  162914    485   263
 
 
 
-pre.                               Effort               Format          Structure    Misc
+pre.                                    Effort               Format          Structure    Misc
 kryo-manual                        MANUAL_OPTIMIZATIONS BINARY          FLAT_TREE    []                   manually optimized                      
 protostuff-manual                  MANUAL_OPTIMIZATIONS BINARY          FLAT_TREE    []                                                           
 protostuff                         CLASSES_KNOWN        BINARY          FLAT_TREE    []                   generated code                          
