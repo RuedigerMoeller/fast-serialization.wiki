@@ -29,6 +29,7 @@ json/protobuf                         151    9883   61416   71299    488   253
 json/json-lib-databind                 74   28873  134041  162914    485   263
 
 
+Benchmarks serializers * without cycle detection. Only tree structures can be serialized. An object referenced twice will be serialized twice.* no manual optimizations.* schema is known in advance (pre registration or even class generation). (Not all make use of that)
 
 
 <h3>Full Object Graph Serializers</h3>
