@@ -1,3 +1,15 @@
+<b>Disclamer</b>
+
+This test focusses on en/decoding of a cyclefree data structure. Note the featureset of the libraries compared differs a lot:
+* some serializers support cycle detection/object sharing, some offer this optional 
+* some include full metadata in serialized output, some don't 
+* some are cross platform, some are language specific 
+* some are text based, some are binary, 
+* some support versioning forward/backward, both 
+(See "ToolBehavior":wiki/ToolBehavior)
+Other test data will yield different results (e.g. adding a non ascii char to every string :-) ). However the results give a raw estimation of library performance.
+
+
 <h3>Serializers (no shared refs)</h3>
 Benchmarks serializers 
 * Only cycle free tree structures. An object referenced twice will be serialized twice. 
@@ -170,3 +182,4 @@ msgpack-manual                         73    1004    1487    2491    233   146
 msgpack-databind                       74     955    1607    2562    233   146
 fst                                    73    1804    1775    3579    316   203
 kryo-serializer                        73    1946    1740    3687    311   198
+
