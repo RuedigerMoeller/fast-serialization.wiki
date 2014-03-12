@@ -23,12 +23,12 @@ Benchmarks serializers
 * no manual optimizations. 
 * schema is known in advance (pre registration or even class generation). (Not all might make use of that) 
 
-<b>Ser Time+Deser Time (ns)</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x374&chd=t:562,763,746,1418,979,1443,1704,2014,1844,1619,1798,1726,1754,1904,3217,6377,6450,7023|833,847,1035,833,1606,1341,1081,1065,1283,1655,2086,2461,2477,2993,6140,5476,7567,15139&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,22162&chxr=1,0,22162&chxt=y,x&chxl=0:|xml%2Fxstream%2Bc|bson%2Fjackson%2Fdatabind|json%2Fgoogle-gson%2Fdatabind|xml%2Fjackson%2Fdatabind-aalto|json%2Fjackson%2Fdatabind|json%2Fprotostuff-runtime|json%2Fjackson%2Fdb-afterburner|smile%2Fjackson%2Fdatabind|smile%2Fjackson%2Fdb-afterburner|scala%2Fsbinary|thrift|thrift-compact|json%2Ffastjson%2Fdatabind|msgpack-databind|protobuf|kryo-flat-pre|fst-flat-pre|protostuff'/>
+<b>Ser Time+Deser Time (ns)</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x374&chd=t:562,792,746,1418,979,1443,1704,2014,1844,1619,1798,1726,1754,1904,3217,6377,6450,7023|833,840,1035,833,1606,1341,1081,1065,1283,1655,2086,2461,2477,2993,6140,5476,7567,15139&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,22162&chxr=1,0,22162&chxt=y,x&chxl=0:|xml%2Fxstream%2Bc|bson%2Fjackson%2Fdatabind|json%2Fgoogle-gson%2Fdatabind|xml%2Fjackson%2Fdatabind-aalto|json%2Fjackson%2Fdatabind|json%2Fprotostuff-runtime|json%2Fjackson%2Fdb-afterburner|smile%2Fjackson%2Fdatabind|smile%2Fjackson%2Fdb-afterburner|scala%2Fsbinary|thrift|thrift-compact|json%2Ffastjson%2Fdatabind|msgpack-databind|protobuf|kryo-flat-pre|fst-flat-pre|protostuff'/>
 <b>Size, Compressed [light] in bytes</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x374&chd=t:132,146,150,149,148,165,147,327,241,197,252,243,261,261,263,263,262,259|80,87,89,90,92,86,108,10,97,152,100,226,224,224,222,222,224,227&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,486&chxr=1,0,486&chxt=y,x&chxl=0:|json%2Fgoogle-gson%2Fdatabind|json%2Ffastjson%2Fdatabind|json%2Fjson-lib-databind|json%2Fjavax-tree%2Fglassfish|json%2Fjackson%2Fdatabind|json%2Fjackson%2Fdb-afterburner|json%2Fprotostuff-runtime|smile%2Fjackson%2Fdb-afterburner|thrift|smile%2Fjackson%2Fdatabind|xml%2Fexi-manual|scala%2Fsbinary|fst-flat-pre|thrift-compact|protobuf|protostuff|msgpack-databind|kryo-flat-pre'/>
 
 pre.                                    create     ser   deser   total   size  +dfl
 protostuff                             97     562     833    1395    239   150
-fst-flat-pre                           74     763     847    1610    251   165
+fst-flat-pre                           73     792     840    1632    251   165
 kryo-flat-pre                          75     746    1036    1781    212   132
 protobuf                              150    1418     833    2251    239   149
 msgpack-databind                       75     979    1606    2585    233   146
@@ -61,12 +61,12 @@ Contains serializer(-configurations)
 * nothing is known in advance, no class generation, no preregistering of classes. Everything is captured at runtime using e.g. reflection.
 * note this usually cannot be used cross language, however JSON/XML formats may enable cross language deserialization.
 
-<b>Ser Time+Deser Time (ns)</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x214&chd=t:1789,1867,3666,4144,7276,5283,6443,13334,21633,22793|1741,1704,2586,7204,7276,29500,34648,37781,30977,34857&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,57650&chxr=1,0,57650&chxt=y,x&chxl=0:|yaml%2Fjackson|json%2Fflexjson%2Fdatabind|jboss-marshalling-serial|java-built-in-serializer|jboss-marshalling-river|jboss-serialization|hessian|jboss-marshalling-river-ct|kryo-serializer|fst'/>
+<b>Ser Time+Deser Time (ns)</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x214&chd=t:1795,1964,3666,4144,7276,5283,6443,13334,21633,22793|1714,1648,2586,7204,7276,29500,34648,37781,30977,34857&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,57650&chxr=1,0,57650&chxt=y,x&chxl=0:|yaml%2Fjackson|json%2Fflexjson%2Fdatabind|jboss-marshalling-serial|java-built-in-serializer|jboss-marshalling-river|jboss-serialization|hessian|jboss-marshalling-river-ct|kryo-serializer|fst'/>
 <b>Size, Compressed [light] in bytes</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x214&chd=t:188,199,203,313,273,260,400,498,514,582|98,99,113,188,230,245,294,358,375,350&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,932&chxr=1,0,932&chxt=y,x&chxl=0:|jboss-serialization|java-built-in-serializer|jboss-marshalling-serial|jboss-marshalling-river|yaml%2Fjackson|json%2Fflexjson%2Fdatabind|hessian|fst|jboss-marshalling-river-ct|kryo-serializer'/>
 
 pre.                                    create     ser   deser   total   size  +dfl
-fst                                    74    1789    1742    3530    316   203
-kryo-serializer                        74    1867    1705    3571    286   188
+fst                                    74    1795    1714    3509    316   203
+kryo-serializer                        74    1964    1648    3612    286   188
 jboss-marshalling-river-ct             77    3666    2586    6252    298   199
 hessian                                75    4144    7204   11348    501   313
 jboss-serialization                    75    7276    7276   14552    932   582
@@ -174,21 +174,21 @@ shows performance vs convenience of manually-selected libs.
 * cycle free, schema UNKNOWN at compile time: fst-flat, kryo-flat, protostuff-runtime, msgpack-databind 
 * full object graph awareness, schema UNKNOWN at compile time: fst, kryo.
 
-<b>Ser Time+Deser Time (ns)</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x234&chd=t:628,562,763,731,746,995,1073,1010,979,1789,1867|717,833,847,970,1035,1248,1295,1511,1606,1741,1704&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,3571&chxr=1,0,3571&chxt=y,x&chxl=0:|kryo-serializer|fst|msgpack-databind|msgpack-manual|fst-flat|kryo-flat|kryo-flat-pre|protostuff-runtime|fst-flat-pre|protostuff|kryo-manual'/>
+<b>Ser Time+Deser Time (ns)</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x234&chd=t:628,562,792,731,746,995,1079,1010,979,1795,1964|717,833,840,970,1035,1248,1295,1511,1606,1714,1648&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,3612&chxr=1,0,3612&chxt=y,x&chxl=0:|kryo-serializer|fst|msgpack-databind|msgpack-manual|fst-flat|kryo-flat|kryo-flat-pre|protostuff-runtime|fst-flat-pre|protostuff|kryo-manual'/>
 <b>Size, Compressed [light] in bytes</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x234&chd=t:131,132,146,146,150,151,165,177,188,204,203|80,80,87,87,89,90,86,91,98,110,113&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,316&chxr=1,0,316&chxt=y,x&chxl=0:|fst|fst-flat|kryo-serializer|kryo-flat|fst-flat-pre|protostuff-runtime|protostuff|msgpack-databind|msgpack-manual|kryo-flat-pre|kryo-manual'/>
 
 pre.                                    create     ser   deser   total   size  +dfl
 kryo-manual                            75     628     717    1345    211   131
 protostuff                             97     562     833    1395    239   150
-fst-flat-pre                           74     763     847    1610    251   165
+fst-flat-pre                           73     792     840    1632    251   165
 protostuff-runtime                     74     731     971    1701    241   151
 kryo-flat-pre                          75     746    1036    1781    212   132
 kryo-flat                              75     995    1249    2243    268   177
-fst-flat                               74    1073    1295    2368    314   204
+fst-flat                               73    1079    1295    2374    314   204
 msgpack-manual                         75    1010    1512    2521    233   146
 msgpack-databind                       75     979    1606    2585    233   146
-fst                                    74    1789    1742    3530    316   203
-kryo-serializer                        74    1867    1705    3571    286   188
+fst                                    74    1795    1714    3509    316   203
+kryo-serializer                        74    1964    1648    3612    286   188
 
 
 <h3>Full data</h3>
@@ -198,7 +198,7 @@ protostuff-manual                      74     509     815    1324    239   150
 kryo-manual                            75     628     717    1345    211   131
 protostuff                             97     562     833    1395    239   150
 protobuf/protostuff                    97     601     838    1439    239   149
-fst-flat-pre                           74     763     847    1610    251   165
+fst-flat-pre                           73     792     840    1632    251   165
 wobly                                  54    1028     613    1641    251   151
 java-manual                            73     966     729    1695    255   147
 protostuff-runtime                     74     731     971    1701    241   151
@@ -209,7 +209,7 @@ protobuf/protostuff-runtime            74     888     996    1884    241   150
 kryo-flat                              75     995    1249    2243    268   177
 protobuf                              150    1418     833    2251    239   149
 smile/jackson/manual                   74    1022    1262    2284    341   244
-fst-flat                               74    1073    1295    2368    314   204
+fst-flat                               73    1079    1295    2374    314   204
 msgpack-manual                         75    1010    1512    2521    233   146
 msgpack-databind                       75     979    1606    2585    233   146
 json/fastjson/databind                 75    1443    1341    2784    486   262
@@ -221,8 +221,8 @@ jboss-marshalling-river-ct-manual      74    1884    1379    3263    289   167
 smile/jackson/db-afterburner           74    1619    1655    3274    352   252
 avro-generic                          443    2075    1336    3410    221   133
 avro-specific                         105    1809    1635    3444    221   133
-fst                                    74    1789    1742    3530    316   203
-kryo-serializer                        74    1867    1705    3571    286   188
+fst                                    74    1795    1714    3509    316   203
+kryo-serializer                        74    1964    1648    3612    286   188
 json/protostuff-manual                 74    1464    2295    3759    449   233
 smile/jackson/databind                 74    1798    2086    3884    338   241
 json/jackson/db-afterburner            74    1726    2462    4187    485   261
