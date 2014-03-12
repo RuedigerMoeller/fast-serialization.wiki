@@ -61,12 +61,12 @@ Contains serializer(-configurations)
 * nothing is known in advance, no class generation, no preregistering of classes. Everything is captured at runtime using e.g. reflection.
 * note this usually cannot be used cross language, however JSON/XML formats may enable cross language deserialization.
 
-<b>Ser Time+Deser Time (ns)</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x214&chd=t:1882,1771,3666,4144,7276,5283,6443,13334,21633,22793|1612,1743,2586,7204,7276,29500,34648,37781,30977,34857&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,57650&chxr=1,0,57650&chxt=y,x&chxl=0:|yaml%2Fjackson|json%2Fflexjson%2Fdatabind|jboss-marshalling-serial|java-built-in-serializer|jboss-marshalling-river|jboss-serialization|hessian|jboss-marshalling-river-ct|fst|kryo-serializer'/>
+<b>Ser Time+Deser Time (ns)</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x214&chd=t:1857,1973,3666,4144,7276,5283,6443,13334,21633,22793|1744,1656,2586,7204,7276,29500,34648,37781,30977,34857&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,57650&chxr=1,0,57650&chxt=y,x&chxl=0:|yaml%2Fjackson|json%2Fflexjson%2Fdatabind|jboss-marshalling-serial|java-built-in-serializer|jboss-marshalling-river|jboss-serialization|hessian|jboss-marshalling-river-ct|kryo-serializer|fst'/>
 <b>Size, Compressed [light] in bytes</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x214&chd=t:188,199,203,313,273,260,400,498,514,582|98,99,113,188,230,245,294,358,375,350&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,932&chxr=1,0,932&chxt=y,x&chxl=0:|jboss-serialization|java-built-in-serializer|jboss-marshalling-serial|jboss-marshalling-river|yaml%2Fjackson|json%2Fflexjson%2Fdatabind|hessian|fst|jboss-marshalling-river-ct|kryo-serializer'/>
 
 pre.                                    create     ser   deser   total   size  +dfl
-kryo-serializer                        75    1882    1612    3494    286   188
-fst                                    74    1771    1743    3514    316   203
+fst                                    74    1857    1744    3601    316   203
+kryo-serializer                        74    1973    1656    3629    286   188
 jboss-marshalling-river-ct             77    3666    2586    6252    298   199
 hessian                                75    4144    7204   11348    501   313
 jboss-serialization                    75    7276    7276   14552    932   582
@@ -174,7 +174,7 @@ shows performance vs convenience of manually-selected libs.
 * cycle free, schema UNKNOWN at compile time: fst-flat, kryo-flat, protostuff-runtime, msgpack-databind 
 * full object graph awareness, schema UNKNOWN at compile time: fst, kryo.
 
-<b>Ser Time+Deser Time (ns)</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x234&chd=t:628,562,777,731,746,995,1082,1010,979,1882,1771|717,833,844,970,1035,1248,1310,1511,1606,1612,1743&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,3514&chxr=1,0,3514&chxt=y,x&chxl=0:|fst|kryo-serializer|msgpack-databind|msgpack-manual|fst-flat|kryo-flat|kryo-flat-pre|protostuff-runtime|fst-flat-pre|protostuff|kryo-manual'/>
+<b>Ser Time+Deser Time (ns)</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x234&chd=t:628,562,777,731,746,995,1082,1010,979,1857,1973|717,833,844,970,1035,1248,1310,1511,1606,1744,1656&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,3629&chxr=1,0,3629&chxt=y,x&chxl=0:|kryo-serializer|fst|msgpack-databind|msgpack-manual|fst-flat|kryo-flat|kryo-flat-pre|protostuff-runtime|fst-flat-pre|protostuff|kryo-manual'/>
 <b>Size, Compressed [light] in bytes</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x234&chd=t:131,132,146,146,150,151,165,177,188,204,203|80,80,87,87,89,90,86,91,98,110,113&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,316&chxr=1,0,316&chxt=y,x&chxl=0:|fst|fst-flat|kryo-serializer|kryo-flat|fst-flat-pre|protostuff-runtime|protostuff|msgpack-databind|msgpack-manual|kryo-flat-pre|kryo-manual'/>
 
 pre.                                    create     ser   deser   total   size  +dfl
@@ -187,8 +187,8 @@ kryo-flat                              75     995    1249    2243    268   177
 fst-flat                               74    1082    1310    2392    314   204
 msgpack-manual                         75    1010    1512    2521    233   146
 msgpack-databind                       75     979    1606    2585    233   146
-kryo-serializer                        75    1882    1612    3494    286   188
-fst                                    74    1771    1743    3514    316   203
+fst                                    74    1857    1744    3601    316   203
+kryo-serializer                        74    1973    1656    3629    286   188
 
 
 <h3>Full data</h3>
@@ -221,8 +221,8 @@ jboss-marshalling-river-ct-manual      74    1884    1379    3263    289   167
 smile/jackson/db-afterburner           74    1619    1655    3274    352   252
 avro-generic                          443    2075    1336    3410    221   133
 avro-specific                         105    1809    1635    3444    221   133
-kryo-serializer                        75    1882    1612    3494    286   188
-fst                                    74    1771    1743    3514    316   203
+fst                                    74    1857    1744    3601    316   203
+kryo-serializer                        74    1973    1656    3629    286   188
 json/protostuff-manual                 74    1464    2295    3759    449   233
 smile/jackson/databind                 74    1798    2086    3884    338   241
 json/jackson/db-afterburner            74    1726    2462    4187    485   261
@@ -295,8 +295,8 @@ jboss-marshalling-river-ct-manual  MANUAL_OPT      BINARY         FULL_GRAPH [] 
 smile/jackson/db-afterburner       ZERO_KNOWLEDGE  JSON           FLAT_TREE  []                                                          
 avro-generic                       MANUAL_OPT      BIN_CROSSLANG  FLAT_TREE  []                                                          
 avro-specific                      MANUAL_OPT      BIN_CROSSLANG  UNKNOWN    []                                                          
-kryo-serializer                    ZERO_KNOWLEDGE  BINARY         FULL_GRAPH [] default                                                  
 fst                                ZERO_KNOWLEDGE  BINARY         FULL_GRAPH [] default: JDK serialization drop-in-replacement mode      
+kryo-serializer                    ZERO_KNOWLEDGE  BINARY         FULL_GRAPH [] default                                                  
 json/protostuff-manual             MANUAL_OPT      JSON           FLAT_TREE  []                                                          
 smile/jackson/databind             ZERO_KNOWLEDGE  BINARY         FLAT_TREE  []                                                          
 json/jackson/db-afterburner        ZERO_KNOWLEDGE  JSON           FLAT_TREE  [] uses bytecode generation to reduce overhead              
