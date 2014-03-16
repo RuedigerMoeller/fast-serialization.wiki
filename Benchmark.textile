@@ -16,7 +16,7 @@ Kryo 2.23 UnsafeIn/Output                    3740           2955           6695 
 JBoss-River                                  8236           7729          15965           1017
 Java built in                               17696           6558          24254           1143
 JBoss-Serializer                            11306          10030          21336           1143
-</pre><br><br>
+</pre><br>
 <br><h4>Test Class: FrequentPrimitivesExternalizable[]</h4>
 A class with a typical distribution of primitve fields: 2 short Strings, 3 boolean, 6 ints, 2 long, one double. But implementing Externalizable<br>
 <br>
