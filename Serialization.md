@@ -228,6 +228,9 @@ The reason having 3 methods (read, write, instantiate) allows to read from the s
 
 ### Unsafe / Byte Order Issues
 
+> ** Note **
+**Unsafe mode has been removed in 1.5, but might come back in a later, refactored 2.x version of FST. Reason is it paid off for native arrays only, so for the rare cases you encode huge primitive arrays, just use externalize on the specific class for now if you really want to use Unsafe**
+
 > **Note**  
 Enabling unsafe is not worth the risk in most scenarios. However it can be useful in certain high performance communication heavy data processing. Especially primitive arrays and String encoding improves by an order of magnitude. Usual object graphs and structures do not profit from enabling of unsafe a lot.  
 
