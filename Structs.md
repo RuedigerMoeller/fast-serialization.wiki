@@ -1,6 +1,6 @@
 **Disclaimer**  
 _This library uses unsafe and direct memory access. There are some sanity checks, however you can construct (wrong) code which will let your VM coredump._
-_I would be possible to create a ByteBuffer backed version later on (by implementing a "Bytez" wrapper for ByteBuffer)._
+_It would be possible to create a ByteBuffer backed version later on (by implementing a "Bytez" wrapper for ByteBuffer)._
   
 **You are encouraged to at least read every heading of this document, trial-and-error will not work that good for this library**
 
