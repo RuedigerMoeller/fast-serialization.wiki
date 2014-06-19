@@ -1,18 +1,10 @@
-  
-  
-
 **Disclaimer**  
-This library uses unsafe and direct memory access. There are some sanity checks, however you can easily construct (wrong) code which will let your VM coredump.
-I migtht provide a ByteBuffer backed version later on, but currently the difference in performance inbetween a "safe" and an "unsafe" implementation is too big.  
-This is not for beginners and some C background might help. Ensure you understand the basic concepts before throwing this at your code.  
-Pls don't hesitate to file an Issue in case you detect problems, errors or missing sanity checks. This will help me improving this.  
+_This library uses unsafe and direct memory access. There are some sanity checks, however you can construct (wrong) code which will let your VM coredump._
+_I would be possible to create a ByteBuffer backed version later on (by implementing a "Bytez" wrapper for ByteBuffer)._
   
-Doing low-level, unsafe Java coding is less errorprone and more portable than mixing in C/C++ via JNI. Additionally; JITs have become very sophisticated, so low-level Java performs better than a C/JNI mix in frequently.  
-  
-
 **You are encouraged to at least read every heading of this document, trial-and-error will not work that good for this library**
 
-> with **version 1.34** structs can optionally be backed **by native allocated memory**. Since this document was written earlier, it still uses the term "backing byte[]" in some places.
+> since **version 1.34** structs can optionally be backed **by native allocated memory**. Since this document was written earlier, it still uses the term "backing byte[]" in some places.
 
 ### What are FST Structs ?
 
@@ -22,8 +14,8 @@ FST Structs enable storage of structured data in a continuous block of memory. T
 
  * Memory has become cheap, but we cannot make use of large heaps (>32GB) in java, because GC pauses increase with Java-Heap Size. (see also [this](http://java-is-the-new-c.blogspot.de/2013/07/what-drives-full-gc-duration-its.html) blogpost and related).
  * Structured Data in Java has high overhead because embedded Datatypes (e.g. String) are full blown objects. A String member of a class with value "A" requires 60 to 80 bytes on the heap (depends on VM version and 32/64 bit), which means >90% memory overhead. Frequently your 60 GB on-heap data structures boil down to some 5GB stored in packed structs.
- * Using FST Structs as a message encoding (e.g. direct inter process messaging in a cluster) one can skip en/decoding completely as it is possible to directly access message data using a wrapper class.  
- * When doing high performance mass processing, structs provide better cache locality which can result in significant better throughput.
+ * Using FST Structs as a message encoding (e.g. direct inter process messaging in a cluster) one can skip en/decoding completely as it is possible to directly access message data without en-/decoding.  
+ * When doing high performance mass data processing, structs provide better cache locality which can result in significant better throughput.
  
 ### Use cases
 
@@ -37,7 +29,7 @@ FST Structs enable storage of structured data in a continuous block of memory. T
 FSTStructs provide a way to store and access data in a deterministic structured layout in a continuous chunk of memory.
 I therefore use runtime byte code generation and (may change in future) the Unsafe class in order to redirect member access inside methods to an underlying byte[] array or offheap memory (see `Bytez` class).
 
-While there are a lot compromises to be made (a clean, orthogonal implementation would require VM extensions) when defining FSTStructs, there are a lot of benefits when "flattening" data structures in a still accessible way:
+While there are compromises to be made regarding convenience, there benefits of "flattening" data structures in a still accessible way:
 
   * low GC cost (store GB of structured data with <1s Full GC duration)    
   * (un-)marshalling is equal to a memory copy. This speeds up inter process communication using shared memory or network messages.
@@ -52,11 +44,14 @@ Memory layout:
 
 ### How does this work ?
 
-Structs are stored in byte arrays or native allocated offheap memory, additionally FST generates "pointer"-alike Wrapper Classes at runtime providing access to the flattened objects inside the byte array. One could put an arbitrary number of struct instances into a single byte array.
+Structs are stored in byte arrays or native allocated offheap memory. FST generates "pointer"-alike Wrapper Classes at runtime enabling access to the flat objects structures.
 
-To define the actual layout of a struct, a program provides an OnHeap template instance. This template instance then can be used to create new struct instances with help of an Allocator instance. The values of the template instance also determine initial values of a struct instance. Constructors of a struct class are not executed (except one creates the struct class on-heap using regular "new").
+To define the actual layout of a struct, a application needs to provide an OnHeap template instance. The template instance defines length of arrays and strings by containing placeholder instances. This is required as like in regular C structs, everything is of fixed length.
+ A template instance can be used to create new struct instances with help of an Allocator instance. The values of the template instance also determine initial values of a newly allocated struct instance. 
+Constructors of a struct class are not executed (except one creates the struct class on-heap using regular "new").
 
-Technically, FST separates object header and instance fields. So the data of an object is stored inside a flat `Bytez` implementation. In order to access the data, an accessor instance pointing to the embedded data has to be created. By moving the address-pointer of such an accessor class (generated at runtime) one can use a single instance to read different datasets stored in the flat byte source. FST has a per-thread cache of those wrappers (i call them pointer) in order to enable transparent access to structures and embedded substructures.
+Technically, FST internally separates object header and instance fields by patching bytecode accessing member fields. To transform arrays and substructures, special getters/setters need to be defined in order to make things work.
+In order to access struct data, a wrapper instance pointing to the byte data is created. By moving the base-address-pointer of such an accessor class one can use a single instance to access many instances of byte-stored structs. FST has a per-thread cache of those wrappers (i call them pointer) in order to enable convenient access to structures and embedded substructures.
 
 Code Examples:
 ```java
@@ -96,20 +91,20 @@ Embedded Objects can be rewritten, however one gets an exception if the new obje
 ### Rules for structable classes
 
   * a structable class has to inherit FSTStruct
-  * a struct class can only contain fields that reference subclasses of FSTStruct or primitive types. It is not possible to have references from within a struct to a heap object.
+  * a struct class must only contain fields that reference subclasses of FSTStruct or primitive types. It is not possible to have references from within a struct to a heap object.
   * no direct public field access possible. You need to use getter/setter methods. This does not apply for member methods.
-  * all fields and methods must be non-final public or protected. (required to enable instrumentation)
+  * all fields and methods must be non-final, public or protected. (required to enable instrumentation)
   * Valid structs cannot be inner classes of other FSTStruct classes.
   * no direct references to embedded arrays are allowed. You have to create array accessor methods following a defined naming pattern.
   * no support for arrays of arrays (multidimensional) within structs 
-  * all sizings are determined at instantiation time, this also applies to strings. {{{StructStrings}}} are fixed size.
+  * all sizings are determined at instantiation time (by using a template), this also applies to strings. {{{StructStrings}}} are fixed size.
   * there are several method naming schemes which are recognized by FST byte code instrumentation. This way it is possible to e.g. get the base index of an embedded int array in case.
   * if you want to 'keep' a reference to an embedded object (store tmp variable in a loop or field) you need to call detach() on that reference
-  * you cannot synchronize on embedded objects
+  * you cannot synchronize on struct objects
   * the template object defining the layout and initial values of struct(s) must not contain cyclic references 
   * System.identityHashcode delivers the identity of the access wrapper, not the embedded object.
 
->Although the list above seems pretty long, if you keep things simple and avoid methods besides getters/setters its not that hard to create valid struct classes. Use structs as pure data record storage rather than full fledged objects to keep things simple.
+>Although the list above seems pretty long, if you keep things simple and avoid methods besides getters/setters its not that hard to create valid struct classes. Use structs as pure data record storage rather than full fledged objects to avoid trouble.
 
 
 ### Simple fields 
