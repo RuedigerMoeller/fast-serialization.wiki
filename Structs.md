@@ -29,7 +29,7 @@ FST Structs enable storage of structured data in a continuous block of memory. T
 FSTStructs provide a way to store and access data in a deterministic structured layout in a continuous chunk of memory.
 I therefore use runtime byte code generation and (may change in future) the Unsafe class in order to redirect member access inside methods to an underlying byte[] array or offheap memory (see `Bytez` class).
 
-While there are compromises to be made regarding convenience, there benefits of "flattening" data structures in a still accessible way:
+While there are compromises to be made regarding convenience, there are benefits when "flattening" data structures in a still accessible way:
 
   * low GC cost (store GB of structured data with <1s Full GC duration)    
   * (un-)marshalling is equal to a memory copy. This speeds up inter process communication using shared memory or network messages.
