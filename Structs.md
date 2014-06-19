@@ -50,12 +50,12 @@ To define the actual layout of a struct, a application needs to provide an OnHea
  A template instance can be used to create new struct instances with help of an Allocator instance. The values of the template instance also determine initial values of a newly allocated struct instance. 
 Constructors of a struct class are not executed (except one creates the struct class on-heap using regular "new").
 
-Technically, FST internally separates object header and instance fields by patching bytecode accessing member fields. To transform arrays and substructures, special getters/setters need to be defined in order to make things work.
+Technically, FST internally separates object header and instance fields by patching bytecode accessing member fields. To transform arrays and substructures, special getters/setters need to be defined to make things work.
+
 In order to access struct data, a wrapper instance pointing to the byte data is created. By moving the base-address-pointer of such an accessor class one can use a single instance to access many instances of byte-stored structs. FST has a per-thread cache of those wrappers (i call them pointer) in order to enable convenient access to structures and embedded substructures.
 
 Code Examples:
 ```java
-        
         // build template
         TestInstrument template = new TestInstrument();
         template.legs = new TestInstrumentLeg[] { new TestInstrumentLeg(), null, null, null };
@@ -76,7 +76,7 @@ results in a flat array of in-place copies of the given "template" instance. One
         }
 ```
 
-In order to pass a structure embedded object to outer code, a 'pointer' (accessor class instance) must be created. FST Byte code instrumentation automatically creates and caches those 'accessor classes'. However if you want to 'keep' (assign) such a struct object, a call to 'detach()' is required. Else subsequent calls will point your accessor to another instance (accessors are reused).
+In order to pass a structure embedded object to outer code, a 'pointer' (accessor class instance) must be created. FST Byte code instrumentation automatically creates and caches those 'accessor classes'. However if you want to 'keep' (assign) such a struct object, a call to 'detach()' is required. Else subsequent calls will point your accessor to another instance (accessors wrappers are reused).
 
 
 ```java
