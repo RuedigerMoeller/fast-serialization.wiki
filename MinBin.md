@@ -80,7 +80,6 @@ public static class MinBinDemo implements Serializable {
     int i[] = {1,2,3};
     public MinBinDemo() {
         aMap = new HashMap();
-        aMap.put("x", new ARecord("Heinz","butcher",56555));
         aMap.put("x", new ARecord("Daphne","unknwon",43355));
         aList = new ArrayList<>();
         aList.add(aMap);
