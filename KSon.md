@@ -8,6 +8,7 @@ Kson is an extension of JSon and enables transformation of "pretty formatted tex
 * no colons required in lists (optional)
 * no ':' required in maps (optional)
 * '{}' can replace '[]'. However there are last resort situations where type inference uses '[' to detect a collection or array.
+* Maps are not limited to "String" as key type
 
 example:
 ```
