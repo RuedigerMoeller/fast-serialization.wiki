@@ -100,28 +100,28 @@ can be found in the test section of fst.
 
 e.g.
 ```java
-    public static class SomePojoConfig {
-        String aString;
-        HashMap<String,PojoConfigItem> aMap;
-        Map<PojoConfigItem,String> objectMap;
-        List<OtherPojoConfigItem> aList;
-        List untypedList;
-    }
+public static class SomePojoConfig {
+    String aString;
+    HashMap<String,PojoConfigItem> aMap;
+    Map<PojoConfigItem,String> objectMap;
+    List<OtherPojoConfigItem> aList;
+    List untypedList;
+}
 
-    public static class OtherPojoConfigItem {
-        String nameList[];
-        int someValues[];
-    }
+public static class OtherPojoConfigItem {
+    String nameList[];
+    int someValues[];
+}
 
-    public static class PojoConfigItem {
-        String str;
-        int someValue;
-    }
+public static class PojoConfigItem {
+    String str;
+    int someValue;
+}
 [...]
 Kson kk = new Kson()
-            .map("test", SomePojoConfig.class)
-            .map("pojo", PojoConfigItem.class)
-            .map("other", OtherPojoConfigItem.class);
-        SomePojoConfig result = (SomePojoConfig) kk.readObject( new File("./src/test/kson/test.kson"));
+          .map("test", SomePojoConfig.class)
+          .map("pojo", PojoConfigItem.class)
+          .map("other", OtherPojoConfigItem.class);
+SomePojoConfig result = (SomePojoConfig) kk.readObject( new File("./src/test/kson/test.kson"));
 ```
 can read the example at the top of this page.
