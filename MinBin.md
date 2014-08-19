@@ -8,11 +8,12 @@ Serialization Implementation
 =============================
 ```
 
-One of the drawbacks of serialization is interoperability. However I'd like to be able to serialize complex object graphs into e.g. a javascript client. Ofc there is stuff like JSon/XML however IMO its kind of a hassle as even with advanced JSon binding libraries, a lot of manual work is required. With inter-language serialization, a client could directly take an object graph from the server and use it without any parsing or translation stuff.
-As alternatives like msgpack/bson/google protocol buffers are inconvenient in use (at least from a java perspective) and/or lack features like cycle detection and reference ressolvement, I defined MinBin, a kind of binary JSon (contains metainformation such as field names), which also supports and resolves references inside the serialized object graph. Since it has to accessible from javascript, float/double is represented as string, so floating point numbers are pretty slow compared to "native" serialization. 
+One of the drawbacks of serialization is interoperability. However I'd like to be able to serialize complex object graphs into e.g. a javascript client. With inter-language serialization, a client could directly take an object graph from the server and use it without any parsing or manual translation `(data.set(message.get()) )` code.
+
+As alternatives like msgpack/bson/google protocol buffers are inconvenient in use (at least from a java perspective) and/or lack features like cycle detection and reference resolvement, I defined MinBin, a kind of binary JSon (contains metainformation such as field names), which also supports and resolves references inside the serialized object graph. Since it has to accessible from javascript, float/double is represented as string, so floating point numbers are pretty slow compared to "native" serialization. 
 The only source of information should be class definitions to avoid the necessity to explicitely define .iml or similar message description files.
 
-This also opens up the possibility to create distributed actor networks with actors written in different languages. 
+This also opens up the possibility to create distributed actor networks where actors are written in different languages. 
 
 ### MinBin
 
@@ -24,9 +25,8 @@ Primitives are:
 * arrays of the types above (so sequences of int's can be transmitted with low overhead)
 * tags
 
-a minbin stream consists of primitives and tags.
 
-the following markers signal the type of the following data in a stream:
+the following markers signal the (primitive) type of the following byte(s) in a stream:
 ```
     public final static byte INT_8  = 0b0001; // 1 (17 = array)
     public final static byte INT_16 = 0b0010; // 2 (18 ..)
@@ -41,9 +41,9 @@ the following markers signal the type of the following data in a stream:
     public final static byte CHAR   = UNSIGN_MASK|INT_16;
 ```
 
+so "0b0011,0b0,0b0,0b0,0b1" is the integer value "1".
 
-
-the following tags are built in:
+the following tags define built in "complex" object types:
 ```
     public static final byte NULL = 7;
     public static final byte STRING = 0;
@@ -56,6 +56,9 @@ the following tags are built in:
     public static final byte BOOL = 8;
     public static final byte HANDLE = 9;
 ```
+
+fst provides a serialization codec which reads and writes arbitrary object graphs from/to the MinBin format.
+The advantage of adding meta information to the data stream is, that one can decode such a stream without having access to the originating classes, which is important feature when archiving data long term or for interoperabilty with other languages. Note that MinBin is "java-first", so its convenient to create MinBin from within java, it might be somewhat inconvenient to access the data from other languages.
 
 
 
