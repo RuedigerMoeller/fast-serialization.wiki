@@ -64,42 +64,38 @@ The advantage of adding meta information to the data stream is, that one can dec
 
 ```java
 public static class ARecord implements Serializable {
-        String name;
-        String profession;
-        int postalCode;
-
-        public ARecord(String name, String profession, int postalCode) {
-            this.name = name;
-            this.profession = profession;
-            this.postalCode = postalCode;
-        }
-
+    String name;
+    String profession;
+    int postalCode;
+    public ARecord(String name, String profession, int postalCode) {
+       this.name = name;
+       this.profession = profession;
+       this.postalCode = postalCode;
     }
-
-    public static class MinBinDemo implements Serializable {
-        HashMap aMap;
-        List aList;
-        int i[] = {1,2,3};
-
-        public MinBinDemo() {
-            aMap = new HashMap();
-            aMap.put("x", new ARecord("Heinz","butcher",56555));
-            aMap.put("x", new ARecord("Daphne","unknwon",43355));
-            aList = new ArrayList<>();
-            aList.add(aMap);
-            aList.add("Second Item");
-        }
+}
+public static class MinBinDemo implements Serializable {
+    HashMap aMap;
+    List aList;
+    int i[] = {1,2,3};
+    public MinBinDemo() {
+        aMap = new HashMap();
+        aMap.put("x", new ARecord("Heinz","butcher",56555));
+        aMap.put("x", new ARecord("Daphne","unknwon",43355));
+        aList = new ArrayList<>();
+        aList.add(aMap);
+        aList.add("Second Item");
     }
+}
 
-    @Test
-    public void demo() {
-        FSTConfiguration conf = FSTConfiguration.createCrossPlatformConfiguration();
-        conf.registerCrossPlatformClassMappingUseSimpleName( Arrays.asList(
-                MinBinDemo.class,
-                ARecord.class
-        ));
-        new MBPrinter().printMessage(conf.asByteArray(new MinBinDemo()));
-    }
+@Test
+public void demo() {
+    FSTConfiguration conf = FSTConfiguration.createCrossPlatformConfiguration();
+    conf.registerCrossPlatformClassMappingUseSimpleName( Arrays.asList(
+        MinBinDemo.class,
+        ARecord.class
+    ));
+    new MBPrinter().printMessage(conf.asByteArray(new MinBinDemo()));
+}
 ```
 
 results in (**pretty printed**, the real representation is still binary):
@@ -125,8 +121,7 @@ results in (**pretty printed**, the real representation is still binary):
 
 Note that List and HashMap are represented by sequences number of elements as first entry. This is caused by their respective serializers e.g. FSTArrayListSerializer (see '*'):
 
-```
-
+```java
 public void writeObject(FSTObjectOutput out, Object toWrite, FSTClazzInfo clzInfo,    FSTClazzInfo.FSTFieldInfo referencedBy, int streamPosition) throws IOException {
     ArrayList col = (ArrayList)toWrite;
     int size = col.size();
