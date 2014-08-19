@@ -7,6 +7,7 @@ Kson is an extension of JSon and enables transformation of "pretty formatted tex
 * comments
 * no colons required in lists (optional)
 * no ':' required in maps (optional)
+* '{}' can replace '[]'. However there are last resort situations where type inference uses '[' to detect a collection or array.
 
 example:
 ```
@@ -41,7 +42,7 @@ test {
     }
 
     # if collections/arrays are untyped (only object supported),  objects need a type '<classname> { .. }'.
-    # to avoid ugly full qualified type names, use 'map' on the Kson class
+    # to avoid ugly full qualified type names, use 'map' on the KKonfig class
     untypedList: {
         pojo { str: Hello13 someValue: 15 }
         other {
