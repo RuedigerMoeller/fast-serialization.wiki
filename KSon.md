@@ -1,4 +1,4 @@
-Kson is an extension of JSon and enables transformation of "pretty formatted text" to Object structures. Its not directly related to fst, however makes use of the rich reflection information of fst, so I put it in.
+Kson is an extension of JSon and enables transformation of "pretty formatted text" to Object structures. Its not directly related to fst, however makes use of the rich reflection infrastructure of fst, so I put it in.
 
 ### Extension to JSon:
 
