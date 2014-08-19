@@ -18,5 +18,8 @@ Documentation:
 
 [OffHeap + Persistent Maps](https://github.com/RuedigerMoeller/fast-serialization/wiki/Off-Heap-Maps,-Persistent-Maps)
 
+[MinBin cross platform binary format](https://github.com/RuedigerMoeller/fast-serialization/wiki/MinBin)
+
 currently not covered by tests:
+
 [Struct Emulation](https://github.com/RuedigerMoeller/fast-serialization/wiki/Structs)
