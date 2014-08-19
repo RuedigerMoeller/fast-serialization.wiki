@@ -1,4 +1,4 @@
-##How to use Serialization (fst version 2.x)
+##How to use Serialization (2.x)
 
 ### Plain ObjectOutputStream Replacement
 
