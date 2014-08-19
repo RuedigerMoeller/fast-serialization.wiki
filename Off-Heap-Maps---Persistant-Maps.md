@@ -5,7 +5,7 @@ Motivation/Target: FST's OffHeap Maps excel in:
 * fast iteration of values 
 * simple persistance using memory mapped files
 
-they are not meant as an IPC mechanism and do not support concurrent access from several processes. You might want to check out [HUgeCollections](https://github.com/OpenHFT/HugeCollections) for an offheap map implementations focussing on IPC.
+they are not meant as an IPC mechanism and do not support concurrent access from several processes. You might want to check out [HugeCollections](https://github.com/OpenHFT/HugeCollections) for an offheap map implementations focussing on IPC.
 
 ## Overview
 
