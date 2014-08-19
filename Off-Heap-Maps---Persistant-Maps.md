@@ -9,7 +9,7 @@ they are not meant as an IPC mechanism and do not support concurrent access from
 
 ## Overview
 
-the base implementation is a map of <ByteSource,Bytes>. This means the key Object must be convertible to a byte sequence and you have to provide a max size for the key (required for internal hashtree implementation and to ease memory managements (freelists etc.).
+the base implementation is a map of ```<Bytes,Bytes>```. This means the key Object must be convertible to a byte sequence and you have to provide a max length for the key (required for internal hashtree implementation and to ease memory management (freelists etc.).
 
 Currently there is only one ready-to-go implementation derived from the binary <byte,byte> map: ```FSTAsciiStringOffheapMap```
 
