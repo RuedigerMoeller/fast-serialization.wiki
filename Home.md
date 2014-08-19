@@ -20,6 +20,5 @@ Documentation:
 
 [MinBin cross platform binary format](https://github.com/RuedigerMoeller/fast-serialization/wiki/MinBin)
 
-currently not covered by tests:
+[Struct Emulation](https://github.com/RuedigerMoeller/fast-serialization/wiki/Structs) (currently not covered by tests)
 
-[Struct Emulation](https://github.com/RuedigerMoeller/fast-serialization/wiki/Structs)
