@@ -14,4 +14,4 @@ changes from 1.x to 2.x:
 
 Documentation:
 
-[How to use FST-Serialization](https://github.com/RuedigerMoeller/fast-serialization/wiki/Serialization)
+[How to use fast-Serialization](https://github.com/RuedigerMoeller/fast-serialization/wiki/Serialization)
