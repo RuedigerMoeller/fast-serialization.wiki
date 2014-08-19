@@ -89,6 +89,7 @@ So
 * supported collections: Map's, List's
 * Use strong typing in class definition (also for collections aka ArrayList<MyClass>)
 * Error messages in case of parse failure/syntax errors are pretty bad :-)
+* its pretty slow, don't use it for messaging (except you replace XML or YAML). Its faster than XML, its faster than SnakeYAML, its slower than performance optimized JSon implementations like Jackson. Its usually even with other non-optimized JSon serialization schemes. Coding style is "add 'if' until it works" :-)
 
 **Note 1**: Kson can also read JSon, however the type tags have to be replaced by adding a "_type: mytype" attribute as a **first** attribute of an object.
 
