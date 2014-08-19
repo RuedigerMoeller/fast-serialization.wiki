@@ -66,7 +66,7 @@ myarray: { { x: 13 y: 15 } { x: 17 y: 99 } }
 ```
 Same would work for List<Point> or Map<String,Point>.
 
-If you omit types, kson expects type tags like:
+If you omit types (e.g. `Object myArray[]` or List `myArray`), kson expects type tags like:
 ```
 myarray: { java.awt.Point { x: 13 y: 15 }  java.awt.Point { x: 17 y: 99 } }
 ```
@@ -77,7 +77,7 @@ as classnames are ugly you can do something like:
         .map("point", Point.class);
 ```
 so the example above would look like
-```json
+```
 myarray: { point { x: 13 y: 15 }  point { x: 17 y: 99 } }
 ```
 
