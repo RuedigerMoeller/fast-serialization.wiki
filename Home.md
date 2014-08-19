@@ -4,6 +4,7 @@ FST 1.x is somewhat faster, 2.x pays a small price for an overall better abstrac
 
 changes from 1.x to 2.x:
 
+* renamed package :-)
 * Removed some old classes (rarely used stuff like OffHeap/Compressed Objects classes) + some annotations & flags in order to get fst easier to maintain.
 * Added limited versioning support
 * KSon: easy text => object mapping with an extension of JSon. [config files, testdata]
