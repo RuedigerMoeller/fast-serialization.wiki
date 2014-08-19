@@ -16,7 +16,7 @@ Documentation:
 
 [How to use Fast-Serialization](https://github.com/RuedigerMoeller/fast-serialization/wiki/Serialization)
 
-[OffHeap + Persistant Maps](https://github.com/RuedigerMoeller/fast-serialization/wiki/Off-Heap-Maps---Persistant-Maps)
+[OffHeap + Persistent Maps](https://github.com/RuedigerMoeller/fast-serialization/wiki/Off-Heap-Maps---Persistant-Maps)
 
 currently not covered by tests:
 [Struct Emulation](https://github.com/RuedigerMoeller/fast-serialization/wiki/Structs)
