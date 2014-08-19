@@ -134,3 +134,4 @@ public void writeObject(FSTObjectOutput out, Object toWrite, FSTClazzInfo clzInf
 }
 ```
 
+**Conclusion**: by changing the underlying codec, binary serialization gets accessible/structured. Note that this way even 'externalizable' output gets visible (however probably some guessing will be required to actually decode such an output).
