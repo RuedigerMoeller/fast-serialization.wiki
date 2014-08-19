@@ -28,7 +28,7 @@ store.put("test", new TestRec("test") );
 store.free(); // release memory
 ```
 
-Notes:
+Note:
 * keep keys as short as possible, as lookup performance degrades with max key length.
 * the standard JDK Map interface is not implemented (and never will).
 * values have to be ```Serializable```
