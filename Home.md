@@ -10,5 +10,8 @@ changes from 1.x to 2.x:
 * KSon: easy text => object mapping with an extension of JSon. [config files, testdata]
 * New implementation of OffHeap support: Easy to use OffHeap Map, persistant Map's (based on memory mapped files). Focus is on convenience, ease of use + fast iteration (leverages fast-serialization for that).
 * MinBin binary codec to enable cross-platform serialization (currently only javascript reader implemented). Also enables reading serialized streams without the need to have the original classes.
+* cleaned up test mess.
+
+== How to use Serialization
 
 
