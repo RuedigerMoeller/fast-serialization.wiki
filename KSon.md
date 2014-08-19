@@ -83,7 +83,7 @@ myarray: { point { x: 13 y: 15 }  point { x: 17 y: 99 } }
 
 ###Limits
 
-Kson does some fuzzy type infoerence. Its not a general purpose serialization implementation. 
+Kson does some fuzzy type inference. Its not a general purpose serialization implementation. 
 So
 * stick with pojos
 * supported collections: Map's, List's
