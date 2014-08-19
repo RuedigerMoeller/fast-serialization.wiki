@@ -4,7 +4,7 @@ Note: some annotations have been removed in 2.x for the sake of maintainability.
 
 FST defines a set of annotations influencing en/decoding of objects at runtime. 
 
-####FSTConfiguration.setShareReferences
+####FSTObjectOutputUnshared
 
 for tiny object graphs a performance gain can be achieved by turning off tracking of identical objects inside the object graph. However this requires all serialized objects to be cycle free (most useful when serializing arguments e.g. marhalling RPC's). Also stock JDK serialization mechanisms (e.g. readObject/writeObject) are not supported when using the Unshared stream variants (```FSTObjectOutputUnshared```).
 
