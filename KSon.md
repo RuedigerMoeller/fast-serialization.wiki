@@ -1,0 +1,93 @@
+Kson is an extension of JSon and enables transformation of "pretty formatted text" to Object structures. Its not directly related to fst, however makes use of the rich reflection information of fst, so I put it in.
+
+### Extension to JSon:
+
+* before '{ }' optionally a type information tag can be placed (classname or a string which is internally mapped to a classname).
+* no quotes required except for strings containing whitespace or quotes themselfs
+* comments
+* no colons required in lists (optional)
+* no ':' required in maps (optional)
+
+example:
+```json
+test {
+    aString: StringWithoutWhiteSpaceNeedNoQuotes
+
+    # if collections/arrays are typed, no type information must be provided for an object. Just '{ .. }'
+    aMap: {
+        'Quoted' : { str: Hello someValue: 13 }
+        UnQuoted : { str: Hello1 someValue: 14 }
+        "QuotOther" : { str: Hello13 someValue: 15 }
+    }
+
+    objectMap: {
+        { str: Hello someValue: 13 } : aString
+        { str: Hello1 someValue: 131 } : aString1
+    }
+
+    aList: {
+        {
+            nameList: { a b "c c" d 'e e' }
+            someValues: { 1 2 3 4 5 6 3457 }
+        }
+        {
+            nameList: { 'Short' }
+            someValues: { 1 2 3 }
+        }
+        {
+            nameList: {}
+            someValues: {}
+        }
+    }
+
+    # if collections/arrays are untyped (only object supported),  objects need a type '<classname> { .. }'.
+    # to avoid ugly full qualified type names, use 'map' on the Kson class
+    untypedList: {
+        pojo { str: Hello13 someValue: 15 }
+        other {
+            nameList: { a b "c c" d 'e e' }
+            someValues: { 1 2 3 4 5 6 3457 }
+        }
+    }
+
+}
+```
+
+###Databinding
+
+Kson tries to use types found in your class definition. The basic idea is, that you create extra classes to describe the format/fields of your kson input (e.g. for data import, testing, konfiguration files).
+
+E.g. Point myarray[] can be defined without type annotation tag:
+
+```json
+myarray: { { x: 13 y: 15 } { x: 17 y: 99 } }
+```
+Same would work for List<Point> or Map<String,Point>.
+
+If you omit types, kson expects type tags like:
+```json
+myarray: { java.awt.Point { x: 13 y: 15 }  java.awt.Point { x: 17 y: 99 } }
+```
+
+as classnames are ugly you can do something like:
+```java
+    Kson kk = new Kson()
+        .map("point", Point.class);
+```
+so the example above would look like
+```json
+myarray: { point { x: 13 y: 15 }  point { x: 17 y: 99 } }
+```
+
+###Limits
+
+Kson does some fuzzy type infoerence. Its not a general purpose serialization implementation. 
+So
+* stick with pojos
+* supported collections: Map's, List's
+* Use strong typing in class definition (also for collections aka ArrayList<MyClass>)
+* Error messages in case of parse failure/syntax errors are pretty bad :-)
+
+**Note 1**: Kson can also read JSon, however the type tags have to be replaced by adding a "_type: mytype" attribute as a **first** attribute of an object.
+
+**Note 2**: KsonSerializer/JSonSerializer do not support cyclic data structures (stackoverflow then).
