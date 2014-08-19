@@ -135,3 +135,21 @@ public void writeObject(FSTObjectOutput out, Object toWrite, FSTClazzInfo clzInf
 ```
 
 **Conclusion**: by changing the underlying codec, binary serialization gets accessible/structured. Note that this way even 'externalizable' output gets visible (however probably some guessing will be required to actually decode such an output).
+By adding other codecs, other output formats could be possible provided its not too weak to represent references and the basic data types of minbin.
+
+### JavaScript
+
+a MinBin JS implementation can be found under:
+src/main/javascript/minbin.js
+
+Note there are some limitations: float-arrays are not implemented (use double), 'long' is translated into [hi_int,low_int] tuples at JS side.
+Also the js site does not support ref detection on write for native arrays (but for objects, strings, lists), however MinBin-JS can read any stream produced by fst.
+
+**Generation of JS classwrappers**
+
+The subproject minbin-generate contains a template based generator engine capable to generate JS wrappers for existing java classes, so you even get some guard against typo's in js. However this will be documented in depth some other day :-).
+
+Note: This part of fst has low priority and will be continued as needed by my commercial/noncommercial work. Contributions welcome ..
+
+
+
