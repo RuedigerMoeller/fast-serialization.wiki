@@ -1,7 +1,7 @@
 (avaiable with version 2.x)
 
 Motivation/Target: FST's OffHeap Maps excel in:
-* ease of use (can put any serializable object)
+* ease of use (can put any serializable object of arbitrary complexity [cyclic references etc.] )
 * fast iteration of values 
 * simple persistance using memory mapped files
 
@@ -50,7 +50,7 @@ FSTAsciiStringOffheapMap store = new FSTAsciiStringOffheapMap<>("/tmp/test.mmf",
 
 **Performance**
 
-Serialization is the limiting factor. Expect put rates around 500.000 to 1 million (depends on length of keys and size of value obejcts). Not that updating an object means get+put so you'll get half the throughput in case you want to update existing record. ```values()``` Iteration performance is same as get/put.
+Serialization is the limiting factor. Expect put rates around 500.000 to 1 million (depends on length of keys and size of value obejcts). Note that updating an object means get+put so you'll get half the throughput in case you want to update existing record. ```values()``` Iteration performance is same as get/put.
 **Note** it might be required to tweak or OS settings in case of high write load. If the Virtual Memory manager is too eager in writing back changed memory regions, write throughput might slow down.
 
 Has been tested on Linux only so far.
