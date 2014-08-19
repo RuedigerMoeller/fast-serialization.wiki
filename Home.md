@@ -12,6 +12,6 @@ changes from 1.x to 2.x:
 * MinBin binary codec to enable cross-platform serialization (currently only javascript reader implemented). Also enables reading serialized streams without the need to have the original classes.
 * cleaned up test mess.
 
-== How to use Serialization
+##How to use Serialization
 
 
