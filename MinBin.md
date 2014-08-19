@@ -119,7 +119,7 @@ results in (**pretty printed**, the real representation is still binary):
   }
 ```
 
-Note that List and HashMap are represented by sequences number of elements as first entry. This is caused by their respective serializers e.g. FSTArrayListSerializer (see '*'):
+Note that List and HashMap are represented by sequences, where the first element consists of number of list entries. This is caused by their respective serializers e.g. FSTArrayListSerializer (see '*'):
 
 ```java
 public void writeObject(FSTObjectOutput out, Object toWrite, FSTClazzInfo clzInfo,    FSTClazzInfo.FSTFieldInfo referencedBy, int streamPosition) throws IOException {
