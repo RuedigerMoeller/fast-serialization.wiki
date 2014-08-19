@@ -20,5 +20,7 @@ Documentation:
 
 [MinBin cross platform binary format](https://github.com/RuedigerMoeller/fast-serialization/wiki/MinBin)
 
+[Kson: a JSon extension](https://github.com/RuedigerMoeller/fast-serialization/wiki/KSon)
+
 [Struct Emulation](https://github.com/RuedigerMoeller/fast-serialization/wiki/Structs) (currently not covered by tests)
 
