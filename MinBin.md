@@ -102,7 +102,7 @@ public static class ARecord implements Serializable {
     }
 ```
 
-results in:
+results in (**pretty printed**, the real representation is still binary):
 ```
 "MinBinDemo" {
     "aList" : "list" [
