@@ -60,6 +60,82 @@ the following tags define built in "complex" object types:
 fst provides a serialization codec which reads and writes arbitrary object graphs from/to the MinBin format.
 The advantage of adding meta information to the data stream is, that one can decode such a stream without having access to the originating classes, which is important feature when archiving data long term or for interoperabilty with other languages. Note that MinBin is "java-first", so its convenient to create MinBin from within java, it might be somewhat inconvenient to access the data from other languages.
 
+###Example
 
+```java
+public static class ARecord implements Serializable {
+        String name;
+        String profession;
+        int postalCode;
 
+        public ARecord(String name, String profession, int postalCode) {
+            this.name = name;
+            this.profession = profession;
+            this.postalCode = postalCode;
+        }
+
+    }
+
+    public static class MinBinDemo implements Serializable {
+        HashMap aMap;
+        List aList;
+        int i[] = {1,2,3};
+
+        public MinBinDemo() {
+            aMap = new HashMap();
+            aMap.put("x", new ARecord("Heinz","butcher",56555));
+            aMap.put("x", new ARecord("Daphne","unknwon",43355));
+            aList = new ArrayList<>();
+            aList.add(aMap);
+            aList.add("Second Item");
+        }
+    }
+
+    @Test
+    public void demo() {
+        FSTConfiguration conf = FSTConfiguration.createCrossPlatformConfiguration();
+        conf.registerCrossPlatformClassMappingUseSimpleName( Arrays.asList(
+                MinBinDemo.class,
+                ARecord.class
+        ));
+        new MBPrinter().printMessage(conf.asByteArray(new MinBinDemo()));
+    }
+```
+
+results in:
+```
+"MinBinDemo" {
+    "aList" : "list" [
+      2
+      MBRef(25)
+      "Second Item"
+    ]
+    "aMap" : "map" [
+      1
+      "x"
+      "ARecord" {
+        "profession" : "unknwon"
+        "postalCode" : 43355
+        "name" : "Daphne"
+      }
+    ]
+    "i" : [ 1,2,3 ]
+  }
+```
+
+Note that List and HashMap are represented by sequences number of elements as first entry. This is caused by their respective serializers e.g. FSTArrayListSerializer (see '*'):
+
+```
+
+public void writeObject(FSTObjectOutput out, Object toWrite, FSTClazzInfo clzInfo,    FSTClazzInfo.FSTFieldInfo referencedBy, int streamPosition) throws IOException {
+    ArrayList col = (ArrayList)toWrite;
+    int size = col.size();
+    out.writeInt(size);                        // (*)
+    Class[] possibleClasses = referencedBy.getPossibleClasses();
+    for (int i = 0; i < size; i++) {
+        Object o = col.get(i);
+        out.writeObjectInternal(o, possibleClasses);
+    }
+}
+```
 
