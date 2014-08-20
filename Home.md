@@ -1,6 +1,6 @@
 Documentation for 1.x is archived [here](https://github.com/RuedigerMoeller/fast-serialization/wiki/archived-documentation-for-fst-1.x)
 
-FST 1.x is somewhat faster, 2.x pays a small price for an overall better abstraction and additional features.
+FST 1.x is somewhat faster, 2.x pays a small price for an overall better maintainability and additional features.
 
 changes from 1.x to 2.x:
 
