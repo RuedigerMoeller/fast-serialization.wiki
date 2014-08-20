@@ -25,7 +25,7 @@ int maxkeylen = 16;
 FSTAsciiStringOffheapMap store = new FSTAsciiStringOffheapMap(maxkeylen, 2*FSTAsciiStringOffheapMap.GB, [estimated number of elements], conf);
 store.put("test", new TestRec("test") );
 ....
-store.free(); // release memory
+store.free(); // release the map+mem. put/get after free will segfault !
 ```
 
 Note:
