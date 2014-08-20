@@ -27,7 +27,7 @@ Primitives are:
 * tags
 
 
-the following markers signal the (primitive) type of the following byte(s) in a stream:
+the following markers signal the (primitive) type of subsequent byte(s) in a stream:
 ```
     public final static byte INT_8  = 0b0001; // 1 (17 = array)
     public final static byte INT_16 = 0b0010; // 2 (18 ..)
