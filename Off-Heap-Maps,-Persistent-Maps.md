@@ -52,6 +52,6 @@ FSTAsciiStringOffheapMap store = new FSTAsciiStringOffheapMap<>("/tmp/test.mmf",
 
 Serialization is the limiting factor. Expect put rates around 500.000 to 1 million (depends on length of keys and size of value objects). Note that updating an object means get+put so you'll get half the throughput in case you want to update existing records. ```values()``` Iteration performance is same as get/put.
 **Note** it might be required to tweak your OS settings in case of high write load. If the Virtual Memory manager is too eager in writing back changed memory regions, write throughput might slow down.
-**Remember** that performance can be very bad (depends on working set) if the file is larger than your main memory. However memory has become cheap and without off-heaping its hard to make use of large server memory capacity (GC).
+Performance can be very bad (depends on working set) **if the file is larger than your servers main memory**. However memory has become cheap and without off-heaping its hard to make use of large server memory capacity (GC).
 
 Has been tested on Linux only so far.
