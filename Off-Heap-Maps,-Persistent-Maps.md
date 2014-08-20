@@ -35,7 +35,7 @@ Note:
 * no dynamic resize in case memory is not sufficient (not that bad, as OS will swap out non-accessed memory, so you can size greedy in advance)
 * can use polymorphic values
 
-### Persistant Map
+### Persistent Map
 
 Its also possible to have the allocated memory backed by a memory mapped file. Advantage is, in case your process crashes, the OS will track unwritten changes and asynchronously writes back to disk. Note that even if you allocate large files, only the amount of actually written memory will be consumed from your hard disk/ssd. Upon restart fst automatically restores the map+indizes.
 
