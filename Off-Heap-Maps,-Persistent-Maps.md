@@ -43,7 +43,7 @@ This way you get a rather failsafe and fast object persistance.
 
 ```java
 FSTConfiguration conf = FSTConfiguration.createDefaultConfiguration();
-conf.registerClass(TestRec.class);
+conf.registerClass(TestRec.class); // optimization: avoid writing classname to stream
 
 FSTAsciiStringOffheapMap store = new FSTAsciiStringOffheapMap<>("/tmp/test.mmf", klen, 8*FSTAsciiStringOffheapMap.GB, 100000, conf);
 ```
