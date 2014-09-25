@@ -81,6 +81,15 @@ This will create and reuse a single FSTIn/OutputStream instance per thread, whic
 > **Note**   
 `FSTObjectIn/Output` are not threadsafe, only one thread can read/write at a time. FSTConfiguration (holding class metadata) is threadsafe and can be shared applicationwide.  
 
+In case of high load multithreaded en/decoding, FSTConfiguration internal locks may become a bottleneck. Use a FSTConfiguration per Thread then e.g. using thread locals like:
+
+...
+static ThreadLocal<FSTConfiguration> conf = new ThreadLocal() { 
+    public FSTConfiguration intitialValue() {
+        return FSTConfiguration.createDefaultConfiguration();
+    }};
+...
+
 ### What is that FSTConfiguration ? 
 
 This class defines the encoders/decoders used during serialization. Usually you just create one global singleton (instantiation of this class is very expensive). Usage of several distinct Configurations is for special use cases which require some in-depth knowledge of FST code. You probably never will need more than this one default instance.
