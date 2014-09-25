@@ -83,12 +83,12 @@ This will create and reuse a single FSTIn/OutputStream instance per thread, whic
 
 In case of high load multithreaded en/decoding, FSTConfiguration internal locks may become a bottleneck. Use a FSTConfiguration per Thread then e.g. using thread locals like:
 
-...
+```java
 static ThreadLocal<FSTConfiguration> conf = new ThreadLocal() { 
     public FSTConfiguration intitialValue() {
         return FSTConfiguration.createDefaultConfiguration();
     }};
-...
+```
 
 ### What is that FSTConfiguration ? 
 
