@@ -1,5 +1,23 @@
 ##How to use Serialization (2.x)
 
+### Simple transformation from byte array <=> object or offheap <=object
+
+```
+DefaultCoder coder = new DefaultCoder(); // threadsafe. Use ThreadLocal in case
+byte serialized[] = coder.toByteArray( someObject );
+Object deserialized = coder.toObject( serialized );
+```
+
+Note there are methods to directly serialize to an existing bytearray and there are different XXCoder classes.
+Also to improve speed consider preregistering most frequent serialized classes like:
+```
+DefaultCoder coder =new DefaultCoder(shared,
+                Car.class, CarBench.Engine.class, CarBench.Model.class,
+                CarBench.Accel.class, CarBench.PerformanceFigures.class,
+                CarBench.FueldData.class, CarBench.OptionalExtras.class);
+```
+
+
 ### Plain ObjectOutputStream Replacement
 
 Basically you just replace  `ObjectOutputStream, ObjectInputStream` with `FSTObjectOutput,FSTObjectInput`.
