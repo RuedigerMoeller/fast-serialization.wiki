@@ -19,7 +19,7 @@ DefaultCoder coder =new DefaultCoder(true,
     CarBench.FueldData.class, CarBench.OptionalExtras.class);
 ```
 
-if you don't require detection of cycles/restore references inside object graph, set 'shared' to false in Constructore. This improves performance significantly.
+if you don't require detection of cycles/restore references inside object graph, set 'shared' to false in Constructor. This improves performance significantly.
 
 ### Plain ObjectOutputStream Replacement
 
