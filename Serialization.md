@@ -9,8 +9,9 @@ byte serialized[] = coder.toByteArray( someObject );
 Object deserialized = coder.toObject( serialized );
 ```
 
-Note there are methods to directly serialize to an existing bytearray and there are different XXCoder classes.
-Also to improve speed consider preregistering most frequent serialized classes like:
+Note there are methods to directly serialize to an existing bytearray and direct memory adresses (OffHeapCoder). There are different XXCoder classes.
+
+To improve speed consider preregistering most frequent serialized classes like:
 ```java
 DefaultCoder coder =new DefaultCoder(true,
     Car.class, CarBench.Engine.class, 
