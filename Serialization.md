@@ -13,9 +13,10 @@ Note there are methods to directly serialize to an existing bytearray and there 
 Also to improve speed consider preregistering most frequent serialized classes like:
 ```java
 DefaultCoder coder =new DefaultCoder(true,
-                Car.class, CarBench.Engine.class, CarBench.Model.class,
-                CarBench.Accel.class, CarBench.PerformanceFigures.class,
-                CarBench.FueldData.class, CarBench.OptionalExtras.class);
+    Car.class, CarBench.Engine.class, 
+    CarBench.Model.class,
+    CarBench.Accel.class, CarBench.PerformanceFigures.class,
+    CarBench.FueldData.class, CarBench.OptionalExtras.class);
 ```
 
 if you don't require detection of cycles/restore references inside object graph, set 'shared' to false in Constructore. This improves performance significantly.
