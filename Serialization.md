@@ -3,7 +3,7 @@
 ### Serialization from/to byte arrays / offheap
 
 ```java
-// threadsafe. Use ThreadLocal in case
+// *NOT* threadsafe. Use ThreadLocal in case
 DefaultCoder coder = new DefaultCoder();
 byte serialized[] = coder.toByteArray( someObject );
 Object deserialized = coder.toObject( serialized );
