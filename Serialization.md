@@ -1,27 +1,5 @@
 ##How to use Serialization (2.x)
 
-### Serialization from/to byte arrays / offheap
-
-```java
-// *NOT* threadsafe. Use ThreadLocal in case
-DefaultCoder coder = new DefaultCoder();
-byte serialized[] = coder.toByteArray( someObject );
-Object deserialized = coder.toObject( serialized );
-```
-
-Note there are methods to directly serialize to an existing bytearray and direct memory adresses (OffHeapCoder). There are different XXCoder classes.
-
-To improve speed consider preregistering most frequent serialized classes like:
-```java
-DefaultCoder coder =new DefaultCoder(true,
-    Car.class, CarBench.Engine.class, 
-    CarBench.Model.class,
-    CarBench.Accel.class, CarBench.PerformanceFigures.class,
-    CarBench.FueldData.class, CarBench.OptionalExtras.class);
-```
-
-if you don't require detection of cycles/restore references inside object graph, set 'shared' to false in Constructor. This improves performance significantly.
-
 ### Plain ObjectOutputStream Replacement
 
 Basically you just replace  `ObjectOutputStream, ObjectInputStream` with `FSTObjectOutput,FSTObjectInput`.
@@ -111,6 +89,28 @@ static ThreadLocal<FSTConfiguration> conf = new ThreadLocal() {
         return FSTConfiguration.createDefaultConfiguration();
     }};
 ```
+### Serialization from/to byte arrays / offheap
+
+```java
+// *NOT* threadsafe. Use ThreadLocal in case
+DefaultCoder coder = new DefaultCoder(); // reuse this (per thread)
+byte serialized[] = coder.toByteArray( someObject );
+Object deserialized = coder.toObject( serialized );
+```
+
+There are methods to directly serialize to an existing bytearray and direct memory adresses (OffHeapCoder). Checkout the different XXCoder classes.
+
+To improve speed consider preregistering most frequent serialized classes like:
+```java
+DefaultCoder coder =new DefaultCoder(true,
+    Car.class, CarBench.Engine.class, 
+    CarBench.Model.class,
+    CarBench.Accel.class, CarBench.PerformanceFigures.class,
+    CarBench.FueldData.class, CarBench.OptionalExtras.class);
+```
+
+if you don't require detection of cycles/restore references inside object graph, set 'shared' to false in Constructor. This improves performance significantly.
+
 
 ### What is that FSTConfiguration ? 
 
