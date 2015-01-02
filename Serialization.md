@@ -34,6 +34,8 @@ while (len > 0)
 Object readObj = conf.getObjectInput(buffer).readObject();
 ```
 
+see (or use) [TCPObjectSocket](https://github.com/RuedigerMoeller/fast-serialization/blob/master/src/main/java/org/nustaq/net/) for a networking example.
+
 ### Plain ObjectOutputStream Replacement
 
 Basically you just replace  `ObjectOutputStream, ObjectInputStream` with `FSTObjectOutput,FSTObjectInput`.
