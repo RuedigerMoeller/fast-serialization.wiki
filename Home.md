@@ -1,6 +1,6 @@
 ### 2.x Documentation:
 
-[At least read this: Using Fast-Serialization](https://github.com/RuedigerMoeller/fast-serialization/wiki/Serialization)
+**At least read this**: [Using Fast-Serialization](https://github.com/RuedigerMoeller/fast-serialization/wiki/Serialization)
 
 [OffHeap + Persistent Maps](https://github.com/RuedigerMoeller/fast-serialization/wiki/Off-Heap-Maps,-Persistent-Maps)
 
