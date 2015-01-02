@@ -1,5 +1,39 @@
 ##How to use Serialization (2.x)
 
+### Simplest use (at least read this) ###
+
+As I constantly see people tinkering with ByteArrayOutputStreams and stuff (very inefficent), so here is the simplest way of using fast serialization (threadsafe)
+
+```java
+static FSTConfiguration conf = FSTConfiguration.createDefaultConfiguration();
+// maybe register most frequently used classes on conf
+[...]
+// write
+byte barray[] = conf.asByteArray(mySerializableObject);
+[...]
+// read
+MyObject object = (MyObject)conf.asObject(barray);
+```
+
+in case you stream over network, you need to ensure you have read a full object on receiver side. Therefore first write the len of the object, then the object itself like:
+
+```java
+// write
+byte barray[] = conf.asByteArray(mySerializableObject);
+stream.writeInt(barray.length);
+stream.write(barray);
+[..flush..]
+
+// read
+int len = stream.readInt();
+int orglen = len;
+byte buffer[] = new byte[len]; // this could be reused !
+while (len > 0)
+    len -= in.read(buffer, buffer.length - len, len);
+// skipped: check for stream close
+Object readObj = conf.getObjectInput(buffer).readObject();
+```
+
 ### Plain ObjectOutputStream Replacement
 
 Basically you just replace  `ObjectOutputStream, ObjectInputStream` with `FSTObjectOutput,FSTObjectInput`.
