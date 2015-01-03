@@ -231,7 +231,7 @@ if you read the Object, do the following:
         Object res = in.readObject(cl);
 ```
 
-The `FSTObjectInput` will deserialize all fields of `ConditionalExample` then call 'shouldSkip' giving in the partially-deserialized Object. If the shouldSkip method returns false, the @Conditional reference will be decoded and set, else it will be skipped.
+The `FSTObjectInput` will deserialize all primitive fields of `ConditionalExample` then call 'shouldSkip' giving in the partially-deserialized Object. If the shouldSkip method returns false, the @Conditional reference will be decoded and set, else it will be skipped.
 
 ### Custom Serializers
 
