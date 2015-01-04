@@ -6,7 +6,7 @@ _It would be possible to create a ByteBuffer backed version later on (by impleme
 
 > since **version 1.34** structs can optionally be backed **by native allocated memory**. Since this document was written earlier, it still uses the term "backing byte[]" in some places.
 
-see also this (blogpost)[http://java-is-the-new-c.blogspot.de/2014/12/a-persistent-keyvalue-server-in-40.html] (and associated (example project)[https://github.com/RuedigerMoeller/advcalendar2014/tree/master/src/main/java/structs])
+see also this [blogpost](http://java-is-the-new-c.blogspot.de/2014/12/a-persistent-keyvalue-server-in-40.html) (and associated [example project](https://github.com/RuedigerMoeller/advcalendar2014/tree/master/src/main/java/structs))
 
 ### What are FST Structs ?
 
