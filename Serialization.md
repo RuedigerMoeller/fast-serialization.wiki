@@ -121,7 +121,7 @@ In case of high load multithreaded en/decoding, FSTConfiguration internal locks 
 
 ```java
 static ThreadLocal<FSTConfiguration> conf = new ThreadLocal() { 
-    public FSTConfiguration intitialValue() {
+    public FSTConfiguration initialValue() {
         return FSTConfiguration.createDefaultConfiguration();
     }};
 ```
