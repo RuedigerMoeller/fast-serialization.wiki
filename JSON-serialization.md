@@ -55,7 +55,7 @@ yields:
 }
 ```
 
-each regular serialized object results in `{ "type": ..java type.. obj: { ..data key/val.. }`. By preregistering classes, class names can be shortened. HashMap, ArrayList, Object arrays are already preregistered (named 'list', 'map' and 'array').
+each regular serialized object results in `{"type": ..java type.. obj:{..data key/val..}}`. By preregistering classes, class names can be shortened. HashMap, ArrayList, Object arrays are already preregistered (named 'list', 'map' and 'array').
 
 **Native primitive arrays** (+ class registration `conf.registerCrossPlatformClassMappingUseSimpleName(SimpleClass.class);`)
 
@@ -82,5 +82,5 @@ yields (notice the type tagging of short array. All primitive arrays except int 
 }
 ```
 
-**Externalizable / classes with Custom Serializer registered**
+**Externalizable / classes with Custom Serializer registered** use a slightly different object notation: `{"type": ..java type.. obj:[..data key/val..]}`. The 'obj' value is an array containing the output of an externalize implementation or custom serializer write method.
 
