@@ -101,14 +101,14 @@ yields:
   "obj": {
     "myList": {
       "type": "list",
-      "obj": [ 3, # number of list elements
+      "obj": [ 3, //number_of_list_elements
         1, 2, "Hello" 
       ]
     },
     "myMap": {
       "type": "map",
       "obj": [
-        1, # number of hasmap entries
+        1, //number_of_hashmap_entries
         1, "Some String"
       ]
     }
