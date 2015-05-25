@@ -6,11 +6,22 @@ The Json codec provides the possibility to do full fledged Object Graph serializ
 
 Ofc there is a cost for maintaining full type information, so performance is reasonable, however for simple non cyclic datastructures, Json libs are faster (at least the performance leaders jackson/boon). However once data gets more complex, frequently manual translation Application Data <=> Json Intermediate Message representation has to be done (nobody adds this to benchmarks :-) ).
 
-Use case:
+### Use case:
 
 * cross platform/language data exchange.
 * productivity. Leverage existing interfaces by just switching the codec from native serialization to Json.
 * readability/historical safety. Can be read+processed by any tool. Original classes are not required.
 * generalization+abstraction. E.g. Kontraktor 3.0 provides pluggable networking (TCP, WebSockets, Http) in combination with different flavors of data encoding without the need to change anything in application code.
 
-Limits
+### Features
+
+* Serializes `Serializable` and `Externalizable` object graphs to Json keeping precise type information same as JDK and FST Serialization
+* Support for cyclic and linked data structures same as serialization
+* Flat mode (ignore references in object graph) supported
+* Reuse existing serialization code to support Json.
+
+### Limits/Issues
+
+* embedded type information produces somewhat ugly Json output (btw: machines don't mind ;) ). Additionally there is a performance cost for additional type information tags.
+* classes using old school JDK serialization implementations (readObject/writeObject/readReplace..) are not supported, one needs to register FST-Serializers for those. Fortunately fst comes with a broad range of predefined+preconfigured Serializers (Collections, frequently used Data Types), so for most cases it will work out of the box same as regular FST Serialization.
+
