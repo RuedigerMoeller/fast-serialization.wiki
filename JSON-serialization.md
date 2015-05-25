@@ -54,3 +54,32 @@ yields:
   }
 }
 ```
+
+each regular serialiezd object results in `{ "type": ..java type.. obj: { ..data key/val.. }`. By preregistering classes, class names can be shortened. HashMap, ArrayList, Object arrays are already preregistered (named 'list', 'map' and 'array').
+
+Native primitive arrays (+ class registration `conf.registerCrossPlatformClassMappingUseSimpleName(SimpleClass.class);`)
+
+```java
+public static class SampleClass implements Serializable {
+    String name = "You";
+    List myList = Arrays.asList( 1, 2, "Hello", new Date());
+    Map<Integer,String> myMap = new HashMap<>();
+
+    {
+        myMap.put(1,"Some String");
+    }
+}
+```
+yields (notice the type tagging of short array. All primitive arrays except int arrays are type tagged, required to handle e.g. `Object o = new short[] { 1,23 };` ):
+```json
+{
+  "type": "SimpleClass",
+  "obj": {
+    "aDouble": 13.3456,
+    "anInt": 0,
+    "name": "You",
+    "integers": [ 1, 2, 3, 4, 5 ],
+    "shorts": [ "short", 1, 2, 3, 4, 5 ]
+  }
+}
+```
