@@ -118,4 +118,6 @@ yields:
 As the FSTCollection Serializer first writes the length of a collection, then the elements of the collection, you see this reflected in the 'obj:[]' json array. Note that "HashMap" and "ArrayList" are preregistered to be shortened as "map" and "list".
 This also opens opportunities to shorten the Json footprint of frequently serialized classes by registering a custom serializer (no field names written).
 
+## How non-primitive and multidimensional arrays are represented
+
 ## how references are represented
