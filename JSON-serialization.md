@@ -8,7 +8,7 @@ Ofc there is a cost for maintaining full type information, so performance is rea
 
 ### Use case:
 
-* cross platform/language data exchange.
+* cross platform/language interoperability.
 * productivity. Leverage existing interfaces by just switching the codec from native serialization to Json.
 * readability/historical safety. Can be read+processed by any tool. Original classes are not required.
 * generalization+abstraction. E.g. Kontraktor 3.0 provides pluggable networking (TCP, WebSockets, Http) in combination with different flavors of data encoding without the need to change anything in application code.
