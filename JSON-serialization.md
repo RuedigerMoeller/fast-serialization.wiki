@@ -25,3 +25,21 @@ Ofc there is a cost for maintaining full type information, so performance is rea
 * embedded type information produces somewhat ugly Json output (btw: machines don't mind ;) ). Additionally there is a performance cost for additional type information tags.
 * classes using old school JDK serialization implementations (readObject/writeObject/readReplace..) are not supported, one needs to register FST-Serializers for those. Fortunately fst comes with a broad range of predefined+preconfigured Serializers (Collections, frequently used Data Types), so for most cases it will work out of the box same as regular FST Serialization.
 
+## How Objects get formatted
+
+```java
+static class SimpleClass implements Serializable {
+        String name = "You";
+        double aDouble = 13.3456;
+        int anInt;
+}
+
+public static void main(String[] args) throws UnsupportedEncodingException {
+        FSTConfiguration conf = FSTConfiguration.createJsonConfiguration();
+        Object p = new SimpleClass();
+
+        byte[] bytes = conf.asByteArray(p);
+        System.out.println(new String(bytes,"UTF-8"));
+        Object deser = conf.asObject(bytes);
+}
+```
