@@ -60,14 +60,12 @@ each regular serialiezd object results in `{ "type": ..java type.. obj: { ..data
 Native primitive arrays (+ class registration `conf.registerCrossPlatformClassMappingUseSimpleName(SimpleClass.class);`)
 
 ```java
-public static class SampleClass implements Serializable {
+public static class SimpleClass implements Serializable {
     String name = "You";
-    List myList = Arrays.asList( 1, 2, "Hello", new Date());
-    Map<Integer,String> myMap = new HashMap<>();
-
-    {
-        myMap.put(1,"Some String");
-    }
+    double aDouble = 13.3456;
+    int anInt;
+    int integers[] = { 1,2,3,4,5 };
+    short shorts[] = { 1,2,3,4,5 };
 }
 ```
 yields (notice the type tagging of short array. All primitive arrays except int arrays are type tagged, required to handle e.g. `Object o = new short[] { 1,23 };` ):
