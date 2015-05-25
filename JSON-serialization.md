@@ -29,17 +29,28 @@ Ofc there is a cost for maintaining full type information, so performance is rea
 
 ```java
 static class SimpleClass implements Serializable {
-        String name = "You";
-        double aDouble = 13.3456;
-        int anInt;
+    String name = "You";
+    double aDouble = 13.3456;
+    int anInt;
 }
 
 public static void main(String[] args) throws UnsupportedEncodingException {
-        FSTConfiguration conf = FSTConfiguration.createJsonConfiguration();
-        Object p = new SimpleClass();
+    FSTConfiguration conf = FSTConfiguration.createJsonConfiguration();
+    Object p = new SimpleClass();
 
-        byte[] bytes = conf.asByteArray(p);
-        System.out.println(new String(bytes,"UTF-8"));
-        Object deser = conf.asObject(bytes);
+    byte[] bytes = conf.asByteArray(p);
+    System.out.println(new String(bytes,"UTF-8"));
+    Object deser = conf.asObject(bytes);
+}
+```
+yields:
+```json
+{
+  "type": "ser.Play$SimpleClass",
+  "obj": {
+    "aDouble": 13.3456,
+    "anInt": 0,
+    "name": "You"
+  }
 }
 ```
