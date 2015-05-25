@@ -84,3 +84,36 @@ yields (notice the type tagging of short array. All primitive arrays except int 
 
 **Externalizable / classes with Custom Serializer registered** use a slightly different object notation: `{"type": ..java type.. obj:[..data key/val..]}`. The 'obj' value is an array containing the output of an externalize implementation or custom serializer write method.
 
+```java
+public static class SampleClass implements Serializable {
+    List myList = new ArrayList();
+    Map<Integer,String> myMap = new HashMap<>();
+    {
+        myMap.put(1,"Some String");
+        myList.add(1); myList.add(2); myList.add("Hello");// myList.add(new Date());
+    }
+}
+```
+yields:
+```json
+{
+  "type": "ser.Play$SampleClass",
+  "obj": {
+    "myList": {
+      "type": "list",
+      "obj": [ 3, 
+        1, 2, "Hello" 
+      ]
+    },
+    "myMap": {
+      "type": "map",
+      "obj": [
+        1,
+        1, "Some String"
+      ]
+    }
+  }
+}
+```
+As the FSTCollection Serializer first writes the length of a collection, then the elements of the collection, you see this reflected in the 'obj:[]' json array. Note that "HashMap" and "ArrayList" are preregistered to be shortened as "map" and "list".
+This also opens opportunities to shorten the Json footprint of frequently serialized classes by registering a custom serializer (no field names written).
