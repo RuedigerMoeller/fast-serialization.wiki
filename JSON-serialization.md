@@ -216,6 +216,27 @@ yields ('array' is preregistered for 'Object[]')
 
 **references**
 
+```java
+public static class SampleClass implements Serializable {
+    String a = "bla bla bla bla bla bla bla bla bla bla bla bla bla ";
+    Object b = a;
+}
+```
+
+```json
+{
+  "type": "SampleClass",
+  "obj": {
+    "b": "bla bla bla bla bla bla bla bla bla bla bla bla bla ",
+    "a": {
+      "ref": 32
+    }
+  }
+}
+```
+Note the ref value denotes the position of the object in the **non-pretty printed** Json string. That's why
+references don't work for pretty printed Json. References can be turned off at FSTConfiguration, if sharing is disabled, there is also no detection for cyclic references anymore.
+
 **pretty printing**
 
 **interop/postprocessing in JavaScript**
