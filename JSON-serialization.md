@@ -124,4 +124,6 @@ This also opens opportunities to shorten the Json footprint of frequently serial
 
 **shortening classnames**
 
+**pretty printing**
+
 **interop/postprocessing in JavaScript**
