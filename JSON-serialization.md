@@ -120,6 +120,13 @@ This also opens opportunities to shorten the Json footprint of frequently serial
 
 **non-primitive and multidimensional arrays**
 
+```java
+public static class SampleClass implements Serializable {
+    int iii[][][] = new int[][][] { { {1,2,3}, {4,5,6} }, { {7,8,9}, {10,11,12} } };
+    Object objArr[][] = { { "A", "B" }, null, { null, "C", "D" } };
+}
+```
+yields (again for sequences, first element is size of list)
 ```json
 {
   "type": "SampleClass",
