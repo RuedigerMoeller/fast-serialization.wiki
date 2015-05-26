@@ -120,9 +120,94 @@ This also opens opportunities to shorten the Json footprint of frequently serial
 
 **non-primitive and multidimensional arrays**
 
-**references**
+```json
+{
+  "type": "SampleClass",
+  "obj": {
+    "objArr": {
+      "seqType": "[[Ljava.lang.Object;",
+      "seq": [
+        3,
+        {
+          "seqType": "array",
+          "seq": [ 2, "A", "B" ]
+        },
+        null,
+        {
+          "seqType": "array",
+          "seq": [ 3, null, "C", "D" ]
+        }
+      ]
+    },
+    "iii": {
+      "seqType": "[[[I",
+      "seq": [
+        2,
+        {
+          "seqType": "[[I",
+          "seq": [ 2, [ 1, 2, 3 ], [ 4, 5, 6 ] ]
+        },
+        {
+          "seqType": "[[I",
+          "seq": [ 2, [ 7, 8, 9 ], [ 10, 11, 12 ] ]
+        }
+      ]
+    }
+  }
+}
+```
+registering classnames (there are also methods to register arbitrary names)
 
-**shortening classnames**
+```java
+conf.registerCrossPlatformClassMappingUseSimpleName(
+    SampleClass.class,
+    Object[].class,
+    Object[][].class,
+    int[][].class,
+    int[][][].class
+);
+```
+
+yields ('array' is preregistered for 'Object[]')
+
+```json
+{
+  "type": "SampleClass",
+  "obj": {
+    "objArr": {
+      "seqType": "Object[][]",
+      "seq": [
+        3,
+        {
+          "seqType": "array",
+          "seq": [ 2, "A", "B" ]
+        },
+        null,
+        {
+          "seqType": "array",
+          "seq": [ 3, null, "C", "D" ]
+        }
+      ]
+    },
+    "iii": {
+      "seqType": "int[][][]",
+      "seq": [
+        2,
+        {
+          "seqType": "int[][]",
+          "seq": [ 2, [ 1, 2, 3 ], [ 4, 5, 6 ] ]
+        },
+        {
+          "seqType": "int[][]",
+          "seq": [ 2, [ 7, 8, 9 ], [ 10, 11, 12 ] ]
+        }
+      ]
+    }
+  }
+}
+```
+
+**references**
 
 **pretty printing**
 
