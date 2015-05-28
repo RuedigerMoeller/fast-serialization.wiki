@@ -184,17 +184,22 @@ FSTConfiguration.createDefaultConfiguration();
 // android compatible. use this for android client/servers
 FSTConfiguration.createAndroidDefaultConfiguration(); 
 
-// fastest, but uses Unsafe class to write primitives and arrays.
+// fastest, but uses Unsafe class 
+// to write primitives and arrays.
 FSTConfiguration.createFastBinaryConfiguration(); 
 
-// (2.29 and higher) reads writes a Json representation. Uses jackson-core for raw Json read/writing
+// (2.29 and higher) reads writes a Json representation. 
+// Uses jackson-core for raw Json parsing/generation
 FSTConfiguration.createJsonConfiguration(); 
 
-// reads/writes MinBin (~binary Json) format. can be read+pretty printed using the minbin package (+minbin.js)
-// so original classes are not required for decoding
+// reads/writes MinBin (~binary Json) format. 
+// can be read+pretty printed using the minbin package
+// (also with minbin.js)
+// Original classes are not required for decoding
 FSTConfiguration.createMinBinConfiguration(); 
 
-// Default singleton instance used if FSTConfiguration is ommited in Stream Constructor
+// Default singleton instance used if FSTConfiguration is
+// ommited in Stream Constructor
 FSTConfiguration.getDefaultConfiguration(); 
 ```
 ### Pregistering Classes
