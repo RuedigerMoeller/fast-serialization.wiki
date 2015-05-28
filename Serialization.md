@@ -155,7 +155,7 @@ This class defines the encoders/decoders used during serialization. Usually you 
 
 e.g.
 
-```
+```java
 public class MyApplication {
     static FSTConfiguration singletonConf = FSTConfiguration.createDefaultConfiguration();
     public static FSTConfiguration getInstance() {
