@@ -173,7 +173,31 @@ You can customize the FSTConfiguration returned by createDefaultConfiguration().
  * Check for JDK special methods (e.g. writeObject/readObject/readReplace/writeReplace). If found, use compatibility mode for that class (=>slow, avoid)
  * Use default FST serialization implementation
 
-####Pregistering Classes
+#### Available configurations
+
+Note use of configuration must always be symmetric, so sender and receiver have to use exactly identical configurations (+preregistered classes, etc.)
+
+```java
+// the default to go for
+FSTConfiguration.createDefaultConfiguration(); 
+
+// android compatible. use this for android client/servers
+FSTConfiguration.createAndroidDefaultConfiguration(); 
+
+// fastest, but uses Unsafe class to write primitives and arrays.
+FSTConfiguration.createFastBinaryConfiguration(); 
+
+// (2.29 and higher) reads writes a Json representation. Uses jackson-core for raw Json read/writing
+FSTConfiguration.createJsonConfiguration(); 
+
+// reads/writes MinBin (~binary Json) format. can be read+pretty printed using the minbin package (+minbin.js)
+// so original classes are not required for decoding
+FSTConfiguration.createMinBinConfiguration(); 
+
+// Default singleton instance used if FSTConfiguration is ommited in Stream Constructor
+FSTConfiguration.getDefaultConfiguration(); 
+```
+### Pregistering Classes
 
 One easy and important optimization is to register classes which are serialized for sure in your application at the FSTCOnfiguration object. This way FST can avoid writing classnames.
 
@@ -325,7 +349,3 @@ Since FST does a pretty decent job minimizing the size of class names, this opti
 ####`@Version`
 
 Add fields to classes without breaking compatibility to streams written with prior versions. See javadoc of the @Version annotation and related test cases.
-
-####Preregistering classes
-
-Note it is possible to directly register Classes in advance at the FSTConfiguration object. This way the class name is never transmitted. Ofc this must be done at writing and reading side.
