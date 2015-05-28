@@ -123,7 +123,8 @@ In case of high load multithreaded en/decoding, FSTConfiguration internal locks 
 static ThreadLocal<FSTConfiguration> conf = new ThreadLocal() { 
     public FSTConfiguration initialValue() {
         return FSTConfiguration.createDefaultConfiguration();
-    }};
+    }
+};
 ```
 ### Serialization from/to byte arrays / offheap
 
@@ -177,8 +178,8 @@ You can customize the FSTConfiguration returned by createDefaultConfiguration().
 One easy and important optimization is to register classes which are serialized for sure in your application at the FSTCOnfiguration object. This way FST can avoid writing classnames.
 
 ```java
-        final FSTConfiguration conf = FSTConfiguration.createDefaultConfiguration();
-        conf.registerClass(Image.class,Media.class,MediaContent.class,Image.Size.class,Media.Player.class);
+final FSTConfiguration conf = FSTConfiguration.createDefaultConfiguration();
+conf.registerClass(Image.class,Media.class,MediaContent.class,Image.Size.class,Media.Player.class);
 ```
 Frequently it is no problem figuring out most frequently serialized classes and register them at application startup time. Especially for short messages/small objects the need to write full qualified classnames hampers performance. Anyway fst writes a class name only once per stream.
 
@@ -218,17 +219,17 @@ class ConditionalExample {
 
 if you read the Object, do the following:
 ```java
-        FSTObjectInput.ConditionalCallback conditionalCallback = new FSTObjectInput.ConditionalCallback() {
-            @Override
-            public boolean shouldSkip(Object halfDecoded, int streamPosition, Field field) {
-                return ((ConditionalExample)halfDecoded).messagetype != 13;
-            }
-        };
-        ...
-        ...
-        FSTObjectInput fstin = new FSTObjectInput(instream, conf);
-        fstin .setConditionalCallback(conditionalCallback);
-        Object res = in.readObject(cl);
+FSTObjectInput.ConditionalCallback conditionalCallback = new FSTObjectInput.ConditionalCallback() {
+    @Override
+    public boolean shouldSkip(Object halfDecoded, int streamPosition, Field field) {
+        return ((ConditionalExample)halfDecoded).messagetype != 13;
+    }
+};
+   ...
+   ...
+    FSTObjectInput fstin = new FSTObjectInput(instream, conf);
+    fstin .setConditionalCallback(conditionalCallback);
+    Object res = in.readObject(cl);
 ```
 
 The `FSTObjectInput` will deserialize all primitive fields of `ConditionalExample` then call 'shouldSkip' giving in the partially-deserialized Object. If the shouldSkip method returns false, the @Conditional reference will be decoded and set, else it will be skipped.
@@ -269,12 +270,12 @@ typically you will overrider just read and write method and let FST manage obejc
 
 a serializer is registered at the `FSTConfiguration` Object:
 ```java
-   static {
-   ...
-   conf = FSTConfiguration.createDefaultConfiguration();     
-   conf.registerSerializer(Date.class, new FSTDateSerializer(), false);
-   ...
-   }
+static {
+  ...
+  conf = FSTConfiguration.createDefaultConfiguration();     
+  conf.registerSerializer(Date.class, new FSTDateSerializer(), false);
+  ...
+}
 ```
 
 (ofc you have to use exactly this configuration later on in the FSTObjectIn/OutputStream).
