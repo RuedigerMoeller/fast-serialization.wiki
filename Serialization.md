@@ -242,7 +242,7 @@ So if you have trouble with stock JDK serilaization speed/efficiency, you might 
 the basic interface to define the serialization of an Object is `FSTObjectSerializer`. However in most cases you'll use a subclass of `FSTBasicObjectSerializer`.
 
 The FSTDateSerializer delivered with FST (note the registration in the instantiate method, you need to do it if you instantiate the object by yourself):
-```
+```java
 public class FSTDateSerializer extends FSTBasicObjectSerializer {
     @Override
     public void writeObject(FSTObjectOutput out, Object toWrite, FSTClazzInfo clzInfo, FSTClazzInfo.FSTFieldInfo referencedBy) 
@@ -264,6 +264,8 @@ public class FSTDateSerializer extends FSTBasicObjectSerializer {
     }
 }
 ```
+typically you will overrider just read and write method and let FST manage obejct instantiation. However sometimes its handy to override the instantiation method. This allows to replace classes at read time or e.g. return a singleton or do string deduplication.
+
 
 a serializer is registered at the `FSTConfiguration` Object:
 ```java
