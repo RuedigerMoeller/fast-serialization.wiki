@@ -21,6 +21,9 @@ Ofc there is a cost for maintaining full type information, so performance is rea
 * Reuse existing serialization code to support Json.
 * [benchmark](http://ruedigermoeller.github.io/fast-serialization/json_bench.html). Note that the strength of fst-json is fully automated genericity. For half automated/assisted json interfacing jackson-databind is more appropriate. The benchmark for comparision also shows non-json fst serialization and JDK serialization.
 
+### Encoding
+
+fst produces utf json strings (delivered as byte array for better performance). As this is not a "json-parser" but a objects-to json-to objects serializer, this is not a problem.
 
 ### Limits/Issues
 
