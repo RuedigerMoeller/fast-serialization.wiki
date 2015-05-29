@@ -19,7 +19,7 @@ Ofc there is a cost for maintaining full type information, so performance is rea
 * Support for cyclic and linked data structures same as serialization
 * Flat mode (ignore references in object graph) supported
 * Reuse existing serialization code to support Json.
-* (performance)[http://ruedigermoeller.github.io/fast-serialization/json_bench.html]
+* [benchmark](http://ruedigermoeller.github.io/fast-serialization/json_bench.html). Note that the strength of fst-json is fully automated genericity. For half automated/assisted json interfacing jackson-databind is more appropriate. The benchmark for comparision also shows non-json fst serialization and JDK serialization.
 
 
 ### Limits/Issues
