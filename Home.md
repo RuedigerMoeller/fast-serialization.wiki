@@ -1,7 +1,6 @@
 ### 2.x Documentation:
 
-**At least read this**: 
-[Using Fast-Serialization](https://github.com/RuedigerMoeller/fast-serialization/wiki/Serialization)
+[Fast JDK-compatible Serialization](https://github.com/RuedigerMoeller/fast-serialization/wiki/Serialization)
 
 [Json Serialization](https://github.com/RuedigerMoeller/fast-serialization/wiki/JSON-serialization)
 
