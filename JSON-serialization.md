@@ -19,7 +19,7 @@ Ofc there is a cost for maintaining full type information, so performance is rea
 * Support for cyclic and linked data structures same as serialization
 * Flat mode (ignore references in object graph) supported
 * Reuse existing serialization code to support Json.
-* (performance) [http://ruedigermoeller.github.io/fast-serialization/json_bench.html]
+* (performance)[http://ruedigermoeller.github.io/fast-serialization/json_bench.html]
 
 
 ### Limits/Issues
