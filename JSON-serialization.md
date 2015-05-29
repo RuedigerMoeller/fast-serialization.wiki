@@ -23,7 +23,7 @@ Ofc there is a cost for maintaining full type information, so performance is rea
 
 ### Encoding
 
-fast-serialization produces UTF-8 json strings (delivered as byte array for better performance). As this is not a "json-parser" but a objects-to json-to objects serializer, this is shouldn't be a problem.
+fast-serialization produces UTF-8 json strings (delivered as byte array for better performance). As this is not a "json-parser" but a objects-to json-to objects serializer, this shouldn't be a problem.
 
 ### Limits/Issues
 
