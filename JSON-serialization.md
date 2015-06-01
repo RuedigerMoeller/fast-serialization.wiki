@@ -51,7 +51,7 @@ public static void main(String[] args) throws UnsupportedEncodingException {
 yields:
 ```json
 {
-  "type": "ser.Play$SimpleClass",
+  "typ": "ser.Play$SimpleClass",
   "obj": {
     "aDouble": 13.3456,
     "anInt": 0,
@@ -60,7 +60,7 @@ yields:
 }
 ```
 
-each regular serialized object results in `{"type": ..java type.. obj:{..data key/val..}}`. By preregistering classes, class names can be shortened. HashMap, ArrayList, Object arrays are already preregistered (named 'list', 'map' and 'array').
+each regular serialized object results in `{"typ": ..java type.. obj:{..data key/val..}}`. By preregistering classes, class names can be shortened. HashMap, ArrayList, Object arrays are already preregistered (named 'list', 'map' and 'array').
 
 **Native primitive arrays** (+ class registration `conf.registerCrossPlatformClassMappingUseSimpleName(SimpleClass.class);`)
 
@@ -76,7 +76,7 @@ public static class SimpleClass implements Serializable {
 yields (notice the type tagging of short array. All primitive arrays except int arrays are type tagged, required to handle e.g. `Object o = new short[] { 1,23 };` ):
 ```json
 {
-  "type": "SimpleClass",
+  "typ": "SimpleClass",
   "obj": {
     "aDouble": 13.3456,
     "anInt": 0,
@@ -87,7 +87,7 @@ yields (notice the type tagging of short array. All primitive arrays except int 
 }
 ```
 
-**Externalizable / classes with Custom Serializer registered** use a slightly different object notation: `{"type": ..java type.. obj:[..data key/val..]}`. The 'obj' value is an array containing the output of an externalize implementation or custom serializer write method.
+**Externalizable / classes with Custom Serializer registered** use a slightly different object notation: `{"typ": ..java type.. obj:[..data key/val..]}`. The 'obj' value is an array containing the output of an externalize implementation or custom serializer write method.
 
 ```java
 public static class SampleClass implements Serializable {
@@ -102,16 +102,16 @@ public static class SampleClass implements Serializable {
 yields:
 ```json
 {
-  "type": "ser.Play$SampleClass",
+  "typ": "ser.Play$SampleClass",
   "obj": {
     "myList": {
-      "type": "list",
+      "typ": "list",
       "obj": [ 3, //number_of_list_elements
         1, 2, "Hello" 
       ]
     },
     "myMap": {
-      "type": "map",
+      "typ": "map",
       "obj": [
         1, //number_of_hashmap_entries
         1, "Some String"
@@ -134,33 +134,33 @@ public static class SampleClass implements Serializable {
 yields (again for sequences, first element is size of list)
 ```json
 {
-  "type": "SampleClass",
+  "typ": "SampleClass",
   "obj": {
     "objArr": {
-      "seqType": "[[Ljava.lang.Object;",
+      "styp": "[[Ljava.lang.Object;",
       "seq": [
         3,
         {
-          "seqType": "array",
+          "styp": "array",
           "seq": [ 2, "A", "B" ]
         },
         null,
         {
-          "seqType": "array",
+          "styp": "array",
           "seq": [ 3, null, "C", "D" ]
         }
       ]
     },
     "iii": {
-      "seqType": "[[[I",
+      "styp": "[[[I",
       "seq": [
         2,
         {
-          "seqType": "[[I",
+          "styp": "[[I",
           "seq": [ 2, [ 1, 2, 3 ], [ 4, 5, 6 ] ]
         },
         {
-          "seqType": "[[I",
+          "stype": "[[I",
           "seq": [ 2, [ 7, 8, 9 ], [ 10, 11, 12 ] ]
         }
       ]
@@ -184,33 +184,33 @@ yields ('array' is preregistered for 'Object[]')
 
 ```json
 {
-  "type": "SampleClass",
+  "typ": "SampleClass",
   "obj": {
     "objArr": {
-      "seqType": "Object[][]",
+      "styp": "Object[][]",
       "seq": [
         3,
         {
-          "seqType": "array",
+          "styp": "array",
           "seq": [ 2, "A", "B" ]
         },
         null,
         {
-          "seqType": "array",
+          "styp": "array",
           "seq": [ 3, null, "C", "D" ]
         }
       ]
     },
     "iii": {
-      "seqType": "int[][][]",
+      "styp": "int[][][]",
       "seq": [
         2,
         {
-          "seqType": "int[][]",
+          "stye": "int[][]",
           "seq": [ 2, [ 1, 2, 3 ], [ 4, 5, 6 ] ]
         },
         {
-          "seqType": "int[][]",
+          "styp": "int[][]",
           "seq": [ 2, [ 7, 8, 9 ], [ 10, 11, 12 ] ]
         }
       ]
@@ -230,7 +230,7 @@ public static class SampleClass implements Serializable {
 
 ```json
 {
-  "type": "SampleClass",
+  "typ": "SampleClass",
   "obj": {
     "b": "bla bla bla bla bla bla bla bla bla bla bla bla bla ",
     "a": {
@@ -243,3 +243,58 @@ Note the ref value denotes the position of the object in the **non-pretty printe
 references don't work for pretty printed Json. References can be turned off at FSTConfiguration, if sharing is disabled, there is also no detection for cyclic references anymore.
 
 **interop/postprocessing in JavaScript**
+
+As objects get more complex, the additional level of nesting inflicted by type information can get
+annoying when processing json in a javascript client. Therefore here is a method to "flatten" the
+object graph. `var message = transform(JSON.parse(string),true);`.
+
+It reduces the virtual nesting and transforms ArrayList and Object[] arrays to a more intuitive representation. Alternatively, the type info is added as a property named '_typ'.
+```javascript
+/**
+ * makes a fst json serialized object more js-friendly
+ * @param obj
+ * @param preserveTypeAsAttribute - create a _typ property on each object denoting original java type
+ * @param optionalTransformer - called as a map function for each object. if returns != null => replace given object in tree with result
+ * @returns {*}
+ */
+function transform(obj, preserveTypeAsAttribute, optionalTransformer) {
+    if (optionalTransformer) {
+        var trans = optionalTransformer.apply(null, [obj]);
+        if (trans)
+            return trans;
+    }
+    if (!obj)
+        return obj;
+    if (obj["styp"] && obj["seq"]) {
+        var arr = transform(obj["seq"], preserveTypeAsAttribute, optionalTransformer);
+        if (arr) {
+            arr.shift();
+            if (preserveTypeAsAttribute)
+                arr["_typ"] = obj["styp"];
+        }
+        return arr;
+    }
+    if (obj["typ"] && obj["obj"]) {
+        if ('list' === obj['typ']) {
+            // remove leading element length from arraylist
+            obj["obj"].shift();
+        }
+        var res = transform(obj["obj"], preserveTypeAsAttribute, optionalTransformer);
+        if (preserveTypeAsAttribute)
+            res["_typ"] = obj["typ"];
+        return res;
+    }
+    for (var property in obj) {
+        if (obj.hasOwnProperty(property) && obj[property] != null) {
+            if (obj[property].constructor == Object) {
+                obj[property] = transform(obj[property], preserveTypeAsAttribute, optionalTransformer);
+            } else if (obj[property].constructor == Array) {
+                for (var i = 0; i < obj[property].length; i++) {
+                    obj[property][i] = transform(obj[property][i], preserveTypeAsAttribute, optionalTransformer);
+                }
+            }
+        }
+    }
+    return obj;
+}
+```
