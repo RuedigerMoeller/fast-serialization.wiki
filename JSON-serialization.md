@@ -298,3 +298,5 @@ function transform(obj, preserveTypeAsAttribute, optionalTransformer) {
     return obj;
 }
 ```
+
+you might also have a look at [Kontraktor 3's js4k.js](http://ruedigermoeller.github.io/kontraktor/) for more convenience regarding Java-JavaScript back and forth encoding.
