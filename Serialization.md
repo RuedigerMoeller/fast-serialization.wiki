@@ -234,7 +234,7 @@ I know of users still preferring FST for very large object graphs. Maximum size 
 ### Conditional Decoding
 
 **WARNING**: only applicable with unshared streams and full preregistration of all classes possibly referenced
-in a skipped subgraph. See issue #74.
+in a skipped subgraph. See issue #75.
 
 
 There are scenarios (e.g. when using multicast), where a receiver conditionally wants to skip decoding parts of a received Object in order to save CPU time. With FST one can achieve that using the @Conditional annotation.
