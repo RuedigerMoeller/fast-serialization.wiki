@@ -358,3 +358,5 @@ Since FST does a pretty decent job minimizing the size of class names, this opti
 ####`@Version`
 
 Add fields to classes without breaking compatibility to streams written with prior versions. See javadoc of the @Version annotation and related test cases.
+
+**Warning** versioning enables newer code to read objects written by an older version, **not** vice versa.
