@@ -1,4 +1,4 @@
-##How to use Serialization (2.x)
+## How to use Serialization (2.x)
 
 ### Simplest use (at least read this) ###
 
@@ -344,7 +344,7 @@ Object rating;
 ...
 ```
 
-####`@Flat`
+#### `@Flat`
 
 This is a pure CPU-saving annotation. If a field referencing some Object is marked as @Flat, FST will not do any effort to reuse this Object. E.g. if a second reference to this Object exists, it will not be restored but contain a copy after deserialization. However if you know in advance there are no identical objects in the object graph, you can save some CPU time. The effects are pretty little, but in case you want to save any nanosecond possible consider this ;). If a class is marked as `@Flat`, no instance of this class will be checked for equalness or identity. Using this annotation can be important when you serialize small objects as typical in remoting or offheap memory.
 
@@ -355,7 +355,7 @@ If used at field level, it can save some bytes in case of lose typing. E.g. you 
 
 Since FST does a pretty decent job minimizing the size of class names, this optimization makes sense only if you write very short objects, where the transmission of a classname might require more space than the object itself.
 
-####`@Version`
+#### `@Version`
 
 Add fields to classes without breaking compatibility to streams written with prior versions. See javadoc of the @Version annotation and related test cases.
 
