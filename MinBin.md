@@ -61,7 +61,7 @@ the following tags define built in "complex" object types:
 fst provides a serialization codec which reads and writes arbitrary object graphs from/to the MinBin format.
 The advantage of adding meta information to the data stream is, that one can decode such a stream without having access to the originating classes, which is important feature when archiving data long term or for interoperabilty with other languages. Note that MinBin is "java-first", so its convenient to create MinBin from within java, it might be somewhat inconvenient to access the data from other languages.
 
-###Example
+### Example
 
 ```java
 public static class ARecord implements Serializable {
