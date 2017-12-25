@@ -204,7 +204,7 @@ FSTConfiguration.getDefaultConfiguration();
 ```
 ### Pregistering Classes
 
-One easy and important optimization is to register classes which are serialized for sure in your application at the FSTCOnfiguration object. This way FST can avoid writing classnames.
+One easy and important optimization is to register classes which are serialized for sure in your application at the FSTConfiguration object. This way FST can avoid writing classnames.
 
 ```java
 final FSTConfiguration conf = FSTConfiguration.createDefaultConfiguration();
