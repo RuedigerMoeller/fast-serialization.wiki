@@ -109,7 +109,7 @@ Java built in                              264432         170642         435074 
 JBoss-Serializer                           207469         177768         385237          13172
 </pre><br>
 <br><h4>Test Class: Trader</h4>
-Measures serialization of a typical 'Enterprise-Object' using Value-Classes instead of primitive tpyes.<br>
+Measures serialization of a typical 'Enterprise-Object' using Value-Classes instead of primitive types.<br>
 <br>
 <b>read+write (ns)</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x136&chd=t:55414,83995,80578,147758,235082,240648|50554,79361,72693,163913,198167,244351&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,484999&chxr=1,0,484999&chxt=y,x&chxl=0:|JBoss-Serializer%7CJava+built+in%7CJBoss-River%7CKryo+2.23+UnsafeIn%2FOutput%7CKryo+2.23%7CFST'/><br>
 <b>size (bytes)</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x136&chd=t:5192,5919,5928,7210,11075,11075|0,0,0,0,0,0&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,11075&chxr=1,0,11075&chxt=y,x&chxl=0:|JBoss-Serializer%7CJava+built+in%7CJBoss-River%7CKryo+2.23+UnsafeIn%2FOutput%7CKryo+2.23%7CFST'/><br>
