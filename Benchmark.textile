@@ -5,7 +5,7 @@ CPU:Intel64 Family 6 Model 58 Stepping 9, GenuineIntel os-arch:AMD64<br>
 Cores (incl HT):8<br>
 <i>1.7.0_51-b13,Java HotSpot(TM) 64-Bit Server VM,Windows 8</i><br>
 <br><h4>Test Class: FrequentPrimitives[]</h4>
-A array[10] of objects with a typical distribution of primitve fields: 2 short Strings, 3 boolean, 6 ints, 2 long, one double.<br>
+A array[10] of objects with a typical distribution of primitive fields: 2 short Strings, 3 boolean, 6 ints, 2 long, one double.<br>
 <br>
 <b>read+write (ns)</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x136&chd=t:3526,3545,3740,8236,17696,11306|2690,3083,2955,7729,6558,10030&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,24254&chxr=1,0,24254&chxt=y,x&chxl=0:|JBoss-Serializer%7CJava+built+in%7CJBoss-River%7CKryo+2.23+UnsafeIn%2FOutput%7CKryo+2.23%7CFST'/><br>
 <b>size (bytes)</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x136&chd=t:836,708,848,1017,1143,1143|0,0,0,0,0,0&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,1143&chxr=1,0,1143&chxt=y,x&chxl=0:|JBoss-Serializer%7CJava+built+in%7CJBoss-River%7CKryo+2.23+UnsafeIn%2FOutput%7CKryo+2.23%7CFST'/><br>
