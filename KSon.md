@@ -55,7 +55,7 @@ test {
 }
 ```
 
-###Databinding
+### Databinding
 
 Kson tries to use types found in your class definition. The basic idea is, that you create extra classes to describe the format/fields of your kson input (e.g. for data import, testing, konfiguration files).
 
@@ -81,7 +81,7 @@ so the example above would look like
 myarray: { point { x: 13 y: 15 }  point { x: 17 y: 99 } }
 ```
 
-###Limits
+### Limits
 
 Kson does some fuzzy type inference. Its not a general purpose serialization implementation. 
 So
